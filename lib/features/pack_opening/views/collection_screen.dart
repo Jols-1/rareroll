@@ -43,7 +43,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
                   ),
                   Text('${vm.coins} coins'),
                   const Text(
-                    'Discoveries stay after selling. Progress lasts for this session only.',
+                    'Discoveries stay after selling. Progress is saved automatically.',
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -93,7 +93,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
                                 ),
                               ),
                               Text(
-                                'Owned: ${vm.ownedCount(card.id)} • Sale: ${card.saleValue} coins',
+                                'Owned: ${vm.ownedCount(card.id)} • Sale: ${vm.cardSaleValue(card)} coins',
                               ),
                               if (vm.ownedCount(card.id) > 0)
                                 TextButton(

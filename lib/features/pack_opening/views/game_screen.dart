@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/rare_roll_theme.dart';
 import '../view_models/pack_view_model.dart';
 import 'collection_screen.dart';
+import 'helpers_screen.dart';
 import 'pack_shop_screen.dart';
 import 'upgrades_screen.dart';
 import 'widgets/card_reveal.dart';
@@ -46,6 +47,7 @@ class _GameScreenState extends State<GameScreen>
           PackShopScreen(viewModel: widget.viewModel, embedded: true),
           UpgradesScreen(viewModel: widget.viewModel, embedded: true),
           CollectionScreen(viewModel: widget.viewModel, embedded: true),
+          HelpersScreen(viewModel: widget.viewModel, embedded: true),
         ],
       ),
       bottomNavigationBar: Column(
@@ -78,6 +80,11 @@ class _GameScreenState extends State<GameScreen>
                 icon: Icon(Icons.collections_bookmark_outlined),
                 selectedIcon: Icon(Icons.collections_bookmark),
                 label: 'Collection',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.auto_awesome_outlined),
+                selectedIcon: Icon(Icons.auto_awesome),
+                label: 'Helpers',
               ),
             ],
           ),
@@ -162,7 +169,7 @@ class _GameTab extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Paid ${active.price} coins • ${active.cardCountLabel} • ${active.tapsRequired} progress',
+                          'Paid ${active.price} coins • ${active.cardCountLabel} • ${viewModel.tapsRequired} progress',
                           textAlign: TextAlign.center,
                           style:
                               const TextStyle(color: RareRollColors.muted),
@@ -236,6 +243,46 @@ class _GameTab extends StatelessWidget {
                           ),
                         const SizedBox(height: 8),
                       ],
+                      // ── Helper drop notification ──
+                      if (viewModel.lastHelper != null)
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 16),
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: RareRollColors.panel,
+                            border: Border.all(
+                              color: RareRollColors.gold,
+                              width: 2,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.auto_awesome,
+                                color: RareRollColors.gold,
+                                size: 28,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'HELPER FOUND!',
+                                      style: RareRollTheme.heading.copyWith(
+                                        color: RareRollColors.gold,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                    Text(
+                                      '${viewModel.lastHelper!.name} — ${viewModel.lastHelper!.description}',
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       const SizedBox(height: 24),
                       CardReveal(
                         card: viewModel.lastCard,
@@ -248,7 +295,7 @@ class _GameTab extends StatelessWidget {
                       ],
                       const SizedBox(height: 16),
                       const Text(
-                        'Original placeholder cards • Session only',
+                        'Progress saved automatically',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: RareRollColors.muted,

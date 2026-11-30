@@ -67,6 +67,26 @@ class MenuScreen extends StatelessWidget {
                   ),
                   child: const Text('PLAY'),
                 ),
+                const SizedBox(height: 12),
+                if (viewModel.saveStatus != null)
+                  Text(viewModel.saveStatus!, textAlign: TextAlign.center, style: const TextStyle(color: RareRollColors.muted, fontSize: 12)),
+                TextButton(
+                  onPressed: viewModel.isLoading ? null : () async {
+                    final confirmed = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('Clear save?'),
+                        content: const Text('This will reset all progress: coins, cards, upgrades, and helpers.'),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+                          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Clear')),
+                        ],
+                      ),
+                    );
+                    if (confirmed == true) viewModel.clearSave();
+                  },
+                  child: const Text('Clear save data'),
+                ),
                 const SizedBox(height: 24),
                 Text(viewModel.isLoading ? 'Loading local catalog...' : viewModel.catalogStatus, textAlign: TextAlign.center),
                 if (viewModel.catalogError != null) Text(viewModel.catalogError!, textAlign: TextAlign.center),

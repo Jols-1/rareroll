@@ -7,6 +7,7 @@ class CardGenerator {
   CardGenerator({Random? random}) : _random = random ?? Random();
 
   final Random _random;
+  Random get random => _random;
 
   static const cards = [
     CardDefinition(

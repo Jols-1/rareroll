@@ -1,6 +1,6 @@
 # RareRoll
 
-Flutter card-pack game. Milestone 4 adds manual Tap Strength upgrades.
+Flutter card-pack game. Milestone 6 adds persistent save/load and Helper Cards.
 
 ## Play
 
@@ -12,11 +12,25 @@ Flutter card-pack game. Milestone 4 adds manual Tap Strength upgrades.
 - Buying a pack keeps the shop open and adds one paid pack to a shared stack in purchase order. Keep buying while you can afford it, including while another pack is partly opened.
 - Use **Go to packs** and tap the pack or the fixed **Tap Bar** at the bottom. The first pack is ready automatically; completing it brings up the next paid pack without another charge or selection button. Each tap affects only one pack.
 - Open **Upgrades** from gameplay to buy Tap Strength: +1 progress per tap per level, up to level 10. Prices start at 30 coins and double each level. The effect applies immediately without resetting active progress; excess progress is discarded after one opening.
+- **Auto-Tapper** adds 0.5 progress/sec per level while a paid pack is active. It pauses when no pack is in the stack.
 - When no pack is active or stored, upgrades must leave enough coins plus sellable inventory value to afford a Beginner Pack. This prevents spending the last recovery funds on an upgrade.
 
-Only one purchased pack can be active, followed by the rest of the queue. The displayed stack count includes the active pack. Completing it grants all rewards once and advances the queue; the Tap Bar is disabled when the stack is empty. **Buy Same Pack** purchases another pack of the last opened tier at its displayed price.
+### Helper Cards
 
-**Progress is session-only.** Closing or restarting the app resets coins, stored packs, collection, and upgrades. Saving belongs to Milestone 6; auto-tapping is Milestone 5. Optional Luck is deferred.
+Rare bonus drops from eligible packs (Beginner 0%, Basic 0.2%, Advanced 0.5%, Premium 1%, Legendary 2%). Helpers are **non-sellable persistent buffs** awarded in addition to ordinary card rewards.
+
+| Helper | Effect per level |
+|---|---|
+| Swift Hand | +25% manual tap progress |
+| Clockwork Owl | +25% auto-tapper speed |
+| Golden Dealer | +10% coin sale bonus |
+| Pack Whisperer | -10% required opening progress |
+
+Each helper can be upgraded up to level 5 by finding duplicates. View all helpers and active bonuses in the **Helpers** tab.
+
+### Save system
+
+**Progress is saved automatically.** Coins, inventory, discoveries, upgrades, helpers, active pack progress, and the purchase queue persist across app restarts via `shared_preferences`. Clear save data from the menu screen with confirmation.
 
 ## Local admin connection
 

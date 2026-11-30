@@ -33,7 +33,7 @@ class CardSales extends StatelessWidget {
             key: ValueKey('sell-${card.id}'),
             onPressed: () => viewModel.sellOne(card.id),
             child: Text(
-              'Sell one • +${card.saleValue} coins',
+              'Sell one • +${viewModel.cardSaleValue(card)} coins',
               textAlign: TextAlign.center,
             ),
           ),

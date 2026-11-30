@@ -89,7 +89,7 @@ class PackShopScreen extends StatelessWidget {
                               onPressed: () =>
                                   viewModel.sellOne(card.id),
                               child: Text(
-                                'Sell • +${card.saleValue}',
+                                'Sell • +${viewModel.cardSaleValue(card)}',
                               ),
                             ),
                           ],

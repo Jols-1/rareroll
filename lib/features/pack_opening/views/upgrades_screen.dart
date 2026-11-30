@@ -126,7 +126,7 @@ class UpgradesScreen extends StatelessWidget {
 
                   const SizedBox(height: 24),
                   const Text(
-                    'All upgrades last for this session.',
+                    'All upgrades persist across sessions.',
                     style: TextStyle(color: RareRollColors.muted),
                   ),
                 ],
