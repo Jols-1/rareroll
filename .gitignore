@@ -54,9 +54,6 @@ app.*.map.json
 # Admin folder — local dev (not for sharing)
 /admin/
 
-# Sensitive config files (live credentials)
-**/config.local.php
-
 # Agent skills and customization
 /.agents/
 /skills-lock.json
