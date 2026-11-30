@@ -51,9 +51,11 @@ app.*.map.json
 /.playwright-cli/
 /.phpunit.result.cache
 
-# Admin folders — live site and local dev (not for sharing)
+# Admin folder — local dev (not for sharing)
 /admin/
-/admin-infinityfree/
+
+# Sensitive config files (live credentials)
+**/config.local.php
 
 # Agent skills and customization
 /.agents/
