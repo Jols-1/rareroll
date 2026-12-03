@@ -1,0 +1,61 @@
+{
+  "flow": {
+    "coins": 7660,
+    "tapLevel": 3,
+    "autoLevel": 2,
+    "automation": {
+      "autoSellUnlocked": true,
+      "autoSellEnabled": false,
+      "autoBuyUnlocked": true,
+      "autoBuyEnabled": false,
+      "autoBuyPackId": "beginner"
+    },
+    "buttonY": [
+      289,
+      289
+    ],
+    "errors": []
+  },
+  "states": [
+    {
+      "freshCoins": 0,
+      "queued": 2,
+      "active": {
+        "packId": "beginner",
+        "progress": 0
+      }
+    },
+    {
+      "maxed": true
+    }
+  ],
+  "auto": {
+    "automation": {
+      "autoSellUnlocked": true,
+      "autoSellEnabled": true,
+      "autoBuyUnlocked": true,
+      "autoBuyEnabled": true,
+      "autoBuyPackId": "basic"
+    },
+    "coins": 5000,
+    "progress": 3
+  },
+  "analysis": "No issues found",
+  "tests_passed": 141,
+  "preview": "Flutter Web profile, Chromium, mobile touch emulation, DPR 1",
+  "viewports": [
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      412,
+      915
+    ]
+  ],
+  "packs_pixel_difference_bounds": null
+}

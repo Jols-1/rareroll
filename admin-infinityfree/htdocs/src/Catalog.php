@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * @phpstan-type Rarity array{id: string, name: string, color: string}
  * @phpstan-type Card array{id: string, name: string, rarity: string, saleValue: int, description: string, art: string, packs: list<string>, enabled: bool}
- * @phpstan-type Pack array{id: string, name: string, price: int, minCards: int, maxCards: int, tapsRequired: int, odds: array<string, int|float>}
+ * @phpstan-type Pack array{id: string, name: string, price: int, minCards: int, maxCards: int, tapsRequired: int, odds: array<string, int|float>, spawnEnabled?: bool, spawnWeight?: int|float}
  * @phpstan-type Data array{schemaVersion: int, startingCoins: int, rarities: list<Rarity>, cards: list<Card>, packs: list<Pack>}
  */
 final class Catalog
@@ -49,7 +49,7 @@ final class Catalog
      * @param array<mixed, mixed> $data
      * @return list<string>
      */
-    public static function errors(array $data, bool $publishing = false): array
+    public static function errors(array $data, bool $publishing = false, bool $requireLocalArt = true): array
     {
         $errors = [];
         if (($data['schemaVersion'] ?? null) !== 1) {
@@ -100,12 +100,20 @@ final class Catalog
             $art = $card['art'] ?? null;
             if (!is_string($art) || !preg_match('~^(?:/assets/(?:sprout|moon|ember|grove|compass|crown|sun)\.svg|/art\.php\?id=[a-f0-9]{32}\.(?:png|jpg|webp))$~D', $art)) {
                 $errors[] = "$id: choose a supported image.";
-            } elseif (str_starts_with($art, '/art.php?id=') && !is_file(__DIR__ . '/../storage/uploads/' . substr($art, 12))) {
+            } elseif ($requireLocalArt && str_starts_with($art, '/art.php?id=') && !is_file(dirname(__DIR__) . '/storage/uploads/' . substr($art, 12))) {
                 $errors[] = "$id: uploaded image is missing.";
             }
         }
         foreach ($data['packs'] as $pack) {
             $id = $pack['id'];
+            if (array_key_exists('spawnEnabled', $pack) && !is_bool($pack['spawnEnabled'])) {
+                $errors[] = "$id: invalid spawn status.";
+            }
+            if (array_key_exists('spawnWeight', $pack) &&
+                (!(is_int($pack['spawnWeight']) || is_float($pack['spawnWeight'])) ||
+                 !is_finite((float) $pack['spawnWeight']) || $pack['spawnWeight'] < 0 || $pack['spawnWeight'] > 1000000)) {
+                $errors[] = "$id: spawn weight must be between 0 and 1,000,000.";
+            }
             foreach (['price' => 1000000000, 'minCards' => 100, 'maxCards' => 100, 'tapsRequired' => 1000000] as $field => $max) {
                 if (!self::integer($pack[$field] ?? null, 1, $max)) {
                     $errors[] = "$id: $field must be a whole number between 1 and $max.";
@@ -132,6 +140,9 @@ final class Catalog
         }
         if (!self::hasStructure($data)) {
             return ['Invalid catalog structure.'];
+        }
+        if (!array_filter($data['packs'], static fn ($p) => ($p['spawnEnabled'] ?? true) && ($p['spawnWeight'] ?? 1) > 0)) {
+            $errors[] = 'Enable at least one pack with a positive spawn weight.';
         }
         foreach ($data['packs'] as $pack) {
             if (abs(array_sum($pack['odds']) - 100) > 0.00001) {
@@ -213,6 +224,8 @@ final class Catalog
                     }
                 }
                 if ($key === 'packs') {
+                    if (array_key_exists('spawnEnabled', $entry) && !is_bool($entry['spawnEnabled'])) return false;
+                    if (array_key_exists('spawnWeight', $entry) && !(is_int($entry['spawnWeight']) || is_float($entry['spawnWeight']))) return false;
                     foreach (['price', 'minCards', 'maxCards', 'tapsRequired'] as $field) {
                         if (!is_int($entry[$field] ?? null)) {
                             return false;

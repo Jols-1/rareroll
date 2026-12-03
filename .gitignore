@@ -49,10 +49,14 @@ app.*.map.json
 
 # Local browser verification
 /.playwright-cli/
+/.tmp/
 /.phpunit.result.cache
 
-# Admin folder — local dev (not for sharing)
-/admin/
+# Admin source is versioned; runtime credentials and data stay private.
+/admin/config.local.php
+/admin-infinityfree/htdocs/config.local.php
+/admin-infinityfree/private/
+/admin-infinityfree/htdocs/storage/
 
 # Agent skills and customization
 /.agents/
@@ -66,3 +70,12 @@ app.*.map.json
 
 # Flutter generated plugin registrant
 .flutter-plugins
+
+# Local agent state, platform intermediates and dependency caches
+/.aider-desk/
+/android/build/
+**/node_modules/
+/admin/storage/
+/admin-infinityfree/htdocs/private/config.php
+/admin/tools/*.phar
+/admin/tools/.phpunit.result.cache

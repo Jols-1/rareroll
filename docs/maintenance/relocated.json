@@ -1,0 +1,98 @@
+[
+  {
+    "from": "docs/ADMIN_HOSTING_DEPLOYMENT_RESULTS.md",
+    "to": "docs/history/ADMIN_HOSTING_DEPLOYMENT_RESULTS.md"
+  },
+  {
+    "from": "docs/CARD_STACK_FIX.md",
+    "to": "docs/history/CARD_STACK_FIX.md"
+  },
+  {
+    "from": "docs/EARTH_PRESENTATION_PHASES_1_2.md",
+    "to": "docs/history/EARTH_PRESENTATION_PHASES_1_2.md"
+  },
+  {
+    "from": "docs/GAME_UI_VISUAL_POLISH.md",
+    "to": "docs/history/GAME_UI_VISUAL_POLISH.md"
+  },
+  {
+    "from": "docs/MOBILE_GAME_REDESIGN.md",
+    "to": "docs/history/MOBILE_GAME_REDESIGN.md"
+  },
+  {
+    "from": "docs/PHASE_3_5_OPTIMIZATION.md",
+    "to": "docs/history/PHASE_3_5_OPTIMIZATION.md"
+  },
+  {
+    "from": "docs/PHASE_3_GAME_FEEL.md",
+    "to": "docs/history/PHASE_3_GAME_FEEL.md"
+  },
+  {
+    "from": "docs/PHASE_4_SHOP_UPGRADES.md",
+    "to": "docs/history/PHASE_4_SHOP_UPGRADES.md"
+  },
+  {
+    "from": "docs/PHASE_5_COLLECTION_SPECIAL_CARDS.md",
+    "to": "docs/history/PHASE_5_COLLECTION_SPECIAL_CARDS.md"
+  },
+  {
+    "from": "docs/PHASE_6_5A_BACKEND_AUDIT.md",
+    "to": "docs/history/PHASE_6_5A_BACKEND_AUDIT.md"
+  },
+  {
+    "from": "docs/PHASE_6_5B_ADMIN_IMPLEMENTATION.md",
+    "to": "docs/history/PHASE_6_5B_ADMIN_IMPLEMENTATION.md"
+  },
+  {
+    "from": "docs/PHASE_6_5C_LIVE_ADMIN_INTEGRATION.md",
+    "to": "docs/history/PHASE_6_5C_LIVE_ADMIN_INTEGRATION.md"
+  },
+  {
+    "from": "docs/PHASE_6_5C_LIVE_DATABASE_REVIEW.md",
+    "to": "docs/history/PHASE_6_5C_LIVE_DATABASE_REVIEW.md"
+  },
+  {
+    "from": "docs/PHASE_6_5C_MIGRATION_RESULTS.md",
+    "to": "docs/history/PHASE_6_5C_MIGRATION_RESULTS.md"
+  },
+  {
+    "from": "docs/PHASE_6_5C_REAL_CONTENT_PARITY.md",
+    "to": "docs/history/PHASE_6_5C_REAL_CONTENT_PARITY.md"
+  },
+  {
+    "from": "docs/PHASE_6_5D_IMPLEMENTATION_PLAN.md",
+    "to": "docs/history/PHASE_6_5D_IMPLEMENTATION_PLAN.md"
+  },
+  {
+    "from": "docs/PHASE_6_5D_IMPLEMENTATION_RESULTS.md",
+    "to": "docs/history/PHASE_6_5D_IMPLEMENTATION_RESULTS.md"
+  },
+  {
+    "from": "docs/PHASE_6_5EF_ONLINE_ADMIN_DEPLOYMENT.md",
+    "to": "docs/history/PHASE_6_5EF_ONLINE_ADMIN_DEPLOYMENT.md"
+  },
+  {
+    "from": "docs/PHASE_6_AUDIO_ASSETS.md",
+    "to": "docs/history/PHASE_6_AUDIO_ASSETS.md"
+  },
+  {
+    "from": "docs/PHASE_6_PRESENTATION.md",
+    "to": "docs/history/PHASE_6_PRESENTATION.md"
+  },
+  {
+    "from": "docs/PHASE_6_PROCEDURAL_AUDIO.md",
+    "to": "docs/history/PHASE_6_PROCEDURAL_AUDIO.md"
+  },
+  {
+    "from": "docs/TABLE_REFINEMENT.md",
+    "to": "docs/history/TABLE_REFINEMENT.md"
+  },
+  {
+    "from": "docs/UI_REDESIGN_PLAN.md",
+    "to": "docs/history/UI_REDESIGN_PLAN.md"
+  },
+  {
+    "from": "docs/UI_REDESIGN_VERIFICATION.md",
+    "to": "docs/history/UI_REDESIGN_VERIFICATION.md"
+  }
+]

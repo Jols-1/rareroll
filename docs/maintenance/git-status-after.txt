@@ -1,0 +1,118 @@
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ D "RareRoll_Codex_Game_Spec (2).md"
+ M admin-infinityfree/htdocs/.htaccess
+ M admin-infinityfree/htdocs/api.php
+ M admin-infinityfree/htdocs/art.php
+ M admin-infinityfree/htdocs/assets/app.js
+ M admin-infinityfree/htdocs/catalog.php
+D  admin-infinityfree/htdocs/config.local.php
+ M admin-infinityfree/htdocs/index.php
+ M admin-infinityfree/htdocs/setup-db.php
+ M admin-infinityfree/htdocs/src/.htaccess
+ M admin-infinityfree/htdocs/src/Catalog.php
+ M admin-infinityfree/htdocs/src/bootstrap.php
+ M admin-infinityfree/htdocs/storage/.htaccess
+ M admin-infinityfree/htdocs/upload.php
+ M analysis_options.yaml
+ M android/app/src/main/AndroidManifest.xml
+ D assets/cards/favicon.svg
+ M ios/Runner/Info.plist
+ M lib/app.dart
+ M lib/core/theme/rare_roll_theme.dart
+ M lib/features/pack_opening/models/card_definition.dart
+ M lib/features/pack_opening/models/game_catalog.dart
+ M lib/features/pack_opening/models/helper_definition.dart
+ M lib/features/pack_opening/models/pack_definition.dart
+ M lib/features/pack_opening/models/pack_game.dart
+ M lib/features/pack_opening/services/catalog_repository.dart
+ M lib/features/pack_opening/services/save_repository.dart
+ M lib/features/pack_opening/view_models/pack_view_model.dart
+ M lib/features/pack_opening/views/collection_screen.dart
+ M lib/features/pack_opening/views/game_screen.dart
+ D lib/features/pack_opening/views/helpers_screen.dart
+ M lib/features/pack_opening/views/menu_screen.dart
+ D lib/features/pack_opening/views/pack_shop_screen.dart
+ M lib/features/pack_opening/views/upgrades_screen.dart
+ M lib/features/pack_opening/views/widgets/card_artwork.dart
+ M lib/features/pack_opening/views/widgets/card_reveal.dart
+ M lib/features/pack_opening/views/widgets/card_sales.dart
+ M lib/features/pack_opening/views/widgets/pack_button.dart
+ M lib/features/pack_opening/views/widgets/pixel_art.dart
+ M lib/features/pack_opening/views/widgets/progress_meter.dart
+ M lib/features/pack_opening/views/widgets/tap_bar.dart
+ M lib/main.dart
+ M linux/flutter/generated_plugin_registrant.cc
+ M linux/flutter/generated_plugins.cmake
+ M macos/Flutter/GeneratedPluginRegistrant.swift
+ M pubspec.lock
+ M pubspec.yaml
+ M test/features/pack_opening/game_screen_test.dart
+ M test/features/pack_opening/milestone_six_test.dart
+ M test/features/pack_opening/milestone_three_test.dart
+ M test/features/pack_opening/pack_game_test.dart
+ M test/features/pack_opening/player_upgrades_test.dart
+ M web/index.html
+ M web/manifest.json
+ M windows/flutter/generated_plugin_registrant.cc
+ M windows/flutter/generated_plugins.cmake
+?? DEVELOPMENT_ROADMAP.md
+?? HANDOVER.md
+?? admin-infinityfree/htdocs/.package-manifest.json
+?? admin-infinityfree/htdocs/config.example.php
+?? admin-infinityfree/htdocs/private/
+?? admin-infinityfree/htdocs/src/ContentTransfer.php
+?? admin-infinityfree/htdocs/src/Supabase.php
+?? admin-infinityfree/htdocs/src/SupabaseStore.php
+?? admin-infinityfree/htdocs/src/supabase_api.php
+?? admin/
+?? assets/audio/
+?? assets/fonts/
+?? docs/
+?? lib/core/theme/game_motion.dart
+?? lib/core/theme/game_tokens.dart
+?? lib/features/pack_opening/models/opening_sequence.dart
+?? lib/features/pack_opening/services/catalog_connection.dart
+?? lib/features/pack_opening/services/catalog_storage.dart
+?? lib/features/pack_opening/services/catalog_storage_native.dart
+?? lib/features/pack_opening/services/catalog_storage_web.dart
+?? lib/features/pack_opening/services/game_audio.dart
+?? lib/features/pack_opening/services/game_haptics.dart
+?? lib/features/pack_opening/views/loading_screen.dart
+?? lib/features/pack_opening/views/settings_screen.dart
+?? lib/features/pack_opening/views/special_cards_screen.dart
+?? lib/features/pack_opening/views/widgets/archive_fittings.dart
+?? lib/features/pack_opening/views/widgets/automation_controls.dart
+?? lib/features/pack_opening/views/widgets/collectible_card.dart
+?? lib/features/pack_opening/views/widgets/game_audio_scope.dart
+?? lib/features/pack_opening/views/widgets/game_desk.dart
+?? lib/features/pack_opening/views/widgets/game_feedback.dart
+?? lib/features/pack_opening/views/widgets/game_haptic_feedback.dart
+?? lib/features/pack_opening/views/widgets/game_modal.dart
+?? lib/features/pack_opening/views/widgets/game_motion_widgets.dart
+?? lib/features/pack_opening/views/widgets/game_panel.dart
+?? lib/features/pack_opening/views/widgets/game_scene.dart
+?? lib/features/pack_opening/views/widgets/game_surface.dart
+?? lib/features/pack_opening/views/widgets/rarity_reveal.dart
+?? lib/features/pack_opening/views/widgets/store_fixture.dart
+?? lib/features/pack_opening/views/widgets/table_card_reveal.dart
+?? lib/features/pack_opening/views/widgets/title_scene.dart
+?? lib/features/pack_opening/views/widgets/visible_game_builder.dart
+?? supabase/
+?? test/features/pack_opening/catalog_sync_test.dart
+?? test/features/pack_opening/milestone_eight_test.dart
+?? test/features/pack_opening/milestone_seven_test.dart
+?? test/features/pack_opening/phase35_test.dart
+?? test/features/pack_opening/phase_eight_spawn_test.dart
+?? test/features/pack_opening/phase_five_test.dart
+?? test/features/pack_opening/phase_four_test.dart
+?? test/features/pack_opening/phase_seven_presentation_test.dart
+?? test/features/pack_opening/phase_six_test.dart
+?? test/features/pack_opening/phase_three_feedback_test.dart
+?? test/features/pack_opening/table_stack_test.dart
+?? test/features/pack_opening/test_catalog.dart
+?? test/features/pack_opening/ui_redesign_test.dart
+?? test/features/pack_opening/visual_polish_test.dart
+?? tool/
+?? web/favicon.svg

@@ -1,0 +1,226 @@
+{
+    "catalog": {
+        "cards": [
+            {
+                "id": "pocket_sprout",
+                "art": "/assets/sprout.svg",
+                "name": "Pocket Sprout",
+                "packs": [
+                    "beginner",
+                    "basic",
+                    "advanced",
+                    "premium",
+                    "legendary"
+                ],
+                "rarity": "common",
+                "enabled": true,
+                "saleValue": 12,
+                "description": "A tiny start. A stubborn little spark of life."
+            },
+            {
+                "id": "moon_fragment",
+                "art": "/assets/moon.svg",
+                "name": "Moon Fragment",
+                "packs": [
+                    "beginner",
+                    "basic",
+                    "advanced",
+                    "premium",
+                    "legendary"
+                ],
+                "rarity": "common",
+                "enabled": true,
+                "saleValue": 14,
+                "description": "A piece of midnight, small enough to keep."
+            },
+            {
+                "id": "sleepy_ember",
+                "art": "/assets/ember.svg",
+                "name": "Sleepy Ember",
+                "packs": [
+                    "beginner",
+                    "basic",
+                    "advanced",
+                    "premium",
+                    "legendary"
+                ],
+                "rarity": "common",
+                "enabled": true,
+                "saleValue": 16,
+                "description": "Still warm from a long-forgotten campfire."
+            },
+            {
+                "id": "moss_guardian",
+                "art": "/assets/grove.svg",
+                "name": "Moss Guardian",
+                "packs": [
+                    "beginner",
+                    "basic",
+                    "advanced",
+                    "premium",
+                    "legendary"
+                ],
+                "rarity": "uncommon",
+                "enabled": true,
+                "saleValue": 30,
+                "description": "The quiet keeper of a forgotten grove."
+            },
+            {
+                "id": "tidal_compass",
+                "art": "/assets/compass.svg",
+                "name": "Tidal Compass",
+                "packs": [
+                    "beginner",
+                    "basic",
+                    "advanced",
+                    "premium",
+                    "legendary"
+                ],
+                "rarity": "rare",
+                "enabled": true,
+                "saleValue": 120,
+                "description": "Always points toward an undiscovered shore."
+            },
+            {
+                "id": "sunken_crown",
+                "art": "/assets/crown.svg",
+                "name": "Sunken Crown",
+                "packs": [
+                    "beginner",
+                    "basic",
+                    "advanced",
+                    "premium",
+                    "legendary"
+                ],
+                "rarity": "epic",
+                "enabled": true,
+                "saleValue": 600,
+                "description": "A kingdom remembered by the tide."
+            },
+            {
+                "id": "solar_relic",
+                "art": "/assets/sun.svg",
+                "name": "Solar Relic",
+                "packs": [
+                    "beginner",
+                    "basic",
+                    "advanced",
+                    "premium",
+                    "legendary"
+                ],
+                "rarity": "legendary",
+                "enabled": true,
+                "saleValue": 3000,
+                "description": "A little daylight from another world."
+            }
+        ],
+        "packs": [
+            {
+                "id": "beginner",
+                "name": "Beginner Pack",
+                "odds": {
+                    "epic": 0,
+                    "rare": 2,
+                    "common": 84,
+                    "uncommon": 14,
+                    "legendary": 0
+                },
+                "price": 10,
+                "maxCards": 1,
+                "minCards": 1,
+                "tapsRequired": 10
+            },
+            {
+                "id": "basic",
+                "name": "Basic Pack",
+                "odds": {
+                    "epic": 0.9,
+                    "rare": 6,
+                    "common": 70,
+                    "uncommon": 23,
+                    "legendary": 0.1
+                },
+                "price": 32,
+                "maxCards": 2,
+                "minCards": 1,
+                "tapsRequired": 18
+            },
+            {
+                "id": "advanced",
+                "name": "Advanced Pack",
+                "odds": {
+                    "epic": 2.7,
+                    "rare": 11,
+                    "common": 55,
+                    "uncommon": 31,
+                    "legendary": 0.3
+                },
+                "price": 100,
+                "maxCards": 3,
+                "minCards": 2,
+                "tapsRequired": 30
+            },
+            {
+                "id": "premium",
+                "name": "Premium Pack",
+                "odds": {
+                    "epic": 6,
+                    "rare": 17,
+                    "common": 40,
+                    "uncommon": 36,
+                    "legendary": 1
+                },
+                "price": 275,
+                "maxCards": 4,
+                "minCards": 3,
+                "tapsRequired": 50
+            },
+            {
+                "id": "legendary",
+                "name": "Legendary Pack",
+                "odds": {
+                    "epic": 12,
+                    "rare": 25,
+                    "common": 25,
+                    "uncommon": 35,
+                    "legendary": 3
+                },
+                "price": 750,
+                "maxCards": 5,
+                "minCards": 4,
+                "tapsRequired": 80
+            }
+        ],
+        "rarities": [
+            {
+                "id": "common",
+                "name": "Common",
+                "color": "#69766a"
+            },
+            {
+                "id": "uncommon",
+                "name": "Uncommon",
+                "color": "#36815c"
+            },
+            {
+                "id": "rare",
+                "name": "Rare",
+                "color": "#3778bd"
+            },
+            {
+                "id": "epic",
+                "name": "Epic",
+                "color": "#b05286"
+            },
+            {
+                "id": "legendary",
+                "name": "Legendary",
+                "color": "#b47c20"
+            }
+        ],
+        "schemaVersion": 1,
+        "startingCoins": 30
+    },
+    "version": 4,
+    "publishedAt": "2026-12-02T23:40:55.847188+00:00"
+}

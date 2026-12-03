@@ -1,0 +1,112 @@
+{
+  "flow": {
+    "coins": 1060,
+    "owned": {},
+    "discovered": [
+      "pocket_sprout",
+      "moon_fragment"
+    ],
+    "helpers": {
+      "swift_hand": 2,
+      "clockwork_owl": 1,
+      "golden_dealer": 3
+    },
+    "progress": 3,
+    "errors": []
+  },
+  "states": [
+    {
+      "kind": "empty",
+      "verified": true
+    },
+    {
+      "kind": "maxed",
+      "verified": true
+    },
+    {
+      "kind": "automation",
+      "coins": 1012,
+      "packsOpened": 1,
+      "helpers": {
+        "clockwork_owl": 1
+      }
+    }
+  ],
+  "profile": [
+    {
+      "phase": "before",
+      "run": 1,
+      "taskMs": 2274.035,
+      "scriptMs": 2054.671,
+      "retainedHeapMB": 26.68665313720703,
+      "frameMedianMs": 16.699999999999818,
+      "frameP95Ms": 116.40000000000055
+    },
+    {
+      "phase": "before",
+      "run": 2,
+      "taskMs": 2288.042,
+      "scriptMs": 2088.218,
+      "retainedHeapMB": 26.737384796142578,
+      "frameMedianMs": 16.699999999999818,
+      "frameP95Ms": 83.80000000000018
+    },
+    {
+      "phase": "before",
+      "run": 3,
+      "taskMs": 2402.5160000000005,
+      "scriptMs": 2172.037,
+      "retainedHeapMB": 26.666645050048828,
+      "frameMedianMs": 16.699999999999818,
+      "frameP95Ms": 99.90000000000055
+    },
+    {
+      "phase": "after",
+      "run": 1,
+      "taskMs": 2248.9220000000005,
+      "scriptMs": 2041.375,
+      "retainedHeapMB": 27.419246673583984,
+      "frameMedianMs": 16.800000000000182,
+      "frameP95Ms": 66.70000000000073
+    },
+    {
+      "phase": "after",
+      "run": 2,
+      "taskMs": 2320.0890000000004,
+      "scriptMs": 2096.849,
+      "retainedHeapMB": 27.13610076904297,
+      "frameMedianMs": 16.800000000000182,
+      "frameP95Ms": 116.69999999999982
+    },
+    {
+      "phase": "after",
+      "run": 3,
+      "taskMs": 2279.302,
+      "scriptMs": 2069.1670000000004,
+      "retainedHeapMB": 27.24026870727539,
+      "frameMedianMs": 16.699999999999818,
+      "frameP95Ms": 99.89999999999964
+    }
+  ],
+  "testsPassed": 147,
+  "analysis": "No issues found",
+  "viewports": [
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      412,
+      915
+    ]
+  ],
+  "unchangedAboveDock": [
+    "Packs",
+    "Shop"
+  ],
+  "upgradesDifference": "Special Card bonus wording only"
+}

@@ -1,0 +1,64 @@
+async page => {
+    let backend = 'supabase';
+    let loginAttempts = 0;
+    let mfaAttempts = 0;
+    let loginSucceeds = false;
+    const assert = (condition, message) => { if (!condition) throw new Error(message); };
+    const pageErrors = [];
+    page.on('pageerror', error => pageErrors.push(error.message));
+    await page.route('**/api.php?*', async route => {
+        const action = new URL(route.request().url()).searchParams.get('action');
+        let status = 200;
+        let reply;
+        if (action === 'session') reply = {user: null, backend, csrf: 'login-ui-fixture', setup: false};
+        else if (action === 'login') {
+            loginAttempts++;
+            status = loginSucceeds ? 200 : 401;
+            reply = loginSucceeds ? {mfa: {qr: null}, csrf: 'login-ui-fixture'} : {error: 'Invalid email or password.'};
+        } else if (action === 'mfa') {
+            mfaAttempts++;
+            status = 401;
+            reply = {error: 'Invalid authenticator code.'};
+        } else throw new Error(`Unexpected action: ${action}`);
+        await route.fulfill({status, contentType: 'application/json', body: JSON.stringify(reply)});
+    });
+    const url = 'http://127.0.0.1:8097/';
+    await page.goto(url);
+    await page.locator('#auth').waitFor({state: 'visible'});
+    const email = page.getByRole('textbox', {name: 'Email Address', exact: true});
+    assert(await email.count() === 1, 'Supabase email label is missing');
+    const attributes = await email.evaluate(e => ({type: e.type, autocomplete: e.autocomplete, inputMode: e.inputMode, maxLength: e.maxLength}));
+    assert(attributes.type === 'email' && attributes.autocomplete === 'email' && attributes.inputMode === 'email' && attributes.maxLength === 254, 'Incorrect email input attributes');
+    assert(!await page.locator('#auth-error').isVisible() && !await page.locator('#mfa-error').isVisible(), 'Initial visit shows an authentication error');
+    await email.fill('not-an-email');
+    await page.locator('[name=password]').fill('fixture-password');
+    await page.getByRole('button', {name: 'Sign in', exact: true}).click();
+    assert(loginAttempts === 0, 'Malformed email bypassed browser validation');
+    assert(!await page.locator('#auth-error').isVisible(), 'Validation showed an authentication failure');
+    await email.fill('fixture@example.invalid');
+    await page.getByRole('button', {name: 'Sign in', exact: true}).click();
+    await page.locator('#auth-error').waitFor({state: 'visible'});
+    assert(await page.locator('#auth-error').innerText() === 'Invalid email or password.', 'Real login failure was not displayed');
+    await page.reload();
+    await page.locator('#auth').waitFor({state: 'visible'});
+    assert(!await page.locator('#auth-error').isVisible(), 'A previous error survived a normal reload');
+    loginSucceeds = true;
+    await email.fill('fixture@example.invalid');
+    await page.locator('[name=password]').fill('fixture-password');
+    await page.getByRole('button', {name: 'Sign in', exact: true}).click();
+    await page.locator('#mfa-form').waitFor({state: 'visible'});
+    assert(!await page.locator('#mfa-error').isVisible(), 'MFA opened with a stale error');
+    await page.locator('[name=code]').fill('123456');
+    await page.getByRole('button', {name: 'Verify MFA', exact: true}).click();
+    await page.locator('#mfa-error').waitFor({state: 'visible'});
+    assert(mfaAttempts === 1 && await page.locator('#mfa-error').innerText() === 'Invalid authenticator code.', 'MFA failure was not displayed');
+    backend = 'mysql';
+    await page.reload();
+    await page.locator('#auth').waitFor({state: 'visible'});
+    assert(await page.getByRole('textbox', {name: 'Username', exact: true}).count() === 1, 'Legacy username label changed');
+    const legacy = await page.locator('[name=username]').evaluate(e => ({type: e.type, autocomplete: e.autocomplete, minLength: e.minLength, maxLength: e.maxLength}));
+    assert(legacy.type === 'text' && legacy.autocomplete === 'username' && legacy.minLength === 3 && legacy.maxLength === 80, 'Legacy username validation changed');
+    assert(pageErrors.length === 0, pageErrors.join('\n'));
+    await page.unroute('**/api.php?*');
+    return {checks: ['Supabase email label and attributes', 'quiet initial visit', 'browser email validation', 'actual login error', 'quiet reload', 'MFA challenge and error', 'legacy username preserved'], pageErrors};
+}

@@ -12,6 +12,13 @@ class HelperDefinition {
   final String description;
   final String icon; // Material icon name hint for the UI
 
+  /// Shared by actual passive calculations and Special Card benefit previews.
+  double effectAtLevel(int level) => switch (id) {
+    'swift_hand' || 'clockwork_owl' => 0.25 * level,
+    'golden_dealer' || 'pack_whisperer' => 0.10 * level,
+    _ => 0,
+  };
+
   static const swiftHand = HelperDefinition(
     id: 'swift_hand',
     name: 'Swift Hand',
@@ -67,16 +74,20 @@ class HelperInventory {
   }
 
   /// +25% per level for Swift Hand.
-  double get manualTapBonus => 0.25 * level('swift_hand');
+  double get manualTapBonus =>
+      HelperDefinition.swiftHand.effectAtLevel(level('swift_hand'));
 
   /// +25% per level for Clockwork Owl.
-  double get autoSpeedBonus => 0.25 * level('clockwork_owl');
+  double get autoSpeedBonus =>
+      HelperDefinition.clockworkOwl.effectAtLevel(level('clockwork_owl'));
 
   /// +10% per level for Golden Dealer.
-  double get saleBonus => 0.10 * level('golden_dealer');
+  double get saleBonus =>
+      HelperDefinition.goldenDealer.effectAtLevel(level('golden_dealer'));
 
   /// -10% per level for Pack Whisperer (capped so requirement >= 1).
-  double get progressReduction => 0.10 * level('pack_whisperer');
+  double get progressReduction =>
+      HelperDefinition.packWhisperer.effectAtLevel(level('pack_whisperer'));
 
   Map<String, int> toJson() => Map.from(_levels);
 
@@ -91,9 +102,8 @@ class HelperInventory {
     }
   }
 
-  List<String> get ownedHelperIds =>
-      HelperDefinition.all
-          .where((h) => has(h.id))
-          .map((h) => h.id)
-          .toList(growable: false);
+  List<String> get ownedHelperIds => HelperDefinition.all
+      .where((h) => has(h.id))
+      .map((h) => h.id)
+      .toList(growable: false);
 }

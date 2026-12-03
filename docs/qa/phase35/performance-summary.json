@@ -1,0 +1,42 @@
+{
+  "startupMs": {
+    "before": 1071,
+    "after": 1104,
+    "change_percent": 3.08
+  },
+  "wallMs": {
+    "before": 3747,
+    "after": 3536,
+    "change_percent": -5.63
+  },
+  "cpuTaskMs": {
+    "before": 3172.0679999999998,
+    "after": 2561.833,
+    "change_percent": -19.24
+  },
+  "scriptMs": {
+    "before": 2781.746,
+    "after": 2129.219,
+    "change_percent": -23.46
+  },
+  "layoutMs": {
+    "before": 24.621000000000002,
+    "after": 24.151,
+    "change_percent": -1.91
+  },
+  "heapAfterGC": {
+    "before": 27437240,
+    "after": 25170716,
+    "change_percent": -8.26
+  },
+  "frameMedianMs": {
+    "before": 16.699999999999818,
+    "after": 16.699999999999818,
+    "change_percent": 0.0
+  },
+  "frameP95Ms": {
+    "before": 49.90000000000009,
+    "after": 16.899999999999636,
+    "change_percent": -66.13
+  }
+}

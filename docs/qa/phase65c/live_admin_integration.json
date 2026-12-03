@@ -1,0 +1,288 @@
+{
+  "dateSingapore": "2026-12-03",
+  "projectRef": "bimbaptpquotgbrlooze",
+  "provisioning": {
+    "method": "User-created Auth account and private password in Dashboard; agent assigned publisher membership only to the provided confirmed account",
+    "primaryPublisher": true,
+    "verifiedTotp": true,
+    "additionalAccountsCreated": false,
+    "invitationEmailSent": false,
+    "credentialsRecorded": false
+  },
+  "runtimeVerified": {
+    "phpToSupabaseTls": true,
+    "publicSignupDisabled": true,
+    "emailConfirmationRequired": true,
+    "anonymousSignInsDisabled": true,
+    "privateSchemaExcluded": true,
+    "authSchemaExcluded": true,
+    "storageSchemaExcluded": true,
+    "anonymousCatalogStatus": 200,
+    "anonymousCatalogVersion": 3,
+    "anonymousAdminStatus": 401,
+    "openApiRootStatus": 401
+  },
+  "dashboardReported": {
+    "signInAndSignUpLimit": "30 per 5 minutes per IP",
+    "refreshLimit": "150 per 5 minutes per IP",
+    "verificationLimit": "30 per 5 minutes per IP",
+    "emailLimit": "2 per hour",
+    "anonymousLimit": "30 per hour (sign-ins disabled)",
+    "singleSession": false,
+    "sessionTimebox": 0,
+    "inactivityTimeout": 0,
+    "jwtExpirySeconds": 3600,
+    "refreshReuseInterval": "Not displayed; not independently verified",
+    "exposedSchemas": [
+      "graphql_public",
+      "public"
+    ],
+    "automaticallyExposeNewTables": false,
+    "extraSearchPath": [
+      "public",
+      "extensions"
+    ],
+    "maximumRows": 1000,
+    "poolSize": "Automatic",
+    "paidFeaturesEnabled": false
+  },
+  "phpSessionControls": {
+    "httpOnly": true,
+    "sameSite": "Strict",
+    "idleSeconds": 3600,
+    "absoluteSeconds": 28800,
+    "dedicatedPrivateSessionDirectory": true,
+    "loopbackHttpSecureCookie": false,
+    "productionExampleSecureCookie": true
+  },
+  "actualRefresh": {
+    "passed": true,
+    "jwtLifetimeSeconds": 3600,
+    "tokenRotated": true,
+    "csrfPreserved": true,
+    "sameAccount": true,
+    "publisherAfterRefresh": true
+  },
+  "actualContentHttpTests": {
+    "passed": true,
+    "importPreview": true,
+    "draftIsolation": true,
+    "staleConflict": true,
+    "invalidPublicationRejected": true,
+    "privateDraftMetadataStripped": true,
+    "publishedArtDigestVerified": true,
+    "stagedArtPrivate": true,
+    "anonymousAdminDenied": true,
+    "releaseVersions": [
+      1,
+      2,
+      3
+    ],
+    "rollbackRestoredFrom": 1,
+    "draftRevision": 4,
+    "productionImported": false
+  },
+  "additionalStoragePrivacy": {
+    "ownerDigestVerified": true,
+    "anonymousMetadataHidden": true,
+    "anonymousDirectStorageDenied": true,
+    "privateDevelopmentFixtureRetained": true
+  },
+  "editorVerification": {
+    "method": "Real database transaction with transaction-local claims and rollback-only membership/draft changes, not a second editor HTTP login",
+    "result": [
+      {
+        "publisher_preserved": true,
+        "draft_revision": 4,
+        "active_version": 3,
+        "user_count": 1
+      }
+    ],
+    "separateEditorAccountCreated": false
+  },
+  "finalState": {
+    "users": 1,
+    "memberships": 1,
+    "releases": 3,
+    "active_version": 3,
+    "draft_revision": 4,
+    "assets": 2,
+    "storage_objects": 2,
+    "primary_publisher": true
+  },
+  "migrationHistory": [
+    {
+      "version": "20261202184317",
+      "name": "rareroll_catalog_storage"
+    },
+    {
+      "version": "20261202184515",
+      "name": "rareroll_catalog_api"
+    },
+    {
+      "version": "20261202184547",
+      "name": "rareroll_admin_security_assets"
+    }
+  ],
+  "codeFixes": [
+    "Map SQLSTATE 40001 before generic HTTP 5xx handling",
+    "Preserve refresh session on transient 503",
+    "Clear unauthorized login state and synchronize CSRF on error",
+    "Keep CLI/runtime secrets outside packaging"
+  ],
+  "securityAdvisors": {
+    "result": {
+      "lints": [
+        {
+          "name": "rls_enabled_no_policy",
+          "title": "RLS Enabled No Policy",
+          "level": "INFO",
+          "facing": "EXTERNAL",
+          "categories": [
+            "SECURITY"
+          ],
+          "description": "Detects cases where row level security (RLS) has been enabled on a table but no RLS policies have been created.",
+          "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+          "count": 6,
+          "findings": [
+            {
+              "detail": "Table \\`rareroll_private.admin_member\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "admin_member",
+                "type": "table",
+                "schema": "rareroll_private"
+              },
+              "observed_at": "2026-12-02T19:19:54.363Z"
+            },
+            {
+              "detail": "Table \\`rareroll_private.asset\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "asset",
+                "type": "table",
+                "schema": "rareroll_private"
+              },
+              "observed_at": "2026-12-02T19:19:54.363Z"
+            },
+            {
+              "detail": "Table \\`rareroll_private.catalog_current\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "catalog_current",
+                "type": "table",
+                "schema": "rareroll_private"
+              },
+              "observed_at": "2026-12-02T19:19:54.363Z"
+            },
+            {
+              "detail": "Table \\`rareroll_private.catalog_draft\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "catalog_draft",
+                "type": "table",
+                "schema": "rareroll_private"
+              },
+              "observed_at": "2026-12-02T19:19:54.363Z"
+            },
+            {
+              "detail": "Table \\`rareroll_private.catalog_release\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "catalog_release",
+                "type": "table",
+                "schema": "rareroll_private"
+              },
+              "observed_at": "2026-12-02T19:19:54.363Z"
+            },
+            {
+              "detail": "Table \\`rareroll_private.release_asset\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "release_asset",
+                "type": "table",
+                "schema": "rareroll_private"
+              },
+              "observed_at": "2026-12-02T19:19:54.363Z"
+            }
+          ]
+        },
+        {
+          "name": "auth_leaked_password_protection",
+          "title": "Leaked Password Protection Disabled",
+          "level": "WARN",
+          "facing": "EXTERNAL",
+          "categories": [
+            "SECURITY"
+          ],
+          "description": "Leaked password protection is currently disabled.",
+          "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+          "count": 1,
+          "findings": [
+            {
+              "detail": "Supabase Auth prevents the use of compromised passwords by checking against HaveIBeenPwned.org. Enable this feature to enhance security.",
+              "metadata": {
+                "type": "auth",
+                "entity": "Auth"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "performanceAdvisors": {
+    "result": {
+      "lints": [
+        {
+          "name": "unused_index",
+          "title": "Unused Index",
+          "level": "INFO",
+          "facing": "EXTERNAL",
+          "categories": [
+            "PERFORMANCE"
+          ],
+          "description": "Detects if an index has never been used and may be a candidate for removal.",
+          "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index",
+          "count": 2,
+          "findings": [
+            {
+              "detail": "Index \\`catalog_release_restored_from_idx\\` on table \\`rareroll_private.catalog_release\\` has not been used",
+              "metadata": {
+                "name": "catalog_release",
+                "type": "table",
+                "schema": "rareroll_private"
+              },
+              "observed_at": "2026-12-02T19:19:54.345Z"
+            },
+            {
+              "detail": "Index \\`asset_staged_by_idx\\` on table \\`rareroll_private.asset\\` has not been used",
+              "metadata": {
+                "name": "asset",
+                "type": "table",
+                "schema": "rareroll_private"
+              },
+              "observed_at": "2026-12-02T19:19:54.345Z"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "localChecks": {
+    "phpunitTests": 23,
+    "assertions": 48,
+    "phpstanLevel9": "passed",
+    "eslint": "passed",
+    "offlineSqlAfterRename": "passed",
+    "phpSyntaxFiles": 23,
+    "packagedFiles": 27
+  },
+  "legacyPreparation": {
+    "existingLocalArtworkFiles": 5,
+    "manifest": "Private admin/storage/exports/legacy-upload-inventory.json",
+    "fullLegacyDatabaseExportVerified": false,
+    "productionImported": false
+  },
+  "exclusions": [
+    "No migration reapplication or remote-history repair",
+    "No production content import",
+    "No website deployment",
+    "No Flutter/gameplay/animation/economy/save changes",
+    "No paid service or custom SMTP"
+  ]
+}

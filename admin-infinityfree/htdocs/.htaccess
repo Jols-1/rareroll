@@ -1,12 +1,8 @@
-# Block direct access to private directories
-RedirectMatch 403 ^/src/
-RedirectMatch 403 ^/storage/
-RedirectMatch 403 ^/config\.local\.php$
-
-# Disable directory listing
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://rareroll.rf.gd%{REQUEST_URI} [R=301,L,NE]
 Options -Indexes
-
-# PHP settings
-php_value upload_max_filesize 5M
-php_value post_max_size 6M
-php_value max_execution_time 30
+RedirectMatch 403 ^/(src|storage|bin|tests|tools|private)(/|$)
+<FilesMatch "(^\.|^config.*\.php$|\.(sql|json|log|bak|ini|neon|md)$)">
+    Require all denied
+</FilesMatch>

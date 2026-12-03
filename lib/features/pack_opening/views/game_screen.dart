@@ -1,315 +1,241 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
-import '../../../core/theme/rare_roll_theme.dart';
+import '../../../core/theme/game_tokens.dart';
 import '../view_models/pack_view_model.dart';
 import 'collection_screen.dart';
-import 'helpers_screen.dart';
-import 'pack_shop_screen.dart';
+import 'special_cards_screen.dart';
 import 'upgrades_screen.dart';
-import 'widgets/card_reveal.dart';
-import 'widgets/card_sales.dart';
-import 'widgets/pack_button.dart';
-import 'widgets/tap_bar.dart';
+import 'settings_screen.dart';
+import 'widgets/game_desk.dart';
+import 'widgets/game_scene.dart';
+import 'widgets/game_modal.dart';
+import 'widgets/game_audio_scope.dart';
+import '../services/game_audio.dart';
+import 'widgets/game_surface.dart';
+import 'widgets/game_motion_widgets.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key, required this.viewModel});
   final PackViewModel viewModel;
-
   @override
   State<GameScreen> createState() => _GameScreenState();
 }
 
 class _GameScreenState extends State<GameScreen>
-    with SingleTickerProviderStateMixin {
+    with WidgetsBindingObserver
+    implements TickerProvider {
+  // A covered route mutes decorative tickers. Foreground gameplay must keep
+  // working in Settings/dialogs; lifecycle suspension below still stops it.
+  // PackViewModel owns/disposes this sole clock through start/stopAutoTicker.
+  @override
+  Ticker createTicker(TickerCallback onTick) =>
+      Ticker(onTick, debugLabel: 'RareRoll foreground automation');
   int _tabIndex = 0;
-
+  static const _labels = ['Packs', 'Upgrades', 'Collection', 'Special Cards'];
+  static const _locations = [
+    GameLocation.table,
+    GameLocation.workshop,
+    GameLocation.archive,
+    GameLocation.helpers,
+  ];
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    widget.viewModel.setAutomationSuspended(false);
     widget.viewModel.startAutoTicker(this);
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('RAREROLL', style: RareRollTheme.heading),
-        leading: IconButton(
-          tooltip: 'Back to menu',
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
-      body: IndexedStack(
-        index: _tabIndex,
-        children: [
-          _GameTab(viewModel: widget.viewModel),
-          PackShopScreen(viewModel: widget.viewModel, embedded: true),
-          UpgradesScreen(viewModel: widget.viewModel, embedded: true),
-          CollectionScreen(viewModel: widget.viewModel, embedded: true),
-          HelpersScreen(viewModel: widget.viewModel, embedded: true),
-        ],
-      ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Show the tap bar only on the game tab.
-          if (_tabIndex == 0) TapBar(viewModel: widget.viewModel),
-          NavigationBar(
-            selectedIndex: _tabIndex,
-            onDestinationSelected: (i) => setState(() => _tabIndex = i),
-            backgroundColor: RareRollColors.panel,
-            indicatorColor: RareRollColors.mint.withValues(alpha: .15),
-            destinations: const [
-              NavigationDestination(
-                icon: Icon(Icons.style_outlined),
-                selectedIcon: Icon(Icons.style),
-                label: 'Packs',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.storefront_outlined),
-                selectedIcon: Icon(Icons.storefront),
-                label: 'Shop',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.bolt_outlined),
-                selectedIcon: Icon(Icons.bolt),
-                label: 'Upgrades',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.collections_bookmark_outlined),
-                selectedIcon: Icon(Icons.collections_bookmark),
-                label: 'Collection',
-              ),
-              NavigationDestination(
-                icon: Icon(Icons.auto_awesome_outlined),
-                selectedIcon: Icon(Icons.auto_awesome),
-                label: 'Helpers',
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    widget.viewModel.setAutomationSuspended(state != AppLifecycleState.resumed);
   }
-}
-
-/// The main game view – previously the entire GameScreen body.
-class _GameTab extends StatelessWidget {
-  const _GameTab({required this.viewModel});
-  final PackViewModel viewModel;
 
   @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: ListenableBuilder(
-                listenable: viewModel,
-                builder: (context, _) {
-                  final active = viewModel.activePack;
-                  final previous = viewModel.repeatPack;
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: const BoxDecoration(
-                          color: RareRollColors.panel,
-                          border: Border(
-                            left: BorderSide(
-                              color: RareRollColors.gold,
-                              width: 3,
-                            ),
-                          ),
-                        ),
-                        child: Wrap(
-                          alignment: WrapAlignment.spaceBetween,
-                          spacing: 16,
-                          runSpacing: 8,
-                          children: [
-                            Semantics(
-                              liveRegion: true,
-                              child: Text(
-                                '${viewModel.coins} coins',
-                                key: const ValueKey('coin-balance'),
-                                style: RareRollTheme.heading.copyWith(
-                                  color: RareRollColors.gold,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              'Opened: ${viewModel.packsOpened}',
-                              key: const ValueKey('packs-opened'),
-                            ),
-                          ],
-                        ),
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    widget.viewModel.stopAutoTicker();
+    widget.viewModel.forceSave();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: GameScene(
+      location: _locations[_tabIndex],
+      showTableDepth: true,
+      child: SafeArea(
+        child: Column(
+          children: [
+            _hud(context),
+            Expanded(
+              child: GameTabTransition(
+                index: _tabIndex,
+                child: IndexedStack(
+                  index: _tabIndex,
+                  children: [
+                    TickerMode(
+                      enabled: _tabIndex == 0,
+                      child: GameDesk(viewModel: widget.viewModel),
+                    ),
+                    TickerMode(
+                      enabled: _tabIndex == 1,
+                      child: UpgradesScreen(
+                        viewModel: widget.viewModel,
+                        embedded: true,
                       ),
-                      const SizedBox(height: 24),
-                      if (active != null) ...[
-                        Text(
-                          '${viewModel.packTotal} ${viewModel.packTotal == 1 ? 'pack' : 'packs'} in stack',
-                          key: const ValueKey('pack-stack-count'),
-                          textAlign: TextAlign.center,
-                          style: RareRollTheme.heading.copyWith(
-                            color: RareRollColors.mint,
-                            fontSize: 13,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          active.name,
-                          textAlign: TextAlign.center,
-                          style:
-                              RareRollTheme.heading.copyWith(fontSize: 18),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Paid ${active.price} coins • ${active.cardCountLabel} • ${viewModel.tapsRequired} progress',
-                          textAlign: TextAlign.center,
-                          style:
-                              const TextStyle(color: RareRollColors.muted),
-                        ),
-                        const SizedBox(height: 12),
-                        Center(
-                          child: PackButton(
-                            onTap: viewModel.tapPack,
-                            stackCount: viewModel.packTotal,
-                            width: (constraints.maxHeight * 0.28)
-                                .clamp(120.0, 192.0)
-                                .clamp(
-                                  0.0,
-                                  (constraints.maxWidth - 88)
-                                      .clamp(0.0, 192.0),
-                                ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          viewModel.nextPack == null
-                              ? 'Last pack in your stack'
-                              : 'Next: ${viewModel.nextPack!.name}',
-                          textAlign: TextAlign.center,
-                          style:
-                              const TextStyle(color: RareRollColors.muted),
-                        ),
-                      ] else ...[
-                        const Icon(
-                          Icons.style_outlined,
-                          size: 48,
-                          color: RareRollColors.slate,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          viewModel.lastCard == null
-                              ? 'Your next discovery starts here.'
-                              : 'Stack complete.',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        const Text(
-                          'Buy packs in the shop to fill your stack.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: RareRollColors.muted),
-                        ),
-                      ],
-                      const SizedBox(height: 20),
-                      if (active == null && previous != null) ...[
-                        FilledButton(
-                          key: const ValueKey('buy-same'),
-                          onPressed: viewModel.canBuy(previous.id)
-                              ? viewModel.buySamePack
-                              : null,
-                          child: Text(
-                            'Buy Same Pack • ${previous.price} coins',
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                        if (viewModel.coins < previous.price)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text(
-                              'Need ${previous.price - viewModel.coins} more coins. Sell a card below.',
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        const SizedBox(height: 8),
-                      ],
-                      // ── Helper drop notification ──
-                      if (viewModel.lastHelper != null)
-                        Container(
-                          margin: const EdgeInsets.only(bottom: 16),
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: RareRollColors.panel,
-                            border: Border.all(
-                              color: RareRollColors.gold,
-                              width: 2,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.auto_awesome,
-                                color: RareRollColors.gold,
-                                size: 28,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'HELPER FOUND!',
-                                      style: RareRollTheme.heading.copyWith(
-                                        color: RareRollColors.gold,
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                    Text(
-                                      '${viewModel.lastHelper!.name} — ${viewModel.lastHelper!.description}',
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      const SizedBox(height: 24),
-                      CardReveal(
-                        card: viewModel.lastCard,
-                        rewards: viewModel.lastRewards,
-                        packNumber: viewModel.packsOpened,
+                    ),
+                    TickerMode(
+                      enabled: _tabIndex == 2,
+                      child: CollectionScreen(
+                        viewModel: widget.viewModel,
+                        embedded: true,
                       ),
-                      if (viewModel.lastCard != null) ...[
-                        const SizedBox(height: 16),
-                        CardSales(viewModel: viewModel),
-                      ],
-                      const SizedBox(height: 16),
-                      const Text(
-                        'Progress saved automatically',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: RareRollColors.muted,
-                          fontSize: 11,
-                        ),
+                    ),
+                    TickerMode(
+                      enabled: _tabIndex == 3,
+                      child: SpecialCardsScreen(
+                        viewModel: widget.viewModel,
+                        embedded: true,
                       ),
-                    ],
-                  );
-                },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            _dock(),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _hud(BuildContext context) => Container(
+    height: GameTokens.hudHeight,
+    padding: const EdgeInsets.symmetric(horizontal: 10),
+    decoration: const BoxDecoration(
+      color: GameTokens.hud,
+      border: Border(bottom: BorderSide(color: GameTokens.outline, width: 4)),
+    ),
+    child: Row(
+      children: [
+        IconButton(
+          tooltip: 'Back to menu',
+          icon: const Icon(Icons.home_rounded, color: GameTokens.paper),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        const SizedBox(width: 4),
+        Expanded(
+          child: ListenableBuilder(
+            listenable: widget.viewModel,
+            builder: (context, _) => Container(
+              height: 44,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              decoration: const BoxDecoration(
+                color: GameTokens.outline,
+                border: Border(
+                  top: BorderSide(color: Color(0xFF56606A), width: 2),
+                  bottom: BorderSide(color: Color(0xFF11191E), width: 3),
+                ),
+              ),
+              child: Row(
+                children: [
+                  const SizedBox(width: 24, height: 28, child: GameCoinMark()),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: GameCoins(value: widget.viewModel.coins),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
         ),
-      ),
-    );
-  }
+        IconButton(
+          tooltip: 'Settings',
+          icon: const Icon(Icons.settings_rounded, color: GameTokens.quiet),
+          onPressed: () => Navigator.of(context).push(
+            gameRoute<void>(
+              context,
+              (_) => SettingsScreen(viewModel: widget.viewModel),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _dock() => Container(
+    height: GameTokens.dockHeight,
+    padding: const EdgeInsets.fromLTRB(6, 5, 6, 4),
+    decoration: const BoxDecoration(
+      color: GameTokens.hud,
+      border: Border(top: BorderSide(color: GameTokens.outline, width: 4)),
+    ),
+    child: Row(
+      children: [
+        for (var i = 0; i < _labels.length; i++)
+          Expanded(
+            child: Semantics(
+              selected: i == _tabIndex,
+              child: GamePress(
+                child: TextButton(
+                  key: ValueKey('room-$i'),
+                  onPressed: () {
+                    if (_tabIndex != i) {
+                      GameAudioScope.of(context)?.play(GameSound.button);
+                    }
+                    setState(() => _tabIndex = i);
+                  },
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 1,
+                      vertical: 3,
+                    ),
+                    foregroundColor: i == _tabIndex
+                        ? GameTokens.paper
+                        : GameTokens.quiet,
+                    backgroundColor: i == _tabIndex
+                        ? const Color(0xFF48505A)
+                        : Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(7),
+                      side: BorderSide(
+                        color: i == _tabIndex
+                            ? GameTokens.gold
+                            : Colors.transparent,
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      GameRoomIcon(location: _locations[i], size: 35),
+                      const SizedBox(height: 3),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            _labels[i],
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
 }

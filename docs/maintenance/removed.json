@@ -1,0 +1,117 @@
+[
+  {
+    "path": ".local-baseline-tests.log",
+    "bytes": 24854,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-final-tests.log",
+    "bytes": 33038,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-polish-analysis.log",
+    "bytes": 1284,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-polish-final-tests.log",
+    "bytes": 37368,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-polish-motion-tests.log",
+    "bytes": 1102,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-polish-tests.log",
+    "bytes": 37368,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-polish-web.log",
+    "bytes": 1154,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-preview.log",
+    "bytes": 1808,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-analysis.log",
+    "bytes": 198,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-android-verified.log",
+    "bytes": 10344,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-android.log",
+    "bytes": 10804,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-final-tests.log",
+    "bytes": 111462,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-focused.log",
+    "bytes": 27530,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-layout-final.log",
+    "bytes": 35836,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-tests.log",
+    "bytes": 40818,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-verified-tests.log",
+    "bytes": 35566,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-web-verified.log",
+    "bytes": 1154,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-redesign-web.log",
+    "bytes": 1154,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-release-android.log",
+    "bytes": 10728,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-release-web.log",
+    "bytes": 9766,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-release-windows.log",
+    "bytes": 962,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-remaining-tests.log",
+    "bytes": 32838,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  },
+  {
+    "path": ".local-web-final.log",
+    "bytes": 1154,
+    "reason": "untracked local analysis/test/build output; regenerable"
+  }
+]

@@ -7,6 +7,9 @@ require __DIR__ . '/src/bootstrap.php';
 header('X-Content-Type-Options: nosniff');
 try {
     startSession();
+    $action = $_GET['action'] ?? 'session';
+    if ($action === 'setup') respond(['error' => 'Web setup is disabled. Provision accounts privately.'], 403);
+    if (usesSupabase()) { require __DIR__ . '/src/supabase_api.php'; exit; }
     $db = database();
     $store = new Store($db);
     $action = $_GET['action'] ?? 'session';
@@ -16,8 +19,8 @@ try {
         if ($count === false) {
             throw new RuntimeException('Cannot read admin account.');
         }
-        $setup = $count->fetchColumn() === 0;
-        respond(['user' => $_SESSION['user'] ?? null, 'csrf' => $_SESSION['csrf'], 'setup' => $setup]);
+        $setup = false;
+        respond(['user' => $_SESSION['user'] ?? null, 'csrf' => $_SESSION['csrf'], 'setup' => $setup, 'backend' => 'mysql', 'canPublish' => true]);
     }
     if ($method === 'GET' && $action === 'catalog') {
         requireAdmin();
@@ -42,8 +45,9 @@ try {
             respond(['error' => 'Use a 3–80 character username (letters, numbers, dots, underscores, dashes) and a password of at most 72 bytes.'], 422);
         }
         if ($action === 'setup') {
-            // InfinityFree: no loopback restriction — you access remotely.
-            // The setup form is only shown when zero accounts exist.
+            if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+                respond(['error' => 'Create the first account from this computer.'], 403);
+            }
             if (strlen($password) < 12) {
                 respond(['error' => 'Choose a password with at least 12 characters.'], 422);
             }
@@ -73,6 +77,7 @@ try {
             $query->execute([$address]);
         }
         session_regenerate_id(true);
+        $_SESSION['auth_started'] = time();
         $_SESSION['user'] = $username;
         $_SESSION['csrf'] = bin2hex(random_bytes(32));
         respond(['user' => $username, 'csrf' => $_SESSION['csrf']]);
@@ -97,11 +102,13 @@ try {
         respond(['error' => 'Unknown action.'], 404);
     }
     respond($store->read());
+} catch (BackendError $error) {
+    respond(['error' => $error->getMessage(), 'csrf' => $_SESSION['csrf'] ?? null], $error->status);
 } catch (DomainException | JsonException $error) {
     respond(['error' => $error->getMessage()], 422);
 } catch (LogicException $error) {
     respond(['error' => $error->getMessage()], 409);
 } catch (Throwable $error) {
-    error_log((string) $error);
-    respond(['error' => 'The server could not complete this request. Check that MySQL is running and setup has completed.'], 500);
+    error_log('RareRoll API failure: ' . get_class($error));
+    respond(['error' => 'The server could not complete this request. Check the private configuration and backend connection.'], 500);
 }

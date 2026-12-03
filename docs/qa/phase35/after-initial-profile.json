@@ -1,0 +1,146 @@
+{
+  "build": "Flutter Web profile, CanvasKit, Chromium, 412x915 touch, no throttling",
+  "results": [
+    {
+      "run": 0,
+      "startupMs": 1486,
+      "wallMs": 4347,
+      "cpuTaskMs": 4038.318,
+      "scriptMs": 3427.816,
+      "layoutMs": 32.480000000000004,
+      "heapBefore": 22240916,
+      "heapAfterGC": 25168048,
+      "frames": 233,
+      "frameMedianMs": 16.699999999999818,
+      "frameP95Ms": 33.399999999999636,
+      "top": [
+        {
+          "name": "(idle)",
+          "hits": 384
+        },
+        {
+          "name": "(program)",
+          "hits": 153
+        },
+        {
+          "name": "(garbage collector)",
+          "hits": 43
+        },
+        {
+          "name": "",
+          "hits": 22
+        },
+        {
+          "name": "Ab",
+          "hits": 16
+        },
+        {
+          "name": "mark",
+          "hits": 13
+        },
+        {
+          "name": "toSkPaint$1$defaultBlurTileMode",
+          "hits": 12
+        },
+        {
+          "name": "mark",
+          "hits": 12
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "startupMs": 1136,
+      "wallMs": 4648,
+      "cpuTaskMs": 4238.331999999999,
+      "scriptMs": 3693.0040000000004,
+      "layoutMs": 30.703999999999997,
+      "heapBefore": 22230576,
+      "heapAfterGC": 25175440,
+      "frames": 238,
+      "frameMedianMs": 16.699999999999818,
+      "frameP95Ms": 33.40000000000009,
+      "top": [
+        {
+          "name": "(idle)",
+          "hits": 372
+        },
+        {
+          "name": "(program)",
+          "hits": 128
+        },
+        {
+          "name": "(garbage collector)",
+          "hits": 36
+        },
+        {
+          "name": "SizedSpanRepresentation__updateSizes",
+          "hits": 14
+        },
+        {
+          "name": "",
+          "hits": 13
+        },
+        {
+          "name": "mark",
+          "hits": 11
+        },
+        {
+          "name": "wasm-function[2079]",
+          "hits": 10
+        },
+        {
+          "name": "wasm-function[441]",
+          "hits": 10
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "startupMs": 1266,
+      "wallMs": 4067,
+      "cpuTaskMs": 3558.37,
+      "scriptMs": 2959.4320000000002,
+      "layoutMs": 30.458,
+      "heapBefore": 22229604,
+      "heapAfterGC": 25170008,
+      "frames": 223,
+      "frameMedianMs": 16.699999999999818,
+      "frameP95Ms": 33.399999999999636,
+      "top": [
+        {
+          "name": "(idle)",
+          "hits": 490
+        },
+        {
+          "name": "(program)",
+          "hits": 131
+        },
+        {
+          "name": "(garbage collector)",
+          "hits": 39
+        },
+        {
+          "name": "",
+          "hits": 20
+        },
+        {
+          "name": "SizedSpanRepresentation__updateSizes",
+          "hits": 15
+        },
+        {
+          "name": "wasm-function[2579]",
+          "hits": 12
+        },
+        {
+          "name": "createImageBitmap",
+          "hits": 12
+        },
+        {
+          "name": "mark",
+          "hits": 10
+        }
+      ]
+    }
+  ]
+}

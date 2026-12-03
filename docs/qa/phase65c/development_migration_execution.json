@@ -1,0 +1,834 @@
+{
+  "dateSingapore": "2026-12-03",
+  "projectRef": "bimbaptpquotgbrlooze",
+  "projectUrl": "https://bimbaptpquotgbrlooze.supabase.co",
+  "authorization": "User explicitly confirmed the development target and authorized all three reviewed migrations and their verification. No authorization for accounts, production import, deployment or Flutter changes.",
+  "preflight": {
+    "users": 0,
+    "buckets": 0,
+    "objects": 0,
+    "rls_trigger": {
+      "tags": [
+        "CREATE TABLE",
+        "CREATE TABLE AS",
+        "SELECT INTO"
+      ],
+      "event": "ddl_command_end",
+      "enabled": "O",
+      "function": "rls_auto_enable()"
+    },
+    "rpc_collisions": [],
+    "postgres_version": "17.12",
+    "storage_policies": [],
+    "helper_definition": "CREATE OR REPLACE FUNCTION public.rls_auto_enable()\n RETURNS event_trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nDECLARE\n  cmd record;\n  tbl name;\nBEGIN\n  FOR cmd IN\n    SELECT *\n    FROM pg_event_trigger_ddl_commands()\n    WHERE command_tag IN ('CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO')\n      AND object_type IN ('table','partitioned table')\n  LOOP\n     IF cmd.schema_name IS NOT NULL AND cmd.schema_name IN ('public') AND cmd.schema_name NOT IN ('pg_catalog','information_schema') AND cmd.schema_name NOT LIKE 'pg_toast%' AND cmd.schema_name NOT LIKE 'pg_temp%' THEN\n      BEGIN\n        SELECT c.relname INTO tbl FROM pg_catalog.pg_class c WHERE c.oid = cmd.objid;\n        EXECUTE format('alter table if exists %I.%I enable row level security', cmd.schema_name, tbl);\n        RAISE LOG 'rls_auto_enable: enabled RLS on %', cmd.object_identity;\n      EXCEPTION\n        WHEN OTHERS THEN\n          RAISE LOG 'rls_auto_enable: failed to enable RLS on %', cmd.object_identity;\n      END;\n     ELSE\n        RAISE LOG 'rls_auto_enable: skip % (either system schema or not in enforced list: %.)', cmd.object_identity, cmd.schema_name;\n     END IF;\n  END LOOP;\nEND;\n$function$\n",
+    "helper_permissions": {
+      "anon": true,
+      "authenticated": true
+    },
+    "private_schema_exists": false,
+    "storage_policy_permission": true
+  },
+  "migrations": [
+    {
+      "order": 1,
+      "source": "supabase/migrations/20261202174533_rareroll_catalog_storage.sql",
+      "approvedSha256Utf8Lf": "8a30d602af4598ddf0288b5b314df03ee2f255f36f2e9f694049db3d03231c81",
+      "appliedMigration": {
+        "version": "20261202184317",
+        "name": "rareroll_catalog_storage"
+      },
+      "applyResult": {
+        "success": true
+      },
+      "historyAfterStep": [
+        {
+          "version": "20261202184317",
+          "name": "rareroll_catalog_storage"
+        }
+      ],
+      "verification": {
+        "draft": {
+          "empty": true,
+          "revision": 0
+        },
+        "users": 0,
+        "tables": [
+          {
+            "rls": true,
+            "name": "admin_member",
+            "owner": "postgres"
+          },
+          {
+            "rls": true,
+            "name": "catalog_draft",
+            "owner": "postgres"
+          },
+          {
+            "rls": true,
+            "name": "catalog_release",
+            "owner": "postgres"
+          },
+          {
+            "rls": true,
+            "name": "catalog_current",
+            "owner": "postgres"
+          }
+        ],
+        "buckets": 0,
+        "members": 0,
+        "objects": 0,
+        "releases": 0,
+        "functions": [],
+        "helper_anon": false,
+        "automatic_rls": true,
+        "current_empty": true,
+        "private_policies": [],
+        "storage_policies": [],
+        "helper_definition": "CREATE OR REPLACE FUNCTION public.rls_auto_enable()\n RETURNS event_trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nDECLARE\n  cmd record;\n  tbl name;\nBEGIN\n  FOR cmd IN\n    SELECT *\n    FROM pg_event_trigger_ddl_commands()\n    WHERE command_tag IN ('CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO')\n      AND object_type IN ('table','partitioned table')\n  LOOP\n     IF cmd.schema_name IS NOT NULL AND cmd.schema_name IN ('public') AND cmd.schema_name NOT IN ('pg_catalog','information_schema') AND cmd.schema_name NOT LIKE 'pg_toast%' AND cmd.schema_name NOT LIKE 'pg_temp%' THEN\n      BEGIN\n        SELECT c.relname INTO tbl FROM pg_catalog.pg_class c WHERE c.oid = cmd.objid;\n        EXECUTE format('alter table if exists %I.%I enable row level security', cmd.schema_name, tbl);\n        RAISE LOG 'rls_auto_enable: enabled RLS on %', cmd.object_identity;\n      EXCEPTION\n        WHEN OTHERS THEN\n          RAISE LOG 'rls_auto_enable: failed to enable RLS on %', cmd.object_identity;\n      END;\n     ELSE\n        RAISE LOG 'rls_auto_enable: skip % (either system schema or not in enforced list: %.)', cmd.object_identity, cmd.schema_name;\n     END IF;\n  END LOOP;\nEND;\n$function$\n",
+        "client_table_access": [],
+        "helper_authenticated": false,
+        "client_sequence_access": []
+      }
+    },
+    {
+      "order": 2,
+      "source": "supabase/migrations/20261202174538_rareroll_catalog_api.sql",
+      "approvedSha256Utf8Lf": "e3728fed6eebb4671d9334c7df684c12840dbbe3636a6aead2cdcd28671e1457",
+      "appliedMigration": {
+        "version": "20261202184515",
+        "name": "rareroll_catalog_api"
+      },
+      "applyResult": {
+        "success": true
+      },
+      "historyAfterStep": [
+        {
+          "version": "20261202184317",
+          "name": "rareroll_catalog_storage"
+        },
+        {
+          "version": "20261202184515",
+          "name": "rareroll_catalog_api"
+        }
+      ],
+      "verification": {
+        "users": 0,
+        "tables": [
+          {
+            "rls": true,
+            "name": "admin_member"
+          },
+          {
+            "rls": true,
+            "name": "catalog_draft"
+          },
+          {
+            "rls": true,
+            "name": "catalog_release"
+          },
+          {
+            "rls": true,
+            "name": "catalog_current"
+          }
+        ],
+        "buckets": 0,
+        "members": 0,
+        "objects": 0,
+        "releases": 0,
+        "functions": [
+          {
+            "anon": false,
+            "name": "rr_admin_draft",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_history",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_release",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_save",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": true,
+            "name": "rr_catalog_v1",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": true,
+            "name": "active_catalog",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "integer_between",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "name": "read_draft",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "release_catalog",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "release_history",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "require_admin",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "name": "save_draft",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "validate_catalog",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          }
+        ],
+        "draft_revision": 0,
+        "public_catalog": null,
+        "private_policies": 0,
+        "storage_policies": 0,
+        "schema_permissions": {
+          "anon_usage": true,
+          "auth_usage": true,
+          "anon_create": false,
+          "auth_create": false
+        },
+        "direct_client_access": 0
+      }
+    },
+    {
+      "order": 3,
+      "source": "supabase/migrations/20261202175952_rareroll_admin_security_assets.sql",
+      "approvedSha256Utf8Lf": "7d5f972a454abf5bbd57ec97c181076118550f1c2a8438ccbe8d8bab8e09ec87",
+      "appliedMigration": {
+        "version": "20261202184547",
+        "name": "rareroll_admin_security_assets"
+      },
+      "applyResult": {
+        "success": true
+      },
+      "historyAfterStep": [
+        {
+          "version": "20261202184317",
+          "name": "rareroll_catalog_storage"
+        },
+        {
+          "version": "20261202184515",
+          "name": "rareroll_catalog_api"
+        },
+        {
+          "version": "20261202184547",
+          "name": "rareroll_admin_security_assets"
+        }
+      ],
+      "verification": {
+        "draft": {
+          "empty": true,
+          "revision": 0
+        },
+        "users": 0,
+        "assets": 0,
+        "bucket": {
+          "id": "rr-art",
+          "name": "rr-art",
+          "limit": 5242880,
+          "mimes": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ],
+          "public": false,
+          "lifecycle": null,
+          "versioning": "DISABLED"
+        },
+        "tables": [
+          {
+            "rls": true,
+            "name": "admin_member",
+            "owner": "postgres"
+          },
+          {
+            "rls": true,
+            "name": "catalog_draft",
+            "owner": "postgres"
+          },
+          {
+            "rls": true,
+            "name": "catalog_current",
+            "owner": "postgres"
+          },
+          {
+            "rls": true,
+            "name": "asset",
+            "owner": "postgres"
+          },
+          {
+            "rls": true,
+            "name": "release_asset",
+            "owner": "postgres"
+          },
+          {
+            "rls": true,
+            "name": "catalog_release",
+            "owner": "postgres"
+          }
+        ],
+        "buckets": 1,
+        "members": 0,
+        "objects": 0,
+        "releases": 0,
+        "functions": [
+          {
+            "anon": false,
+            "name": "rr_admin_asset",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_draft",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_history",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_invited",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_release",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_save",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "rr_admin_session",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": true,
+            "name": "rr_asset_v1",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": true,
+            "name": "rr_catalog_v1",
+            "schema": "public",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": true,
+            "name": "active_catalog",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "admin_session",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": true,
+            "name": "asset_access",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "bind_release_assets",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "name": "integer_between",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "name": "invited_admin",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "read_draft",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "record_legacy_version",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "name": "release_catalog",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "release_history",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "require_admin",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          },
+          {
+            "anon": true,
+            "name": "resolve_asset",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "save_draft",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "stage_asset",
+            "schema": "rareroll_private",
+            "definer": true,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": true
+          },
+          {
+            "anon": false,
+            "name": "valid_art",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          },
+          {
+            "anon": false,
+            "name": "validate_catalog",
+            "schema": "rareroll_private",
+            "definer": false,
+            "settings": [
+              "search_path=\"\""
+            ],
+            "authenticated": false
+          }
+        ],
+        "helper_anon": false,
+        "storage_rls": true,
+        "automatic_rls": true,
+        "public_catalog": null,
+        "release_assets": 0,
+        "private_policies": 0,
+        "release_triggers": [
+          {
+            "name": "rr_bind_release_assets",
+            "enabled": "O",
+            "definition": "CREATE TRIGGER rr_bind_release_assets AFTER INSERT ON rareroll_private.catalog_release FOR EACH ROW EXECUTE FUNCTION rareroll_private.bind_release_assets()"
+          },
+          {
+            "name": "rr_record_legacy_version",
+            "enabled": "O",
+            "definition": "CREATE TRIGGER rr_record_legacy_version BEFORE INSERT ON rareroll_private.catalog_release FOR EACH ROW EXECUTE FUNCTION rareroll_private.record_legacy_version()"
+          }
+        ],
+        "storage_policies": [
+          {
+            "cmd": "INSERT",
+            "qual": null,
+            "roles": [
+              "authenticated"
+            ],
+            "tablename": "objects",
+            "permissive": "PERMISSIVE",
+            "policyname": "rr_art_insert",
+            "schemaname": "storage",
+            "with_check": "((bucket_id = 'rr-art'::text) AND rareroll_private.asset_access(name, true))"
+          },
+          {
+            "cmd": "SELECT",
+            "qual": "((bucket_id = 'rr-art'::text) AND rareroll_private.asset_access(name, false))",
+            "roles": [
+              "anon",
+              "authenticated"
+            ],
+            "tablename": "objects",
+            "permissive": "PERMISSIVE",
+            "policyname": "rr_art_read",
+            "schemaname": "storage",
+            "with_check": null
+          }
+        ],
+        "helper_definition": "CREATE OR REPLACE FUNCTION public.rls_auto_enable()\n RETURNS event_trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nDECLARE\n  cmd record;\n  tbl name;\nBEGIN\n  FOR cmd IN\n    SELECT *\n    FROM pg_event_trigger_ddl_commands()\n    WHERE command_tag IN ('CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO')\n      AND object_type IN ('table','partitioned table')\n  LOOP\n     IF cmd.schema_name IS NOT NULL AND cmd.schema_name IN ('public') AND cmd.schema_name NOT IN ('pg_catalog','information_schema') AND cmd.schema_name NOT LIKE 'pg_toast%' AND cmd.schema_name NOT LIKE 'pg_temp%' THEN\n      BEGIN\n        SELECT c.relname INTO tbl FROM pg_catalog.pg_class c WHERE c.oid = cmd.objid;\n        EXECUTE format('alter table if exists %I.%I enable row level security', cmd.schema_name, tbl);\n        RAISE LOG 'rls_auto_enable: enabled RLS on %', cmd.object_identity;\n      EXCEPTION\n        WHEN OTHERS THEN\n          RAISE LOG 'rls_auto_enable: failed to enable RLS on %', cmd.object_identity;\n      END;\n     ELSE\n        RAISE LOG 'rls_auto_enable: skip % (either system schema or not in enforced list: %.)', cmd.object_identity, cmd.schema_name;\n     END IF;\n  END LOOP;\nEND;\n$function$\n",
+        "direct_client_access": 0,
+        "helper_authenticated": false,
+        "unknown_public_asset": null,
+        "legacy_version_exists": true,
+        "client_sequence_access": 0
+      }
+    }
+  ],
+  "authorizationTests": {
+    "success": true,
+    "query": "begin read only;\nset local role anon;\ndo $verify$\nbegin\n    if public.rr_catalog_v1() is not null then raise exception 'Unexpected public release'; end if;\n    if public.rr_asset_v1('00000000000000000000000000000000.png') is not null then raise exception 'Unexpected public asset'; end if;\n    begin perform public.rr_admin_draft(); raise exception 'Anonymous draft access allowed'; exception when insufficient_privilege then null; end;\n    begin perform 1 from rareroll_private.catalog_draft; raise exception 'Anonymous direct table access allowed'; exception when insufficient_privilege then null; end;\nend;\n$verify$;\nset local role authenticated;\nselect set_config('request.jwt.claim.sub','',true),set_config('request.jwt.claim','',true),set_config('request.jwt.claims','{\"sub\":\"00000000-0000-0000-0000-000000000001\",\"aal\":\"aal2\",\"role\":\"authenticated\"}',true);\ndo $verify$\nbegin\n    begin perform public.rr_admin_invited(); raise exception 'Nonmember invitation gate bypassed'; exception when insufficient_privilege then null; end;\n    begin perform public.rr_admin_session(); raise exception 'Nonmember session gate bypassed'; exception when insufficient_privilege then null; end;\n    begin perform public.rr_admin_draft(); raise exception 'Nonmember draft read allowed'; exception when insufficient_privilege then null; end;\n    begin perform public.rr_admin_history(null); raise exception 'Nonmember history read allowed'; exception when insufficient_privilege then null; end;\n    begin perform public.rr_admin_save(0,'{}'::jsonb); raise exception 'Nonmember draft save allowed'; exception when insufficient_privilege then null; end;\n    begin perform public.rr_admin_release(null,0,null); raise exception 'Nonmember publish allowed'; exception when insufficient_privilege then null; end;\n    begin perform public.rr_admin_asset('00000000000000000000000000000000.png',repeat('0',64),1,'image/png'); raise exception 'Nonmember artwork staging allowed'; exception when insufficient_privilege then null; end;\n    begin perform 1 from rareroll_private.catalog_release; raise exception 'Nonmember direct release access allowed'; exception when insufficient_privilege then null; end;\nend;\n$verify$;\nselect set_config('request.jwt.claims','{\"sub\":\"00000000-0000-0000-0000-000000000001\",\"aal\":\"aal1\",\"role\":\"authenticated\"}',true);\ndo $verify$\nbegin\n    begin perform public.rr_admin_draft(); raise exception 'AAL1 draft access allowed'; exception when insufficient_privilege then null; end;\n    begin perform public.rr_admin_session(); raise exception 'AAL1 session access allowed'; exception when insufficient_privilege then null; end;\nend;\n$verify$;\nrollback;",
+    "result": [
+      {
+        "set_config": "{\"sub\":\"00000000-0000-0000-0000-000000000001\",\"aal\":\"aal1\",\"role\":\"authenticated\"}"
+      }
+    ]
+  },
+  "automaticRlsTest": {
+    "success": true,
+    "query": "begin;\ncreate table public.rr_phase65c_rls_probe (id integer);\ndo $verify$\nbegin\n    if not exists (\n        select 1 from pg_catalog.pg_class\n        where oid='public.rr_phase65c_rls_probe'::regclass and relrowsecurity\n    ) then\n        raise exception 'Automatic RLS did not enable row security on the verification table';\n    end if;\n    if not exists (\n        select 1 from pg_catalog.pg_event_trigger\n        where evtname='ensure_rls' and evtenabled='O'\n          and evtfoid='public.rls_auto_enable()'::regprocedure\n    ) then\n        raise exception 'Automatic RLS trigger changed unexpectedly';\n    end if;\nend;\n$verify$;\nselect relname,relrowsecurity from pg_catalog.pg_class where oid='public.rr_phase65c_rls_probe'::regclass;\nrollback;",
+    "result": [
+      {
+        "relname": "rr_phase65c_rls_probe",
+        "relrowsecurity": true
+      }
+    ],
+    "rolledBack": true
+  },
+  "finalState": {
+    "users": 0,
+    "assets": 0,
+    "members": 0,
+    "releases": 0,
+    "draft_empty": true,
+    "helper_anon": false,
+    "current_role": "postgres",
+    "automatic_rls": true,
+    "current_empty": true,
+    "probe_removed": true,
+    "public_tables": 0,
+    "release_assets": 0,
+    "uploaded_objects": 0,
+    "helper_authenticated": false
+  },
+  "advisors": {
+    "security": {
+      "result": {
+        "lints": [
+          {
+            "name": "rls_enabled_no_policy",
+            "title": "RLS Enabled No Policy",
+            "level": "INFO",
+            "facing": "EXTERNAL",
+            "categories": [
+              "SECURITY"
+            ],
+            "description": "Detects cases where row level security (RLS) has been enabled on a table but no RLS policies have been created.",
+            "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+            "count": 6,
+            "findings": [
+              {
+                "detail": "Table \\`rareroll_private.admin_member\\` has RLS enabled, but no policies exist",
+                "metadata": {
+                  "name": "admin_member",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.453Z"
+              },
+              {
+                "detail": "Table \\`rareroll_private.asset\\` has RLS enabled, but no policies exist",
+                "metadata": {
+                  "name": "asset",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.453Z"
+              },
+              {
+                "detail": "Table \\`rareroll_private.catalog_current\\` has RLS enabled, but no policies exist",
+                "metadata": {
+                  "name": "catalog_current",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.453Z"
+              },
+              {
+                "detail": "Table \\`rareroll_private.catalog_draft\\` has RLS enabled, but no policies exist",
+                "metadata": {
+                  "name": "catalog_draft",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.453Z"
+              },
+              {
+                "detail": "Table \\`rareroll_private.catalog_release\\` has RLS enabled, but no policies exist",
+                "metadata": {
+                  "name": "catalog_release",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.453Z"
+              },
+              {
+                "detail": "Table \\`rareroll_private.release_asset\\` has RLS enabled, but no policies exist",
+                "metadata": {
+                  "name": "release_asset",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.453Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "performance": {
+      "result": {
+        "lints": [
+          {
+            "name": "unused_index",
+            "title": "Unused Index",
+            "level": "INFO",
+            "facing": "EXTERNAL",
+            "categories": [
+              "PERFORMANCE"
+            ],
+            "description": "Detects if an index has never been used and may be a candidate for removal.",
+            "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index",
+            "count": 3,
+            "findings": [
+              {
+                "detail": "Index \\`catalog_release_restored_from_idx\\` on table \\`rareroll_private.catalog_release\\` has not been used",
+                "metadata": {
+                  "name": "catalog_release",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.584Z"
+              },
+              {
+                "detail": "Index \\`asset_staged_by_idx\\` on table \\`rareroll_private.asset\\` has not been used",
+                "metadata": {
+                  "name": "asset",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.584Z"
+              },
+              {
+                "detail": "Index \\`release_asset_id_idx\\` on table \\`rareroll_private.release_asset\\` has not been used",
+                "metadata": {
+                  "name": "release_asset",
+                  "type": "table",
+                  "schema": "rareroll_private"
+                },
+                "observed_at": "2026-12-02T18:46:41.584Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "health": {
+      "result": {
+        "lints": []
+      }
+    }
+  }
+}

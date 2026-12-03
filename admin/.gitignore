@@ -1,0 +1,7 @@
+/config.local.php
+/storage/*
+!/storage/.gitkeep
+/tools/*.phar
+/tests/output/
+
+/tools/.phpunit.result.cache

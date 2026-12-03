@@ -13,6 +13,7 @@ class PackGame {
     : _generator = generator ?? CardGenerator(),
       catalog = catalog ?? GameCatalog.starter() {
     _coins = this.catalog.startingCoins;
+    ensurePack();
   }
 
   final CardGenerator _generator;
@@ -22,14 +23,15 @@ class PackGame {
   static const maxTapStrengthLevel = 10;
   int get tapStrengthLevel => _tapStrengthLevel;
   int get tapStrength => 1 + _tapStrengthLevel;
+
   /// Effective manual tap power with helper bonus.
-  int get effectiveTapPower =>
-      ((1 + _tapStrengthLevel) * (1 + _helpers.manualTapBonus)).floor();
+  int get effectiveTapPower => _tapPowerAt(_tapStrengthLevel);
+  int _tapPowerAt(int level) =>
+      ((1 + level) * (1 + _helpers.manualTapBonus)).floor();
+  int get nextEffectiveTapPower =>
+      _tapPowerAt(min(_tapStrengthLevel + 1, maxTapStrengthLevel));
   int get tapUpgradeCost => 30 * (1 << _tapStrengthLevel);
-  bool get upgradeWouldStrandPlayer =>
-      _activePack == null &&
-      _storedPacks.isEmpty &&
-      _coins - tapUpgradeCost + saleTotal < catalog.pack('beginner')!.price;
+  bool get upgradeWouldStrandPlayer => false;
   bool get canUpgradeTap =>
       !_resolving &&
       _tapStrengthLevel < maxTapStrengthLevel &&
@@ -43,20 +45,88 @@ class PackGame {
     return true;
   }
 
+  // Convenience unlocks are separate from the explicit on/off switches.
+  static const autoSellCost = 500;
+  static const autoBuyCost = 1000;
+  bool _autoSellUnlocked = false;
+  bool _autoSellEnabled = false;
+  bool _autoBuyUnlocked = false;
+  bool _autoBuyEnabled = false;
+  String _autoBuyPackId = 'beginner';
+  bool _reducedMotion = false;
+  static const defaultMusicVolume = .35;
+  static const defaultEffectsVolume = .65;
+  double musicVolume = defaultMusicVolume;
+  double effectsVolume = defaultEffectsVolume;
+
+  static double _readVolume(Object? value, double fallback) =>
+      value is num && value.isFinite
+      ? value.clamp(0.0, 1.0).toDouble()
+      : fallback;
+  bool _vibrationEnabled = false;
+  int _lastAutoSale = 0;
+  bool get autoSellUnlocked => _autoSellUnlocked;
+  bool get autoSellEnabled => _autoSellEnabled;
+  bool get autoBuyUnlocked => _autoBuyUnlocked;
+  bool get autoBuyEnabled => _autoBuyEnabled;
+  String get autoBuyPackId => _autoBuyPackId;
+  PackDefinition? get autoBuyPack => catalog.pack(_autoBuyPackId);
+  bool get reducedMotion => _reducedMotion;
+  bool get vibrationEnabled => _vibrationEnabled;
+  bool setVibrationEnabled(bool enabled) {
+    if (enabled == _vibrationEnabled) return false;
+    _vibrationEnabled = enabled;
+    return true;
+  }
+
+  int get lastAutoSale => _lastAutoSale;
+  bool _canSpendOnUpgrade(int cost) => !_resolving && _coins >= cost;
+  bool get canUnlockAutoSell =>
+      !_autoSellUnlocked && _canSpendOnUpgrade(autoSellCost);
+  bool get canUnlockAutoBuy => false;
+
+  bool unlockAutoSell() {
+    if (!canUnlockAutoSell) return false;
+    _coins -= autoSellCost;
+    _autoSellUnlocked = true;
+    return true;
+  }
+
+  bool unlockAutoBuy() => false;
+
+  bool setAutoSellEnabled(bool enabled) {
+    if (_resolving || !_autoSellUnlocked || enabled == _autoSellEnabled) {
+      return false;
+    }
+    _autoSellEnabled = enabled;
+    return true;
+  }
+
+  bool setAutoBuyEnabled(bool enabled) => false;
+  bool selectAutoBuyPack(String id) => false;
+
+  bool setReducedMotion(bool enabled) {
+    if (enabled == _reducedMotion) return false;
+    _reducedMotion = enabled;
+    return true;
+  }
+
   // ── Auto-tapper ──
 
   int _autoTapperLevel = 0;
   static const maxAutoTapperLevel = 10;
   int get autoTapperLevel => _autoTapperLevel;
+
   /// +0.5 progress per second per level, boosted by Clockwork Owl helper.
-  double get autoProgressPerSecond =>
-      0.5 * _autoTapperLevel * (1 + _helpers.autoSpeedBonus);
+  double get autoProgressPerSecond => _autoProgressAt(_autoTapperLevel);
+  double _autoProgressAt(int level) =>
+      0.5 * level * (1 + _helpers.autoSpeedBonus);
+  double get nextAutoProgressPerSecond =>
+      _autoProgressAt(min(_autoTapperLevel + 1, maxAutoTapperLevel));
   int get autoTapperCost => 200 * (1 << _autoTapperLevel);
   bool get autoTapperMaxed => _autoTapperLevel >= maxAutoTapperLevel;
   bool get canBuyAutoTapper =>
-      !_resolving &&
-      !autoTapperMaxed &&
-      _coins >= autoTapperCost;
+      !autoTapperMaxed && _canSpendOnUpgrade(autoTapperCost);
 
   bool buyAutoTapper() {
     if (!canBuyAutoTapper) return false;
@@ -70,29 +140,22 @@ class PackGame {
 
   /// Apply elapsed-time auto-tapper progress. Returns true if game state changed.
   bool applyAutoTap(double deltaSeconds) {
-    if (_autoTapperLevel == 0 || !canTap) return false;
+    // Discard background gaps and invalid deltas: no offline catch-up or unbounded loop.
+    if (_resolving ||
+        !deltaSeconds.isFinite ||
+        deltaSeconds <= 0 ||
+        deltaSeconds > 1) {
+      return false;
+    }
+    if (_autoTapperLevel == 0 || !canTap) {
+      _autoProgress = 0;
+      return false;
+    }
     _autoProgress += autoProgressPerSecond * deltaSeconds;
     if (_autoProgress < 1) return false;
     final wholeTaps = _autoProgress.toInt();
     _autoProgress -= wholeTaps;
-    bool changed = false;
-    for (int i = 0; i < wholeTaps; i++) {
-      // Use tap strength of 1 per auto-tick (auto-tapper has its own rate).
-      if (_progress + 1 >= effectiveRequiredProgress) {
-        _resolving = true;
-        try {
-          _completePack();
-        } finally {
-          _resolving = false;
-        }
-        changed = true;
-        if (_activePack == null) break; // no more packs to open
-      } else {
-        _progress += 1;
-        changed = true;
-      }
-    }
-    return changed;
+    return _applyProgress(wholeTaps);
   }
 
   // ── Helpers ──
@@ -102,6 +165,9 @@ class PackGame {
   HelperDefinition? _lastHelper;
   HelperDefinition? get lastHelper => _lastHelper;
 
+  /// Special Cards live exclusively in _helpers, never the saleable inventory.
+  bool isSpecialCard(String id) => HelperDefinition.find(id) != null;
+
   /// Helper drop chances per pack tier (independent bonus roll).
   static const _helperChances = <String, double>{
     'beginner': 0,
@@ -110,6 +176,8 @@ class PackGame {
     'premium': 0.01,
     'legendary': 0.02,
   };
+
+  double specialCardDropChance(String packId) => _helperChances[packId] ?? 0;
 
   /// Roll for a helper card bonus. Returns the awarded helper or null.
   HelperDefinition? _rollHelper(PackDefinition pack) {
@@ -138,19 +206,20 @@ class PackGame {
   );
   final Map<String, int> _ownedCards = {};
   bool _resolving = false;
+  bool _openingPending = false;
+  bool get openingPending => _openingPending;
   int _progress = 0;
   int _packsOpened = 0;
   List<CardDefinition> _lastRewards = const [];
+  List<bool> _lastFirstDiscoveries = const [];
   final Set<String> _discovered = {};
 
   int get coins => _coins;
   PackDefinition? get activePack {
-    _advanceQueue();
     return _activePack;
   }
 
   PackDefinition? get nextPack {
-    _advanceQueue();
     return _queue.isEmpty ? null : catalog.pack(_queue.first.packId);
   }
 
@@ -164,24 +233,32 @@ class PackGame {
   int get storedPackTotal =>
       _storedPacks.values.fold(0, (sum, count) => sum + count);
   Map<String, int> get ownedCards => Map.unmodifiable(_ownedCards);
+  int ownedCount(String id) => _ownedCards[id] ?? 0;
+  int get ownedCardTotal =>
+      _ownedCards.values.fold(0, (sum, count) => sum + count);
+  bool isDiscovered(String id) => _discovered.contains(id);
+  int get discoveredCount => _discovered.length;
   int get progress => _progress;
   int get packsOpened => _packsOpened;
   CardDefinition? get lastCard => _lastRewards.firstOrNull;
   List<CardDefinition> get lastRewards => _lastRewards;
+  List<bool> get lastFirstDiscoveries => _lastFirstDiscoveries;
   Set<String> get discovered => Set.unmodifiable(_discovered);
 
   /// Effective required progress with Pack Whisperer reduction.
   int get effectiveRequiredProgress {
     final base = activePack?.tapsRequired ?? 0;
+    if (base == 0) return 0;
     return max(1, (base * (1 - _helpers.progressReduction)).ceil());
   }
+
   int get tapsRequired => effectiveRequiredProgress;
   int get tapsRemaining => tapsRequired == 0
       ? 0
       : ((tapsRequired - _progress) / effectiveTapPower).ceil();
   double get progressFraction =>
       tapsRequired == 0 ? 0 : _progress / tapsRequired;
-  bool get canTap => !_resolving && activePack != null;
+  bool get canTap => !_resolving && !_openingPending && activePack != null;
 
   /// Sale value with Golden Dealer bonus.
   int cardSaleValue(CardDefinition card) =>
@@ -192,29 +269,38 @@ class PackGame {
     (total, card) => total + cardSaleValue(card) * (_ownedCards[card.id] ?? 0),
   );
 
-  bool canBuy(String packId) {
-    final pack = catalog.pack(packId);
-    return !_resolving &&
-        pack != null &&
-        pack.available &&
-        _coins >= pack.price;
+  // Compatibility stubs for old callers. Pack purchasing is retired.
+  bool canBuy(String packId) => false;
+  bool buyPack(String packId) => false;
+
+  /// One shared activation path: grandfathered paid FIFO first, free RNG second.
+  bool ensurePack() {
+    if (_resolving || _openingPending || _activePack != null) return false;
+    _advanceQueue();
+    if (_activePack == null) {
+      final pool = catalog.packs.where(
+        (p) => p.spawnEnabled && p.spawnWeight > 0,
+      );
+      final total = pool.fold(0.0, (sum, p) => sum + p.spawnWeight);
+      var roll = _generator.random.nextDouble() * total;
+      for (final pack in pool) {
+        roll -= pack.spawnWeight;
+        if (roll < 0) {
+          _activePack = pack;
+          break;
+        }
+      }
+      _activePack ??= pool.last;
+      _progress = 0;
+    }
+    return true;
   }
 
-  /// Each purchase charges once and joins the end of the paid pack queue.
-  bool buyPack(String packId) {
-    if (!canBuy(packId)) return false;
-    final pack = catalog.pack(packId)!;
-    final queue = _queue;
-    _coins -= pack.price;
-    if (queue.isNotEmpty && queue.last.packId == packId) {
-      queue.last.count++;
-    } else {
-      queue.add(_PackBatch(packId, 1));
-    }
-    _storedPacks.update(packId, (count) => count + 1, ifAbsent: () => 1);
-    _lastPurchasedPack = pack;
-    _advanceQueue();
-    return true;
+  /// Finish only the committed result; never calculates or grants rewards.
+  bool finishOpening() {
+    if (!_openingPending) return false;
+    _openingPending = false;
+    return ensurePack();
   }
 
   /// Activate only an already-paid pack. Extra progress never crosses this boundary.
@@ -234,30 +320,43 @@ class PackGame {
     _progress = 0;
   }
 
-  /// Complete the current pack: award cards, roll for helper, advance queue.
+  /// Commit one pack reward. The controller later advances the opening boundary.
   void _completePack() {
     final count = _generator.cardCount(_activePack!);
     final rewards = List.generate(
       count,
       (_) => _generator.draw(_activePack!, catalog.cards),
     );
+    _lastHelper = _rollHelper(_activePack!);
+    _lastAutoSale = 0;
+    final firstDiscoveries = <bool>[];
     for (final card in rewards) {
-      _ownedCards.update(card.id, (count) => count + 1, ifAbsent: () => 1);
+      // Read permanent history before awarding this copy; register afterward.
+      firstDiscoveries.add(!_discovered.contains(card.id));
+      if (_autoSellEnabled) {
+        _lastAutoSale += cardSaleValue(card);
+      } else {
+        _ownedCards.update(card.id, (count) => count + 1, ifAbsent: () => 1);
+      }
       _discovered.add(card.id);
     }
+    _coins += _lastAutoSale;
     _lastRewards = List.unmodifiable(rewards);
-    _lastHelper = _rollHelper(_activePack!);
+    _lastFirstDiscoveries = List.unmodifiable(firstDiscoveries);
     _lastOpenedPack = _activePack;
     _packsOpened++;
     _activePack = null;
     _progress = 0;
-    _advanceQueue();
+    _autoProgress = 0;
+    _openingPending = true;
   }
 
-  /// Only the active paid pack can complete. No progress carries to another pack.
-  bool tap() {
+  /// Only the active pack can complete. No progress carries to another pack.
+  bool tap() => _applyProgress(effectiveTapPower);
+
+  bool _applyProgress(int amount) {
     if (!canTap) return false;
-    if (_progress + effectiveTapPower >= effectiveRequiredProgress) {
+    if (_progress + amount >= effectiveRequiredProgress) {
       _resolving = true;
       try {
         _completePack();
@@ -265,15 +364,16 @@ class PackGame {
         _resolving = false;
       }
     } else {
-      _progress += effectiveTapPower;
+      _progress += amount;
     }
     return true;
   }
 
   /// Each successful sale removes one owned copy before crediting its value.
   bool sellOne(String cardId) {
+    if (isSpecialCard(cardId)) return false;
     if (_resolving || (_ownedCards[cardId] ?? 0) == 0) return false;
-    final card = catalog.cards.where((card) => card.id == cardId).firstOrNull;
+    final card = catalog.card(cardId);
     if (card == null) return false;
     final remaining = _ownedCards[cardId]! - 1;
     if (remaining == 0) {
@@ -297,32 +397,92 @@ class PackGame {
 
   Map<String, dynamic> toJson() {
     // Serialize the purchase queue as a list of {packId, count} entries.
-    final queueList = _queue.map((b) => {'packId': b.packId, 'count': b.count}).toList();
+    final queueList = _queue
+        .map((b) => {'packId': b.packId, 'count': b.count})
+        .toList();
     return {
+      'spawnLoop': 1,
+      'openingPending': _openingPending,
       'coins': _coins,
       'tapStrengthLevel': _tapStrengthLevel,
       'autoTapperLevel': _autoTapperLevel,
+      'autoProgress': _autoProgress,
+      'automation': {
+        'autoSellUnlocked': _autoSellUnlocked,
+        'autoSellEnabled': _autoSellEnabled,
+        'autoBuyUnlocked': _autoBuyUnlocked,
+        'autoBuyEnabled': _autoBuyEnabled,
+        'autoBuyPackId': _autoBuyPackId,
+      },
+      'reducedMotion': _reducedMotion,
+      'musicVolume': musicVolume,
+      'effectsVolume': effectsVolume,
+      'vibrationEnabled': _vibrationEnabled,
       'packsOpened': _packsOpened,
+      'lastPurchasedPackId': _lastPurchasedPack?.id,
+      'lastOpenedPackId': _lastOpenedPack?.id,
       'ownedCards': Map<String, int>.from(_ownedCards),
       'discovered': _discovered.toList(),
       'helpers': _helpers.toJson(),
       'activePack': _activePack == null
           ? null
-          : {
-              'packId': _activePack!.id,
-              'progress': _progress,
-            },
+          : {'packId': _activePack!.id, 'progress': _progress},
       'purchaseQueue': queueList,
     };
   }
 
   void loadFromJson(Map<String, dynamic> data) {
-    _coins = data['coins'] as int? ?? catalog.startingCoins;
-    _tapStrengthLevel = (data['tapStrengthLevel'] as int? ?? 0)
-        .clamp(0, maxTapStrengthLevel);
-    _autoTapperLevel = (data['autoTapperLevel'] as int? ?? 0)
-        .clamp(0, maxAutoTapperLevel);
-    _packsOpened = data['packsOpened'] as int? ?? 0;
+    // A changed or offline catalog must not silently delete paid player assets.
+    // Reject before mutation; the view model preserves the original save.
+    final inventory = data['ownedCards'];
+    if (inventory is Map) {
+      for (final entry in inventory.entries) {
+        if (entry.value is int &&
+            entry.value > 0 &&
+            catalog.card(entry.key as String) == null) {
+          throw const FormatException('Saved card missing from catalog.');
+        }
+      }
+    }
+    final discoveries = data['discovered'];
+    if (discoveries is List &&
+        discoveries.any((id) => id is String && catalog.card(id) == null)) {
+      throw const FormatException('Saved discovery missing from catalog.');
+    }
+    final active = data['activePack'];
+    final queue = data['purchaseQueue'];
+    final paidPacks = [
+      if (active is Map) active,
+      if (queue is List) ...queue.whereType<Map>(),
+    ];
+    for (final paid in paidPacks) {
+      if (paid['packId'] is String && catalog.pack(paid['packId']) == null) {
+        throw const FormatException('Paid pack missing from catalog.');
+      }
+    }
+    _coins = max(0, data['coins'] as int? ?? catalog.startingCoins);
+    final automation = data['automation'];
+    final settings = automation is Map ? automation : const {};
+    _autoSellUnlocked = settings['autoSellUnlocked'] == true;
+    _autoSellEnabled = _autoSellUnlocked && settings['autoSellEnabled'] == true;
+    _autoBuyUnlocked = settings['autoBuyUnlocked'] == true;
+    final selected = settings['autoBuyPackId'];
+    _autoBuyPackId = selected is String ? selected : 'beginner';
+    // Keep an unavailable selection visible; never silently switch tiers.
+    _autoBuyEnabled = _autoBuyUnlocked && settings['autoBuyEnabled'] == true;
+    _reducedMotion = data['reducedMotion'] == true;
+    musicVolume = _readVolume(data['musicVolume'], defaultMusicVolume);
+    effectsVolume = _readVolume(data['effectsVolume'], defaultEffectsVolume);
+    _vibrationEnabled = data['vibrationEnabled'] == true;
+    _tapStrengthLevel = (data['tapStrengthLevel'] as int? ?? 0).clamp(
+      0,
+      maxTapStrengthLevel,
+    );
+    _autoTapperLevel = (data['autoTapperLevel'] as int? ?? 0).clamp(
+      0,
+      maxAutoTapperLevel,
+    );
+    _packsOpened = max(0, data['packsOpened'] as int? ?? 0);
 
     _ownedCards.clear();
     final savedCards = data['ownedCards'];
@@ -347,11 +507,17 @@ class PackGame {
     }
 
     final savedHelpers = data['helpers'];
+    // An owned card is also known in older/incomplete saves. Never erase the
+    // separate permanent history when inventory later reaches zero.
+    _discovered.addAll(_ownedCards.keys);
     if (savedHelpers is Map<String, dynamic>) {
-      _helpers.loadFrom(savedHelpers.map((k, v) => MapEntry(k, v as int? ?? 0)));
+      _helpers.loadFrom(
+        savedHelpers.map((k, v) => MapEntry(k, v as int? ?? 0)),
+      );
     }
 
     // Restore active pack
+    _openingPending = false;
     _activePack = null;
     _progress = 0;
     final savedActive = data['activePack'];
@@ -360,7 +526,7 @@ class PackGame {
       final savedProgress = savedActive['progress'] as int? ?? 0;
       if (packId != null && catalog.pack(packId) != null) {
         _activePack = catalog.pack(packId);
-        _progress = savedProgress.clamp(0, _activePack!.tapsRequired - 1);
+        _progress = savedProgress.clamp(0, effectiveRequiredProgress - 1);
       }
     }
 
@@ -375,17 +541,33 @@ class PackGame {
           final count = entry['count'] as int? ?? 0;
           if (packId != null && count > 0 && catalog.pack(packId) != null) {
             _purchaseQueue!.add(_PackBatch(packId, count));
-            _storedPacks.update(packId, (c) => c + count, ifAbsent: () => count);
+            _storedPacks.update(
+              packId,
+              (c) => c + count,
+              ifAbsent: () => count,
+            );
           }
         }
       }
     }
 
-    _autoProgress = 0;
+    final fraction = data['autoProgress'];
+    _autoProgress =
+        fraction is num && fraction.isFinite && fraction >= 0 && fraction < 1
+        ? fraction.toDouble()
+        : 0;
+    _lastAutoSale = 0;
     _lastRewards = const [];
+    _lastFirstDiscoveries = const [];
     _lastHelper = null;
-    _lastPurchasedPack = null;
-    _lastOpenedPack = null;
+    final purchasedId = data['lastPurchasedPackId'];
+    final openedId = data['lastOpenedPackId'];
+    _lastPurchasedPack = purchasedId is String
+        ? catalog.pack(purchasedId)
+        : null;
+    _lastOpenedPack = openedId is String ? catalog.pack(openedId) : null;
+    // A saved opening already committed its rewards. Skip presentation on load.
+    ensurePack();
   }
 }
 

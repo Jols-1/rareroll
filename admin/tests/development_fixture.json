@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "startingCoins": 30,
+  "rarities": [
+    {
+      "id": "common",
+      "name": "Common",
+      "color": "#69766a"
+    },
+    {
+      "id": "uncommon",
+      "name": "Uncommon",
+      "color": "#36815c"
+    },
+    {
+      "id": "rare",
+      "name": "Rare",
+      "color": "#3778bd"
+    },
+    {
+      "id": "epic",
+      "name": "Epic",
+      "color": "#b05286"
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary",
+      "color": "#b47c20"
+    }
+  ],
+  "packs": [
+    {
+      "id": "beginner",
+      "name": "Beginner Pack",
+      "price": 10,
+      "minCards": 1,
+      "maxCards": 1,
+      "tapsRequired": 10,
+      "odds": {
+        "common": 84,
+        "uncommon": 14,
+        "rare": 2,
+        "epic": 0,
+        "legendary": 0
+      }
+    },
+    {
+      "id": "basic",
+      "name": "Basic Pack",
+      "price": 60,
+      "minCards": 1,
+      "maxCards": 2,
+      "tapsRequired": 18,
+      "odds": {
+        "common": 70,
+        "uncommon": 23,
+        "rare": 6,
+        "epic": 0.9,
+        "legendary": 0.1
+      }
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced Pack",
+      "price": 300,
+      "minCards": 2,
+      "maxCards": 3,
+      "tapsRequired": 30,
+      "odds": {
+        "common": 55,
+        "uncommon": 31,
+        "rare": 11,
+        "epic": 2.7,
+        "legendary": 0.3
+      }
+    },
+    {
+      "id": "premium",
+      "name": "Premium Pack",
+      "price": 1500,
+      "minCards": 3,
+      "maxCards": 4,
+      "tapsRequired": 50,
+      "odds": {
+        "common": 40,
+        "uncommon": 36,
+        "rare": 17,
+        "epic": 6,
+        "legendary": 1
+      }
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary Pack",
+      "price": 7500,
+      "minCards": 4,
+      "maxCards": 5,
+      "tapsRequired": 80,
+      "odds": {
+        "common": 25,
+        "uncommon": 35,
+        "rare": 25,
+        "epic": 12,
+        "legendary": 3
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "pocket_sprout",
+      "name": "Pocket Sprout",
+      "rarity": "common",
+      "saleValue": 12,
+      "description": "[Development integration fixture] A tiny start. A stubborn little spark of life.",
+      "art": "/assets/sprout.svg",
+      "packs": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "moon_fragment",
+      "name": "Moon Fragment",
+      "rarity": "common",
+      "saleValue": 14,
+      "description": "A piece of midnight, small enough to keep.",
+      "art": "/assets/moon.svg",
+      "packs": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "sleepy_ember",
+      "name": "Sleepy Ember",
+      "rarity": "common",
+      "saleValue": 16,
+      "description": "Still warm from a long-forgotten campfire.",
+      "art": "/assets/ember.svg",
+      "packs": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "moss_guardian",
+      "name": "Moss Guardian",
+      "rarity": "uncommon",
+      "saleValue": 30,
+      "description": "The quiet keeper of a forgotten grove.",
+      "art": "/assets/grove.svg",
+      "packs": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "tidal_compass",
+      "name": "Tidal Compass",
+      "rarity": "rare",
+      "saleValue": 120,
+      "description": "Always points toward an undiscovered shore.",
+      "art": "/assets/compass.svg",
+      "packs": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "sunken_crown",
+      "name": "Sunken Crown",
+      "rarity": "epic",
+      "saleValue": 600,
+      "description": "A kingdom remembered by the tide.",
+      "art": "/assets/crown.svg",
+      "packs": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "solar_relic",
+      "name": "Solar Relic",
+      "rarity": "legendary",
+      "saleValue": 3000,
+      "description": "A little daylight from another world.",
+      "art": "/assets/sun.svg",
+      "packs": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "enabled": true
+    }
+  ],
+  "_devFixture": "phase65c-live-integration"
+}

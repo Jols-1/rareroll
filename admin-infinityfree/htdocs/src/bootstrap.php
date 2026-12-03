@@ -4,17 +4,36 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/Catalog.php';
 require_once __DIR__ . '/Store.php';
+require_once __DIR__ . '/Supabase.php';
+require_once __DIR__ . '/SupabaseStore.php';
+require_once __DIR__ . '/ContentTransfer.php';
 
-/** @return array{dsn: string, user: string, password: string, secure_cookies: bool} */
+/** @return array{dsn:string,user:string,password:string,secure_cookies:bool,backend:string,supabase_url:string,supabase_key:string,test_admin_email:string,test_admin_uuid:string} */
 function config(): array
 {
-    $path = getenv('RAREROLL_CONFIG') ?: dirname(__DIR__) . '/config.local.php';
-    if (!is_file($path)) {
-        throw new RuntimeException('config.local.php is missing. Upload it to your htdocs root.');
-    }
-    return require $path;
+    $explicit = getenv('RAREROLL_CONFIG');
+    $path = $explicit ?: dirname(__DIR__, 2) . '/private/config.php';
+    // Shared hosts may restrict PHP to htdocs. This fallback requires the
+    // packaged private/.htaccess denial and an explicitly approved host layout.
+    if (!$explicit && !is_file($path)) $path = dirname(__DIR__) . '/private/config.php';
+    if (!$explicit && !is_file($path)) $path = dirname(__DIR__) . '/config.local.php';
+    if (!is_file($path)) throw new RuntimeException('Private runtime configuration is missing.');
+    $value = require $path;
+    if (!is_array($value)) throw new RuntimeException('Invalid configuration.');
+    $string = static function (string $key, string $default = '') use ($value): string {
+        $item = $value[$key] ?? $default;
+        if (!is_string($item)) throw new RuntimeException('Invalid private configuration field.');
+        return $item;
+    };
+    return ['dsn' => $string('dsn'), 'user' => $string('user'), 'password' => $string('password'),
+        'backend' => $string('backend', 'mysql'), 'supabase_url' => $string('supabase_url'), 'supabase_key' => $string('supabase_key'),
+        'secure_cookies' => ($value['secure_cookies'] ?? true) !== false,
+        'test_admin_email' => $string('test_admin_email'), 'test_admin_uuid' => $string('test_admin_uuid')];
 }
 
+function hostedSetupEnabled(): bool { return false; } // No first-admin enrollment over HTTP.
+function usesSupabase(): bool { return (config()['backend']) === 'supabase'; }
+function supabase(): Supabase { return new Supabase(config()); }
 function database(): PDO
 {
     $config = config();
@@ -32,13 +51,15 @@ function startSession(): void
         'use_strict_mode' => true,
         'cookie_httponly' => true,
         'cookie_secure' => config()['secure_cookies'],
+        'use_only_cookies' => true,
         'cookie_samesite' => 'Strict',
     ]);
     if (!isset($_SESSION['csrf'])) {
         $_SESSION['csrf'] = bin2hex(random_bytes(32));
     }
-    if (is_int($_SESSION['last_seen'] ?? null) && time() - $_SESSION['last_seen'] > 3600) {
-        unset($_SESSION['user']);
+    if ((is_int($_SESSION['last_seen'] ?? null) && time() - $_SESSION['last_seen'] > 3600) || (is_int($_SESSION['auth_started'] ?? null) && time() - $_SESSION['auth_started'] > 28800)) {
+        $_SESSION = ['csrf' => bin2hex(random_bytes(32))];
+        session_regenerate_id(true);
     }
     $_SESSION['last_seen'] = time();
 }
@@ -55,6 +76,11 @@ function respond(array $data, int $status = 200): never
 
 function requireAdmin(): void
 {
+    if (usesSupabase()) {
+        $role = supabase()->identity(); // Recheck membership, MFA and Auth session each request.
+        $_SESSION['user'] = $role['email'];
+        return;
+    }
     if (!isset($_SESSION['user'])) {
         respond(['error' => 'Sign in to continue.'], 401);
     }

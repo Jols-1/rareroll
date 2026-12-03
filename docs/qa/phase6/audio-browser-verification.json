@@ -1,0 +1,207 @@
+{
+  "decoded": [
+    [
+      "main_menu",
+      71.111
+    ],
+    [
+      "gameplay",
+      62.951
+    ],
+    [
+      "tap_1",
+      0.075
+    ],
+    [
+      "tap_2",
+      0.075
+    ],
+    [
+      "tap_3",
+      0.075
+    ],
+    [
+      "tap_4",
+      0.075
+    ],
+    [
+      "open",
+      0.34
+    ],
+    [
+      "flip",
+      0.15
+    ],
+    [
+      "stack",
+      0.12
+    ],
+    [
+      "button",
+      0.08
+    ],
+    [
+      "coin",
+      0.3
+    ],
+    [
+      "sell",
+      0.3
+    ],
+    [
+      "upgrade",
+      0.48
+    ],
+    [
+      "discovery",
+      0.43
+    ],
+    [
+      "epic",
+      0.76
+    ],
+    [
+      "legendary",
+      1.24
+    ],
+    [
+      "special",
+      0.94
+    ],
+    [
+      "stage_complete",
+      1.34
+    ]
+  ],
+  "loopWrapped": true,
+  "packsOpened": 2,
+  "volumes": [
+    0.15,
+    0.45
+  ],
+  "playback": {
+    "log": [
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/music/main_menu.wav",
+        "gain": 0.19249999523162842,
+        "state": "running",
+        "loop": true
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/button.wav",
+        "gain": 0.35749998688697815,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/music/gameplay.wav",
+        "gain": 0.19249999523162842,
+        "state": "running",
+        "loop": true
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/button.wav",
+        "gain": 0.35749998688697815,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/button.wav",
+        "gain": 0.35749998688697815,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/tap_1.wav",
+        "gain": 0.35749998688697815,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/tap_3.wav",
+        "gain": 0.35749998688697815,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/discovery.wav",
+        "gain": 0.38999998569488525,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/tap_1.wav",
+        "gain": 0.35749998688697815,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/flip.wav",
+        "gain": 0.22750000655651093,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/flip.wav",
+        "gain": 0.22750000655651093,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/open.wav",
+        "gain": 0.35749998688697815,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/stack.wav",
+        "gain": 0.22750000655651093,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/button.wav",
+        "gain": 0.35749998688697815,
+        "state": "running",
+        "loop": false
+      },
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/sfx/button.wav",
+        "gain": 0.2475000023841858,
+        "state": "running",
+        "loop": false
+      }
+    ],
+    "active": [
+      {
+        "src": "http://127.0.0.1:8201/assets/assets/audio/music/gameplay.wav",
+        "gain": 0.08250000327825546
+      }
+    ]
+  },
+  "errors": [],
+  "deliberateOpening": [
+    "button.wav",
+    "button.wav",
+    "button.wav",
+    "tap_1.wav",
+    "tap_4.wav",
+    "open.wav",
+    "discovery.wav",
+    "flip.wav"
+  ],
+  "automaticOpening": {
+    "packs": 1,
+    "coins": 1016,
+    "cues": [
+      "button.wav",
+      "gameplay.wav",
+      "discovery.wav",
+      "flip.wav"
+    ]
+  },
+  "viewport": [
+    412,
+    915
+  ]
+}

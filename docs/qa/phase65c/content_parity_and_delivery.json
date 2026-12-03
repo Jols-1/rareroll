@@ -1,0 +1,321 @@
+{
+  "dateSingapore": "2026-12-03",
+  "baseline": "Current Flutter gameplay; final content authority not selected",
+  "localMysql": {
+    "readOnlyExportVerified": true,
+    "revision": 2,
+    "publishedRevision": 0,
+    "publishedPresent": false,
+    "referencedUploads": 1
+  },
+  "hostedMysql": {
+    "accessible": false,
+    "errorCode": "2002",
+    "catalogAndArtworkParity": "Pending operator export; no hosted catalog inferred from local files"
+  },
+  "comparisons": {
+    "flutterVsLocalDraft": [
+      {
+        "path": "$.cards.ulol123",
+        "baseline": null,
+        "compared": {
+          "id": "ulol123",
+          "name": "ROBLOX",
+          "rarity": "legendary",
+          "saleValue": 1200,
+          "description": "",
+          "art": "/art.php?id=ff9b9ba31bc606c1a408e73a4f365f62.png",
+          "packs": [
+            "legendary"
+          ],
+          "enabled": true
+        },
+        "missing": "baseline"
+      },
+      {
+        "path": "$.cards.order",
+        "baseline": [
+          "pocket_sprout",
+          "moon_fragment",
+          "sleepy_ember",
+          "moss_guardian",
+          "tidal_compass",
+          "sunken_crown",
+          "solar_relic"
+        ],
+        "compared": [
+          "pocket_sprout",
+          "moon_fragment",
+          "sleepy_ember",
+          "moss_guardian",
+          "tidal_compass",
+          "sunken_crown",
+          "solar_relic",
+          "ulol123"
+        ]
+      },
+      {
+        "path": "$.packs.advanced.price",
+        "baseline": 100,
+        "compared": 300
+      },
+      {
+        "path": "$.packs.basic.price",
+        "baseline": 32,
+        "compared": 60
+      },
+      {
+        "path": "$.packs.legendary.price",
+        "baseline": 750,
+        "compared": 7500
+      },
+      {
+        "path": "$.packs.premium.price",
+        "baseline": 275,
+        "compared": 1500
+      }
+    ],
+    "flutterVsSupabaseActive": [
+      {
+        "path": "$.cards.pocket_sprout.description",
+        "baseline": "A tiny start. A stubborn little spark of life.",
+        "compared": "[Development integration fixture] A tiny start. A stubborn little spark of life."
+      },
+      {
+        "path": "$.packs.advanced.price",
+        "baseline": 100,
+        "compared": 300
+      },
+      {
+        "path": "$.packs.basic.price",
+        "baseline": 32,
+        "compared": 60
+      },
+      {
+        "path": "$.packs.legendary.price",
+        "baseline": 750,
+        "compared": 7500
+      },
+      {
+        "path": "$.packs.premium.price",
+        "baseline": 275,
+        "compared": 1500
+      }
+    ],
+    "flutterVsSupabaseDraft": [
+      {
+        "path": "$._devFixture",
+        "baseline": null,
+        "compared": "phase65c-live-integration",
+        "missing": "baseline"
+      },
+      {
+        "path": "$.cards.pocket_sprout.description",
+        "baseline": "A tiny start. A stubborn little spark of life.",
+        "compared": "[Development integration fixture] A tiny start. A stubborn little spark of life."
+      },
+      {
+        "path": "$.packs.advanced.price",
+        "baseline": 100,
+        "compared": 300
+      },
+      {
+        "path": "$.packs.basic.price",
+        "baseline": 32,
+        "compared": 60
+      },
+      {
+        "path": "$.packs.legendary.price",
+        "baseline": 750,
+        "compared": 7500
+      },
+      {
+        "path": "$.packs.premium.price",
+        "baseline": 275,
+        "compared": 1500
+      }
+    ],
+    "fixtureFileVsSupabaseActive": [
+      {
+        "path": "$._devFixture",
+        "baseline": "phase65c-live-integration",
+        "compared": null,
+        "missing": "compared"
+      }
+    ]
+  },
+  "nativeDelivery": {
+    "client": "PHP cURL, no browser/cookies/admin JWT",
+    "tlsVerified": true,
+    "catalog": {
+      "status": 200,
+      "version": 3,
+      "contentType": "application/json; charset=utf-8"
+    },
+    "assets": [
+      {
+        "id": "29b4113b37100f03a0b8fd9e4d5fa8ae.png",
+        "released": true,
+        "metadataStatus": 200,
+        "downloadStatus": 200,
+        "integrityVerified": true,
+        "cacheControl": "private, no-cache",
+        "etagPresent": true,
+        "conditionalStatus": 304
+      },
+      {
+        "id": "0b44b1ac52ce0cd0962eae17f8053668.png",
+        "released": false,
+        "metadataStatus": 200,
+        "downloadStatus": 400,
+        "privateDenied": true
+      }
+    ]
+  },
+  "preservedFiles": {
+    "assets/cards/compass.svg": {
+      "bytes": 468,
+      "sha256": "6eadc7c3da73197de139943e7caf4df76376e18fe87c0820b8f1dc7b48fa916d"
+    },
+    "assets/cards/crown.svg": {
+      "bytes": 414,
+      "sha256": "bf530c3175ae9fb39b91c0bee7e56c2910bd30b1e2c0a6064c530e55abbcdf28"
+    },
+    "assets/cards/ember.svg": {
+      "bytes": 400,
+      "sha256": "9f3c46ffc30c5441771372d251bcbcf52bbe43664bf7473ded568dc7731b2cd3"
+    },
+    "assets/cards/grove.svg": {
+      "bytes": 450,
+      "sha256": "2e1cdd8acec7bc4e6f16c7e21b16d4e6368efac5972eb2faf21c5a13662325ef"
+    },
+    "assets/cards/moon.svg": {
+      "bytes": 391,
+      "sha256": "350284eb9a4ee18df3393a483568adae4f6fa3eba862af92f79b71c038edb90e"
+    },
+    "assets/cards/sprout.svg": {
+      "bytes": 467,
+      "sha256": "c9bf4dc501c029a594fe127b3b9b920795d8081288661f58b01450bdd7ce91c9"
+    },
+    "assets/cards/sun.svg": {
+      "bytes": 486,
+      "sha256": "49a0941be018a354237ae5c5850f9d083b72506169276863998c7d82cfcceb83"
+    },
+    "admin/storage/uploads/066901aa0e04a6c97b2c2451800b2106.png": {
+      "bytes": 68,
+      "sha256": "f6d6acb2dcf66d4e1b6419962726cf72cb16371556bc7dbdfd4e66e2caee2b8c"
+    },
+    "admin/storage/uploads/3e75212dd6ccc5bf8a23c429f4c4c64f.png": {
+      "bytes": 68,
+      "sha256": "f6d6acb2dcf66d4e1b6419962726cf72cb16371556bc7dbdfd4e66e2caee2b8c"
+    },
+    "admin/storage/uploads/70b975e409c56576e6773df490283def.png": {
+      "bytes": 68,
+      "sha256": "f6d6acb2dcf66d4e1b6419962726cf72cb16371556bc7dbdfd4e66e2caee2b8c"
+    },
+    "admin/storage/uploads/8efb19a5f151853598ef7e6b5422a20e.png": {
+      "bytes": 68,
+      "sha256": "f6d6acb2dcf66d4e1b6419962726cf72cb16371556bc7dbdfd4e66e2caee2b8c"
+    },
+    "admin/storage/uploads/ff9b9ba31bc606c1a408e73a4f365f62.png": {
+      "bytes": 1969350,
+      "sha256": "919171c6844d5d0345920cced29431c6b964602ce3fe0dc9f87336c20736fbbc"
+    },
+    "lib/features/pack_opening/models/game_catalog.dart": {
+      "bytes": 8161,
+      "sha256": "e034ad7f68b17b88ed1661f767a007b826cd6d85a3de16ccf41eb0a77ce9fb74"
+    },
+    "lib/features/pack_opening/models/pack_definition.dart": {
+      "bytes": 2858,
+      "sha256": "3bac7b65ac3081324a23d15af1ca54aab75244b65cc99a50240fcaaf21ad48ea"
+    },
+    "lib/features/pack_opening/models/helper_definition.dart": {
+      "bytes": 3277,
+      "sha256": "2478b6b8f743c2a91e34e3d31a4113c3fe759982fe112b0ade3792535f0f5f67"
+    },
+    "lib/features/pack_opening/models/pack_game.dart": {
+      "bytes": 20773,
+      "sha256": "e98e32a40e500682227ee8c6ed966c3433960a712a66fb43dbb98bf32e34f713"
+    },
+    "lib/features/pack_opening/services/card_generator.dart": {
+      "bytes": 2871,
+      "sha256": "96444b2fbc831208d51907ea9de956b18719310a057d0690e11bb744f89862c1"
+    },
+    "lib/features/pack_opening/services/save_repository.dart": {
+      "bytes": 1627,
+      "sha256": "fa655a95e7d35e9280b512f881d4d78c37e5b516438136a7efca97fa1caaec45"
+    },
+    "lib/features/pack_opening/view_models/pack_view_model.dart": {
+      "bytes": 17613,
+      "sha256": "e139e2368d699ea6ef3edd3370903e1f819b805be0955dcd6f1495f7422b5f50"
+    },
+    "lib/features/pack_opening/views/widgets/pack_button.dart": {
+      "bytes": 4552,
+      "sha256": "934bedb52c4899fec90f00a9a14529c2c3e155ffce2d07fc8c1306639377fbe1"
+    },
+    "lib/features/pack_opening/views/widgets/pixel_art.dart": {
+      "bytes": 5595,
+      "sha256": "1139cbf39ddf6b2ad109e8b63e8204560de58d1a0bfe949bd3478082e9981dd6"
+    }
+  },
+  "productionParityComplete": false,
+  "realContentImportedOrPublished": false,
+  "backup": {
+    "privatePath": "admin/storage/exports/phase65c-content-backup.zip",
+    "bytes": 3974206,
+    "sha256": "2bf2fe66baf87f1523138ebe7561d397090d97b0f18838a0f496fb4c431419c1",
+    "allMembersRoundTripVerified": true
+  },
+  "hostedHttp": {
+    "url": "https://rareroll.rf.gd/",
+    "catalogUrl": "https://rareroll.rf.gd/catalog.php",
+    "directCurl": "TLS connection closed before response; curl code 56",
+    "normalBrowser": {
+      "challengeCompletedByBrowser": true,
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "No catalog has been published yet."
+      }
+    },
+    "publishedCatalogPresent": false,
+    "unpublishedDraft": "Not read: legacy login required; private operator export pending",
+    "hostedWebsiteModified": false,
+    "securityBypassed": false
+  },
+  "parserCompatibility": {
+    "bundled": {
+      "accepted": true,
+      "cards": 7
+    },
+    "localDraft": {
+      "accepted": true,
+      "cards": 8
+    }
+  },
+  "verification": {
+    "phpSyntax": "passed",
+    "phpstanLevel9": "passed",
+    "phpUnit": {
+      "tests": 23,
+      "assertions": 48,
+      "passed": true
+    },
+    "packageCheck": "27 files verified; no packaged code changes"
+  },
+  "recommendedInitialRelease": {
+    "source": "Current Flutter bundle, seven cards and tuned prices; recommendation only",
+    "privatePath": "admin/storage/exports/phase65c-content/initial-release-candidate.json",
+    "sha256": "b2b2c1752217b18c72d172cbbeb05e58adbacdaae3ec177666846ae2e8e4376a",
+    "imported": false,
+    "published": false,
+    "customDraftPreservedSeparately": true,
+    "requiresUserApprovalAndHostedDraftReview": true
+  },
+  "preservedFilesStillMatch": true,
+  "supplementalBackup": {
+    "privatePath": "admin/storage/exports/phase65c-content-backup-with-hosted-check.zip",
+    "sha256": "fcb45bcfaf0b6028a2f56ed14ea3ea8fcd66b8977d9aec2edf5166f8508f94a4",
+    "allMembersRoundTripVerified": true
+  }
+}

@@ -1,0 +1,5 @@
+Options -Indexes
+RedirectMatch 403 ^/(src|storage|bin|tests|tools|private)(/|$)
+<FilesMatch "(^\.|^config.*\.php$|\.(sql|json|log|bak|ini|neon|md)$)">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,35 @@
+{
+  "reviewDateSingapore": "2026-12-03",
+  "projectRef": "bimbaptpquotgbrlooze",
+  "projectUrl": "https://bimbaptpquotgbrlooze.supabase.co",
+  "authorization": "Pending explicit user approval; no remote write is authorized by this file.",
+  "hashFormat": "UTF-8 SQL normalized to LF line endings",
+  "migrationsInOrder": [
+    {
+      "path": "supabase/migrations/20261202174533_rareroll_catalog_storage.sql",
+      "version": "20261202174533",
+      "migrationName": "rareroll_catalog_storage",
+      "sha256Utf8Lf": "8a30d602af4598ddf0288b5b314df03ee2f255f36f2e9f694049db3d03231c81"
+    },
+    {
+      "path": "supabase/migrations/20261202174538_rareroll_catalog_api.sql",
+      "version": "20261202174538",
+      "migrationName": "rareroll_catalog_api",
+      "sha256Utf8Lf": "e3728fed6eebb4671d9334c7df684c12840dbbe3636a6aead2cdcd28671e1457"
+    },
+    {
+      "path": "supabase/migrations/20261202175952_rareroll_admin_security_assets.sql",
+      "version": "20261202175952",
+      "migrationName": "rareroll_admin_security_assets",
+      "sha256Utf8Lf": "7d5f972a454abf5bbd57ec97c181076118550f1c2a8438ccbe8d8bab8e09ec87"
+    }
+  ],
+  "excludedActions": [
+    "Auth invitations and membership provisioning",
+    "Content import or publication",
+    "Production credential rotation",
+    "Website deployment",
+    "Flutter integration",
+    "Managed Auth/Storage table ownership or schema alterations"
+  ]
+}

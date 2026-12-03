@@ -3,9 +3,23 @@
 - Keep communication short, clear, and practical. Prefer simple solutions and quality over quantity.
 - Use the project-local skills in `.agents/skills/`. Ignore skills installed outside this project unless the user explicitly requests them or higher-priority instructions require them.
 - Read the relevant local `SKILL.md` before applying a skill. Load only skills needed for the current task.
-- Follow `RareRoll_Codex_Game_Spec (2).md` for game rules. Inspect the existing implementation before changing it; work on the requested milestone only.
+- Start with `HANDOVER.md` and `DEVELOPMENT_ROADMAP.md`. The old game spec is absent; current Phase 8 rules are documented in `docs/PHASE_8_IMPLEMENTATION_RESULTS.md`. Inspect implementation before changing it; work only on the requested phase.
 - Keep the game in Flutter. The planned separate admin uses PHP and plain JavaScript; do not introduce React, TypeScript, or a PHP framework merely because a skill suggests one.
 - Preserve the existing lightweight Flutter architecture. Do not add layers, packages, or tooling without a concrete need.
-- Taste provides visual guidance. For admin screens, prioritize readable tables, usable forms, accessibility, and clear actions; do not impose marketing-page heroes, full-screen sections, or decorative motion on administration workflows.
+- Permanent platform direction: native mobile portrait only, Android first with practical iOS compatibility. Lock portrait orientation. Design for touch, thumb reach, safe areas, and different portrait phone sizes. Keep the pack at a fixed gameplay anchor across states. Do not build or optimize web, desktop, or landscape layouts; existing platform folders may remain.
+- Default visual verification uses Android. When the user explicitly requests faster web previews, use Flutter Web strictly in phone-sized portrait viewports and avoid launching an emulator for that task. This changes the preview environment only; native mobile portrait remains the design target. Preserve model/controller gameplay and save behavior; UI animation is presentation only. Maintain the current MVC responsibilities without introducing a parallel architecture.
+- For game UI work, follow `.agents/GAME_UI_GUIDANCE.md`. RareRoll is a portrait-first idle collectible-card game: prioritize its play scene, HUD, tactile controls, reveal choreography, and readable progression. Do not default to Material app layouts, dashboard panels, or marketing-page composition.
+- Use local `flutter-animation`, `flutter-visual-effects`, `flutter-ui-design`, `flutter-ui-patterns`, and `flutter-performance` within the game-specific roles defined in that guide. Load only those relevant to the requested slice; use accessibility, responsive layout, device testing, and test skills as needed.
+- Do not use `design-taste-frontend` or `web-design-guidelines` to direct the Flutter game. Keep web/admin skills scoped to an explicitly requested website or separate admin task. For admin screens, prioritize readable tables, usable forms, accessibility, and clear actions.
 - Awesome Design MD lives in `.agents/design-references/awesome-design-md/`. It is optional inspiration, not RareRoll's approved design system. Do not copy brand identities or adopt a reference without considering the task.
-- Validate affected behavior using relevant analysis, tests, and browser checks. Installing skills alone does not install their runtime dependencies or authorize publishing, external messages, or unrelated changes.
+- Validate game changes using relevant analysis, tests, and native mobile checks, or the explicitly requested phone-sized web preview workflow above. Installing skills alone does not install their runtime dependencies or authorize publishing, external messages, or unrelated changes.
+
+## Repository navigation
+
+- Game: `lib/features/pack_opening/` (models, controller in `view_models/`, views, services); shared theme in `lib/core/theme/`.
+- Admin: authoritative `admin/` PHP/plain JavaScript; run/package instructions in `admin/README.md`. `admin-infinityfree/htdocs/` is generated; never edit it independently.
+- Database: `supabase/migrations/` and `supabase/tests/`; preserve migration history. Read `supabase/README.md` before database work.
+- Tests: `test/`; reusable developer tools: `tool/`. Keep tests even when older than the current phase.
+- Active operations: `docs/`; historical reports: `docs/history/`; evidence: `docs/qa/`; cleanup manifests: `docs/maintenance/`. Historical plans are not current authorization.
+- Do not recursively explore `.git/`, `.agents/`, `.tmp/`, `.playwright-cli/`, build trees or dependency caches unless the task specifically needs them. Load only relevant local skills.
+- Preserve private configuration, verified backups, release APKs and uncommitted changes. Never publish, migrate live schemas or replace hosted code without explicit authorization.

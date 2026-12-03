@@ -1,0 +1,13 @@
+{
+  "entrypoint": "lib/main.dart",
+  "mode": "Flutter Web debug, phone portrait only",
+  "stateInjection": false,
+  "viewports": [[320,568],[390,844],[430,932]],
+  "freeOpenings": 3,
+  "coinsAfterEachOpening": [30,30,30],
+  "unsoldCopiesAfterEachOpening": [1,2,3],
+  "packAnchorStable": true,
+  "findsAndSellAll": true,
+  "shopRemoved": true,
+  "pageErrors": []
+}

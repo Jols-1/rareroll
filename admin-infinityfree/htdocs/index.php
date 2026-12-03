@@ -10,9 +10,9 @@ if (!is_string($uri) || !in_array(parse_url($uri, PHP_URL_PATH), ['/', '/index.p
     exit;
 }
 
-header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
 header('X-Content-Type-Options: nosniff');
-header('Referrer-Policy: same-origin');
+header('Referrer-Policy: no-referrer');
 header('Cache-Control: no-store');
 ?>
 <!doctype html>
@@ -25,7 +25,7 @@ header('Cache-Control: no-store');
     <title>RareRoll — Studio</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/assets/admin.css">
-    <script src="/assets/app.js" type="module"></script>
+    <script src="/assets/app.js?v=test-admin-1" type="module"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -36,10 +36,18 @@ header('Cache-Control: no-store');
             <h1 id="auth-title">Welcome back.</h1>
             <p id="auth-description">Sign in to manage your card collection and game balance.</p>
             <form id="auth-form">
-                <label>Username<input name="username" required minlength="3" maxlength="80" autocomplete="username" spellcheck="false" pattern="[a-zA-Z0-9_.\-]+"></label>
+                <label><span id="login-label">Username</span><input name="username" required minlength="3" maxlength="80" autocomplete="username" spellcheck="false" ></label>
                 <label>Password<input name="password" type="password" required maxlength="72" autocomplete="current-password"></label>
-                <p id="auth-error" class="error" role="alert"></p>
+                <p id="auth-error" class="error" role="alert" hidden></p>
                 <button class="button primary" id="auth-submit">Sign in</button>
+            </form>
+            <form id="mfa-form" hidden>
+                <p>Scan the QR code in your authenticator when shown, then enter its code.</p>
+                <img id="mfa-qr" alt="Authenticator enrollment QR code" width="220" height="220" hidden>
+                <label>Authenticator code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+                <p id="mfa-error" class="error" role="alert" hidden></p>
+                <button class="button primary">Verify MFA</button>
+                <button class="button" type="button" id="mfa-cancel">Cancel</button>
             </form>
         </section>
         <p class="auth-foot">A little fine-tuning. A better next pack.</p>
@@ -51,7 +59,7 @@ header('Cache-Control: no-store');
             <p class="nav-label">WORKSPACE</p>
             <nav aria-label="Administration">
                 <a href="#cards" data-nav="cards"><span aria-hidden="true">▧</span>Card library <span id="nav-card-count" class="nav-count">0</span></a>
-                <a href="#packs" data-nav="packs"><span aria-hidden="true">▣</span>Packs &amp; odds</a>
+                <a href="#packs" data-nav="packs"><span aria-hidden="true">▣</span>Pack spawning</a>
                 <a href="#rarities" data-nav="rarities"><span aria-hidden="true">◇</span>Rarities</a>
                 <a href="#publish" data-nav="publish"><span aria-hidden="true">↗</span>Publish</a>
             </nav>
@@ -72,7 +80,7 @@ header('Cache-Control: no-store');
         <form id="editor-form">
             <header class="dialog-head"><div><span class="eyebrow">DRAFT EDITOR</span><h2 id="editor-title">Edit card</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Close editor">×</button></header>
             <div id="editor-fields" class="dialog-body"></div>
-            <div class="dialog-foot"><p id="editor-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="button" id="cancel-editor">Cancel</button><button type="submit" class="button primary" id="save-editor">Save draft</button></div></div>
+            <div class="dialog-foot"><p id="editor-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="button" id="delete-record" hidden>Delete draft card</button><button type="button" class="button" id="cancel-editor">Cancel</button><button type="submit" class="button primary" id="save-editor">Save draft</button></div></div>
         </form>
     </dialog>
 </body>

@@ -1,0 +1,68 @@
+{
+  "startup": {
+    "heldCatalogRequests": 3,
+    "readyAfterReleaseMs": 393,
+    "settingsPersisted": true,
+    "cancelPreservedCoins": 30,
+    "resetReturnedToFresh": true,
+    "errors": []
+  },
+  "gameplay": [
+    {
+      "kind": "rapid",
+      "packsOpened": 2,
+      "coins": 1000,
+      "inputMs": 2220,
+      "errors": []
+    },
+    {
+      "kind": "automatic",
+      "packsOpened": 1,
+      "coins": 1014,
+      "errors": []
+    }
+  ],
+  "testsPassed": 156,
+  "analysis": "No issues found",
+  "preview": "Flutter Web profile, Chromium mobile touch emulation, device pixel ratio 1",
+  "viewports": [
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      412,
+      915
+    ]
+  ],
+  "protectedRoomPixelDifferenceBounds": {
+    "Packs": null,
+    "Shop": null,
+    "Upgrades": null,
+    "Collection": null,
+    "Special Cards": null
+  },
+  "audioPlaybackVerified": false,
+  "nativeHapticsVerified": false,
+  "paidSaveAndPopups": {
+    "soldCoins": 1060,
+    "retainedProgressBeforeReset": 3,
+    "specialLevelsPreserved": true,
+    "settingsPersisted": true,
+    "confirmedResetRemovedSave": true,
+    "errors": []
+  },
+  "settingsClockBefore": {
+    "firstProgress": 0,
+    "secondProgress": 0
+  },
+  "settingsClockAfter": {
+    "firstProgress": 3,
+    "secondProgress": 6
+  },
+  "protectedRoomsPixelIdentical": true
+}

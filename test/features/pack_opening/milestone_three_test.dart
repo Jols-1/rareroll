@@ -8,13 +8,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:rareroll/features/pack_opening/models/game_catalog.dart';
-import 'package:rareroll/features/pack_opening/models/pack_definition.dart';
 import 'package:rareroll/features/pack_opening/models/pack_game.dart';
 import 'package:rareroll/features/pack_opening/services/card_generator.dart';
 import 'package:rareroll/features/pack_opening/services/catalog_repository.dart';
 import 'package:rareroll/features/pack_opening/view_models/pack_view_model.dart';
 import 'package:rareroll/features/pack_opening/views/collection_screen.dart';
 import 'package:rareroll/features/pack_opening/views/widgets/card_reveal.dart';
+
+import 'test_catalog.dart';
 
 class FixedRandom implements Random {
   FixedRandom(this.roll, {this.maximum = false});
@@ -55,7 +56,7 @@ void main() {
     expect(() => parsed.packs.clear(), throwsUnsupportedError);
   });
   for (final maximum in [false, true]) {
-    for (final pack in PackCatalog.packs) {
+    for (final pack in catalog().packs) {
       test(
         '${pack.id} awards inclusive ${maximum ? 'maximum' : 'minimum'} count once',
         () {
@@ -63,8 +64,8 @@ void main() {
             catalog: catalog(),
             generator: CardGenerator(random: FixedRandom(0, maximum: maximum)),
           );
-          expect(game.buyPack(pack.id), isTrue);
-          expect(game.coins, 10000 - pack.price);
+          stagePack(game, pack.id);
+          expect(game.coins, 10000);
           finish(game);
           expect(
             game.lastRewards.length,
@@ -79,7 +80,7 @@ void main() {
           final discoveries = game.discovered;
           final proceeds = game.saleTotal;
           game.sellAll();
-          expect(game.coins, 10000 - pack.price + proceeds);
+          expect(game.coins, 10000 + proceeds);
           expect(game.discovered, discoveries);
           expect(game.ownedCards, isEmpty);
         },
@@ -130,7 +131,7 @@ void main() {
       '127.0.0.1',
     );
   });
-  test('loads published JSON, then locks catalog after purchase', () async {
+  test('loads published JSON, then locks catalog after progress', () async {
     var calls = 0;
     final vm = PackViewModel(
       repository: CatalogRepository(
@@ -153,7 +154,7 @@ void main() {
     vm.tapPack();
     await vm.loadCatalog();
     expect(calls, 1);
-    expect(vm.coins, 20);
+    expect(vm.coins, 30);
     expect(vm.progress, 1);
   });
   for (final status in [200, 404, 500]) {
@@ -175,7 +176,7 @@ void main() {
         await vm.loadCatalog();
         expect(vm.catalogError, isNotNull);
         expect(vm.isLoading, isFalse);
-        expect(vm.canBuy('beginner'), isTrue);
+        expect(vm.canTap, isTrue);
       },
     );
   }
@@ -208,7 +209,7 @@ void main() {
         catalog: catalog(),
         generator: CardGenerator(random: FixedRandom(0, maximum: true)),
       );
-      game.buyPack('legendary');
+      stagePack(game, 'legendary');
       finish(game);
       await tester.pumpWidget(
         MaterialApp(
@@ -235,8 +236,19 @@ void main() {
       expect(find.text('1 / 7 discovered'), findsOneWidget);
       vm.sellAll();
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Discovered'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Discovered'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('collection-sleepy_ember')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       expect(find.text('Sleepy Ember'), findsOneWidget);
-      expect(find.text('Undiscovered'), findsNWidgets(6));
+      expect(vm.discoveredCount, 1);
+      expect(vm.ownedCards, isEmpty);
       expect(tester.takeException(), isNull);
     },
   );

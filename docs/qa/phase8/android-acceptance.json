@@ -1,0 +1,16 @@
+{
+  "target": "Android 16 API 36 x86_64 emulator",
+  "mode": "debug",
+  "entrypoint": "lib/main.dart",
+  "dataSource": "existing native local save and pinned catalog; no fixture/reset",
+  "originalSaveVersion": 4,
+  "migratedSaveVersion": 4,
+  "coinsPreserved": true,
+  "partialProgressPreserved": 9,
+  "offlineDefaultNetwork": "Active default network: none",
+  "offlineOpeningRewardedOnce": true,
+  "unsoldCardsPermitNextPack": true,
+  "offlineColdRestoreNoDuplicateRewards": true,
+  "originalPacksOpened": 5,
+  "finalPacksOpened": 6
+}

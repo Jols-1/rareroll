@@ -1,0 +1,96 @@
+{
+  "dateSingapore": "2026-12-03",
+  "project": "bimbaptpquotgbrlooze",
+  "decision": {
+    "initialAuthority": "Current seven-card Flutter bundle only",
+    "legacyComparisonExportMergeAndArtworkMigrationCancelled": true,
+    "publicationAndPhase65DAuthorized": true
+  },
+  "publication": {
+    "candidateSha256": "b2b2c1752217b18c72d172cbbeb05e58adbacdaae3ec177666846ae2e8e4376a",
+    "before": {
+      "draftRevision": 4,
+      "activeRelease": 3
+    },
+    "after": {
+      "draftRevision": 5,
+      "activeRelease": 4,
+      "retainedReleases": 4,
+      "cards": 7,
+      "packs": 5,
+      "rarities": 5,
+      "startingCoins": 30,
+      "prices": [
+        10,
+        32,
+        100,
+        275,
+        750
+      ],
+      "uploadedAssetBindings": 0
+    },
+    "method": "Authorized operator MCP transaction using existing guarded save/release RPCs and transaction-local publisher/AAL2 claims, not a new browser login/MFA test",
+    "anonymousHttpsSemanticParity": true,
+    "migrationsAddedOrReapplied": false,
+    "legacyContentImported": false,
+    "earlierReleasesAndBackupsRetained": true
+  },
+  "implementation": {
+    "http": "Existing http client; direct published RPC/Storage with public project headers",
+    "nativeStorage": "Application-support files, flushed temp writes and rename, two checksummed activation slots",
+    "browserPreviewStorage": "Existing preferences with same snapshot protocol",
+    "identity": "Endpoint/project namespace, immutable release version plus canonical SHA-256",
+    "saveFormat": "Existing rareroll_save/schema 3 and serialized write chain, optional catalogRef in same save JSON",
+    "cacheBudgetMiB": 64,
+    "candidateArtworkBudgetMiB": 20,
+    "imageMaxMiB": 5,
+    "imageMaxDimension": 4096,
+    "pinnedHistoryEvicted": false,
+    "dependenciesPromotedFromTransitive": {
+      "crypto": "3.0.8",
+      "path_provider": "2.1.6"
+    }
+  },
+  "verification": {
+    "fullFlutterTests": 188,
+    "finalFocusedSynchronizationTests": 31,
+    "staticAnalysis": "No issues",
+    "webReleaseBuild": "Passed with final source",
+    "browser": {
+      "dataSource": "Live Supabase release 4, then requests to Supabase aborted",
+      "portraitViewports": [
+        "390x844",
+        "320x568"
+      ],
+      "offlineRestored": {
+        "coins": 10,
+        "packTotal": 2,
+        "progress": 3,
+        "requiredProgress": 10,
+        "catalogReferenceVersion": 4
+      },
+      "replayedPurchases": false,
+      "expectedNetworkConsoleError": true
+    },
+    "android": {
+      "target": "Reused Android 16 API 36 emulator; debug",
+      "dataCleared": false,
+      "liveSupabaseRetrieval": true,
+      "realNativeSnapshotFilesVerified": true,
+      "offlineHotRestart": "[Cached catalog \u00e2\u20ac\u00a2 v4, Offline \u00e2\u20ac\u00a2 keeping the verified local catalog, Save restored, false, 30, 0, 0]",
+      "offlineColdProcessLaunch": "[Cached catalog \u00e2\u20ac\u00a2 v4, Offline \u00e2\u20ac\u00a2 keeping the verified local catalog, Save restored, false, 30, 0, 0]",
+      "processIdChanged": true,
+      "hotReloadSucceeded": true,
+      "runtimeErrors": 0,
+      "wifiAndMobileDataRestored": true
+    },
+    "protectedUnchangedFiles": 14
+  },
+  "limits": [
+    "No physical-device profiling or iOS runtime claim",
+    "Initial real release uses bundled SVGs; remote-image cache behavior uses controlled published-image fixtures plus prior live delivery evidence",
+    "Unavailable exact historical snapshot pauses saving and preserves original data",
+    "No production deployment/store signing/paid services/player accounts/cloud saves"
+  ],
+  "implementationBlockers": []
+}

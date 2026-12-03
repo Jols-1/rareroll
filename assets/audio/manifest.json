@@ -1,0 +1,110 @@
+{
+  "sfx/tap_1.wav": {
+    "seconds": 0.075,
+    "peak_dbfs": -12.4,
+    "rms_dbfs": -24.04,
+    "boundary_delta": 0.0
+  },
+  "sfx/tap_2.wav": {
+    "seconds": 0.075,
+    "peak_dbfs": -12.4,
+    "rms_dbfs": -24.06,
+    "boundary_delta": 0.0
+  },
+  "sfx/tap_3.wav": {
+    "seconds": 0.075,
+    "peak_dbfs": -12.4,
+    "rms_dbfs": -24.13,
+    "boundary_delta": 0.0
+  },
+  "sfx/tap_4.wav": {
+    "seconds": 0.075,
+    "peak_dbfs": -12.4,
+    "rms_dbfs": -23.93,
+    "boundary_delta": 0.0
+  },
+  "sfx/open.wav": {
+    "seconds": 0.34,
+    "peak_dbfs": -7.13,
+    "rms_dbfs": -21.95,
+    "boundary_delta": 4e-05
+  },
+  "sfx/flip.wav": {
+    "seconds": 0.15,
+    "peak_dbfs": -9.9,
+    "rms_dbfs": -25.61,
+    "boundary_delta": 0.0
+  },
+  "sfx/stack.wav": {
+    "seconds": 0.12,
+    "peak_dbfs": -10.46,
+    "rms_dbfs": -23.38,
+    "boundary_delta": 0.0
+  },
+  "sfx/button.wav": {
+    "seconds": 0.08,
+    "peak_dbfs": -13.15,
+    "rms_dbfs": -25.04,
+    "boundary_delta": 0.0
+  },
+  "sfx/coin.wav": {
+    "seconds": 0.3,
+    "peak_dbfs": -9.9,
+    "rms_dbfs": -19.39,
+    "boundary_delta": 0.0
+  },
+  "sfx/sell.wav": {
+    "seconds": 0.3,
+    "peak_dbfs": -8.18,
+    "rms_dbfs": -18.45,
+    "boundary_delta": 0.0
+  },
+  "sfx/upgrade.wav": {
+    "seconds": 0.48,
+    "peak_dbfs": -6.2,
+    "rms_dbfs": -17.12,
+    "boundary_delta": 1.1e-05
+  },
+  "sfx/discovery.wav": {
+    "seconds": 0.43,
+    "peak_dbfs": -7.33,
+    "rms_dbfs": -16.84,
+    "boundary_delta": 0.000126
+  },
+  "sfx/epic.wav": {
+    "seconds": 0.76,
+    "peak_dbfs": -5.51,
+    "rms_dbfs": -16.36,
+    "boundary_delta": 3.7e-05
+  },
+  "sfx/legendary.wav": {
+    "seconds": 1.24,
+    "peak_dbfs": -4.88,
+    "rms_dbfs": -17.57,
+    "boundary_delta": 1e-06
+  },
+  "sfx/special.wav": {
+    "seconds": 0.94,
+    "peak_dbfs": -5.85,
+    "rms_dbfs": -17.51,
+    "boundary_delta": 1e-06
+  },
+  "sfx/stage_complete.wav": {
+    "seconds": 1.34,
+    "peak_dbfs": -5.35,
+    "rms_dbfs": -17.87,
+    "boundary_delta": 0.0
+  },
+  "music/main_menu.wav": {
+    "seconds": 71.111,
+    "peak_dbfs": -5.85,
+    "rms_dbfs": -19.27,
+    "boundary_delta": 0.005792
+  },
+  "music/gameplay.wav": {
+    "seconds": 62.951,
+    "peak_dbfs": -5.85,
+    "rms_dbfs": -19.01,
+    "boundary_delta": 0.004666
+  }
+}
