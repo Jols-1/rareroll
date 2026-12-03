@@ -79,7 +79,7 @@ The actual release APK updated the reused Android 16/API 36 emulator without uni
 
 Evidence: `docs/qa/phase9/private-release-apk.json` and `android-release-1.0.0+4.png`. Physical Android testing is ready for the owner; iOS was not exercised.
 
-Local review branch: `phase9-stage-progression`. Intended source, tests, generated deployment tree, reconciled migrations and final reports are **staged** for GitHub review, including already deployed Phase 8.5 source dependencies required by this checkout. Private profiles, backups, session data, APKs, local skills/probes and the supplied landing ZIP are excluded. Suggested conventional commit message is prepared privately under `.tmp/phase9-deployment/github-commit-message.txt`. No commit or remote push performed. The preserved Phase 8.5 landing/source/report files have seven existing blank-at-EOF whitespace warnings; Phase 9 code checks are clean. Those deployed bytes were retained to preserve verified package hashes.
+Review branch: `phase9-stage-progression`. Intended source, tests, generated deployment tree, reconciled migrations and final reports are committed and pushed through [GitHub PR #1](https://github.com/Jols-1/rareroll/pull/1), including already deployed Phase 8.5 source dependencies required by this checkout. The PR records final merge status. Private profiles, backups, session data, APKs, local skills/probes and the supplied landing ZIP are excluded. The preserved Phase 8.5 landing/source/report files have seven existing blank-at-EOF whitespace warnings; Phase 9 code checks are clean. Those deployed bytes were retained to preserve verified package hashes.
 
 ## GitHub pre-merge review
 
