@@ -7,6 +7,8 @@ import 'helper_definition.dart';
 import 'pack_definition.dart';
 import 'game_catalog.dart';
 import 'stage_config.dart';
+import 'upgrade_catalog.dart';
+import 'upgrade_progress.dart';
 
 /// Pure Dart gameplay rules, independent of widgets and animation timing.
 class PackGame {
@@ -20,29 +22,58 @@ class PackGame {
   final CardGenerator _generator;
   final GameCatalog catalog;
   int _coins = PackCatalog.startingCoins;
-  int _tapStrengthLevel = 0;
+  late UpgradeProgress upgrades = UpgradeProgress(catalog.upgrades);
+  int get _tapStrengthLevel => upgrades.level('legacy_tap');
   static const maxTapStrengthLevel = 10;
   int get tapStrengthLevel => _tapStrengthLevel;
-  int get tapStrength => 1 + _tapStrengthLevel;
+  int get tapStrength =>
+      (1 + upgrades.effect(UpgradeEffect.tapFlat)).floor().clamp(1, 1000000000);
 
   /// Effective manual tap power with helper bonus.
   int get effectiveTapPower => _tapPowerAt(_tapStrengthLevel);
-  int _tapPowerAt(int level) =>
-      ((1 + level) * (1 + _helpers.manualTapBonus)).floor();
+  int _tapPowerAt(int level) {
+    final d = upgrades.definition('legacy_tap');
+    final flat =
+        1 +
+        upgrades.effect(UpgradeEffect.tapFlat) +
+        (d == null ? 0 : d.effect(level) - d.effect(_tapStrengthLevel));
+    return (flat *
+            (1 +
+                upgrades.effect(UpgradeEffect.tapPercent) +
+                _helpers.manualTapBonus))
+        .floor()
+        .clamp(1, 1000000000);
+  }
+
   int get nextEffectiveTapPower =>
-      _tapPowerAt(min(_tapStrengthLevel + 1, maxTapStrengthLevel));
-  int get tapUpgradeCost => 30 * (1 << _tapStrengthLevel);
+      _tapPowerAt(min(_tapStrengthLevel + 1, tapLevelLimit));
+  int get tapLevelLimit =>
+      upgrades.definition('legacy_tap')?.maxLevel ?? maxTapStrengthLevel;
+  int get tapUpgradeCost =>
+      upgrades.definition('legacy_tap')?.cost(_tapStrengthLevel) ??
+      StageConfig.maxMoney;
   bool get upgradeWouldStrandPlayer => false;
   bool get canUpgradeTap =>
       !_resolving &&
-      _tapStrengthLevel < maxTapStrengthLevel &&
+      upgrades.definition('legacy_tap') != null &&
+      _tapStrengthLevel < tapLevelLimit &&
       _coins >= tapUpgradeCost &&
       !upgradeWouldStrandPlayer;
 
   bool buyTapUpgrade() {
-    if (!canUpgradeTap) return false;
-    _coins -= tapUpgradeCost;
-    _tapStrengthLevel++;
+    return buyUpgrade('legacy_tap', 1);
+  }
+
+  UpgradeQuote? upgradeQuote(String id, int quantity) =>
+      upgrades.quote(id, quantity, _coins);
+  bool buyUpgrade(String id, int quantity, {int? expectedLevel}) {
+    if (_resolving) return false;
+    final quote = upgradeQuote(id, quantity);
+    if (quote == null ||
+        !upgrades.purchase(quote, expectedLevel: expectedLevel)) {
+      return false;
+    }
+    _coins -= quote.cost;
     return true;
   }
 
@@ -114,26 +145,42 @@ class PackGame {
 
   // ── Auto-tapper ──
 
-  int _autoTapperLevel = 0;
+  int get _autoTapperLevel => upgrades.level('legacy_auto');
   static const maxAutoTapperLevel = 10;
   int get autoTapperLevel => _autoTapperLevel;
 
   /// +0.5 progress per second per level, boosted by Clockwork Owl helper.
   double get autoProgressPerSecond => _autoProgressAt(_autoTapperLevel);
-  double _autoProgressAt(int level) =>
-      0.5 * level * (1 + _helpers.autoSpeedBonus);
+  double _autoProgressAt(int level) {
+    final base = upgrades.offers
+        .where((d) => d.type == UpgradeEffect.autoTapper)
+        .fold(
+          0.0,
+          (sum, d) =>
+              sum +
+              (d.powerPerLevel * 1000 / d.intervalMs) *
+                  (d.id == 'legacy_auto' ? level : upgrades.level(d.id)),
+        );
+    return base *
+        (1 + _helpers.autoSpeedBonus) *
+        (1 + upgrades.effect(UpgradeEffect.autoPercent));
+  }
+
   double get nextAutoProgressPerSecond =>
-      _autoProgressAt(min(_autoTapperLevel + 1, maxAutoTapperLevel));
-  int get autoTapperCost => 200 * (1 << _autoTapperLevel);
-  bool get autoTapperMaxed => _autoTapperLevel >= maxAutoTapperLevel;
+      _autoProgressAt(min(_autoTapperLevel + 1, autoLevelLimit));
+  int get autoLevelLimit =>
+      upgrades.definition('legacy_auto')?.maxLevel ?? maxAutoTapperLevel;
+  int get autoTapperCost =>
+      upgrades.definition('legacy_auto')?.cost(_autoTapperLevel) ??
+      StageConfig.maxMoney;
+  bool get autoTapperMaxed => _autoTapperLevel >= autoLevelLimit;
   bool get canBuyAutoTapper =>
-      !autoTapperMaxed && _canSpendOnUpgrade(autoTapperCost);
+      upgrades.definition('legacy_auto') != null &&
+      !autoTapperMaxed &&
+      _canSpendOnUpgrade(autoTapperCost);
 
   bool buyAutoTapper() {
-    if (!canBuyAutoTapper) return false;
-    _coins -= autoTapperCost;
-    _autoTapperLevel++;
-    return true;
+    return buyUpgrade('legacy_auto', 1);
   }
 
   /// Fractional progress accumulator for sub-integer auto-tap increments.
@@ -148,14 +195,15 @@ class PackGame {
         deltaSeconds > 1) {
       return false;
     }
-    if (_autoTapperLevel == 0 || !canTap) {
-      _autoProgress = 0;
+    if (autoProgressPerSecond == 0 || !canTap) {
       return false;
     }
-    _autoProgress += autoProgressPerSecond * deltaSeconds;
-    if (_autoProgress < 1) return false;
-    final wholeTaps = _autoProgress.toInt();
-    _autoProgress -= wholeTaps;
+    _autoProgress +=
+        upgrades.advance(deltaSeconds, _helpers.autoSpeedBonus) *
+        (1 + upgrades.effect(UpgradeEffect.autoPercent));
+    if (_autoProgress + 1e-9 < 1) return false;
+    final wholeTaps = (_autoProgress + 1e-9).floor().clamp(0, 1000000000);
+    _autoProgress = (_autoProgress - wholeTaps).clamp(0, 1);
     return _applyProgress(wholeTaps);
   }
 
@@ -307,11 +355,71 @@ class PackGame {
       : ((tapsRequired - _progress) / effectiveTapPower).ceil();
   double get progressFraction =>
       tapsRequired == 0 ? 0 : _progress / tapsRequired;
+
+  /// Deterministic pacing preview using the same individual attack intervals.
+  /// Manual taps are spaced evenly; opening presentation is added by the simulator.
+  double? secondsToOpen(double tapsPerSecond) {
+    if (!tapsPerSecond.isFinite || tapsPerSecond < 0 || !canTap) return null;
+    if (tapsPerSecond == 0 && autoProgressPerSecond == 0) return null;
+    bool enough(double seconds) {
+      final manual =
+          ((seconds * tapsPerSecond + 1e-9).floor() * effectiveTapPower).clamp(
+            0,
+            1000000000,
+          );
+      final automatic =
+          (_autoProgress +
+                  upgrades.damageOver(seconds, _helpers.autoSpeedBonus) *
+                      (1 + upgrades.effect(UpgradeEffect.autoPercent)) +
+                  1e-9)
+              .clamp(0, 1000000000)
+              .floor();
+      return manual + automatic >= tapsRequired - progress;
+    }
+
+    var low = 0.0, high = 1.0;
+    while (!enough(high)) {
+      high *= 2;
+      if (high > 1e20) return null;
+    }
+    for (var i = 0; i < 64; i++) {
+      final middle = (low + high) / 2;
+      if (enough(middle)) {
+        high = middle;
+      } else {
+        low = middle;
+      }
+    }
+    return (high * 1000000).ceil() / 1000000;
+  }
+
   bool get canTap => !_resolving && !_openingPending && activePack != null;
 
   /// Sale value with Golden Dealer bonus.
   int cardSaleValue(CardDefinition card) =>
       (card.saleValue * (1 + _helpers.saleBonus)).floor();
+
+  double get criticalCoinsChance =>
+      upgrades.effect(UpgradeEffect.criticalChance).clamp(0, 1);
+  double get criticalCoinsBonus =>
+      1 + upgrades.effect(UpgradeEffect.criticalBonus);
+  int _lastCriticalCoins = 0;
+  int get lastCriticalCoins => _lastCriticalCoins;
+  int _saleProceeds(int ordinary) {
+    _lastCriticalCoins = 0;
+    // One roll per sale action/opening batch. Only ordinary-card proceeds qualify.
+    if (ordinary > 0 &&
+        criticalCoinsChance > 0 &&
+        _generator.random.nextDouble() < criticalCoinsChance) {
+      final bonus = (ordinary * criticalCoinsBonus).floor().clamp(
+        0,
+        StageConfig.maxMoney,
+      );
+      _lastCriticalCoins = bonus;
+      return _add(ordinary, bonus);
+    }
+    return ordinary;
+  }
 
   int get saleTotal => catalog.cards.fold(0, (total, card) {
     final value = cardSaleValue(card), count = _ownedCards[card.id] ?? 0;
@@ -393,6 +501,7 @@ class PackGame {
       }
       _discovered.add(card.id);
     }
+    _lastAutoSale = _saleProceeds(_lastAutoSale);
     _credit(_lastAutoSale);
     _lastRewards = List.unmodifiable(rewards);
     _lastFirstDiscoveries = List.unmodifiable(firstDiscoveries);
@@ -435,7 +544,7 @@ class PackGame {
     } else {
       _ownedCards[cardId] = remaining;
     }
-    _credit(cardSaleValue(card));
+    _credit(_saleProceeds(cardSaleValue(card)));
     return true;
   }
 
@@ -443,7 +552,7 @@ class PackGame {
     if (_resolving || _ownedCards.isEmpty) return false;
     final proceeds = saleTotal;
     _ownedCards.clear();
-    _credit(proceeds);
+    _credit(_saleProceeds(proceeds));
     return true;
   }
 
@@ -464,6 +573,7 @@ class PackGame {
       'coins': _coins,
       'tapStrengthLevel': _tapStrengthLevel,
       'autoTapperLevel': _autoTapperLevel,
+      'upgradeState': upgrades.toJson(),
       'autoProgress': _autoProgress,
       'automation': {
         'autoSellUnlocked': _autoSellUnlocked,
@@ -543,13 +653,19 @@ class PackGame {
     musicVolume = _readVolume(data['musicVolume'], defaultMusicVolume);
     effectsVolume = _readVolume(data['effectsVolume'], defaultEffectsVolume);
     _vibrationEnabled = data['vibrationEnabled'] == true;
-    _tapStrengthLevel = (data['tapStrengthLevel'] as int? ?? 0).clamp(
+    final legacyTap = (data['tapStrengthLevel'] as int? ?? 0).clamp(
       0,
       maxTapStrengthLevel,
     );
-    _autoTapperLevel = (data['autoTapperLevel'] as int? ?? 0).clamp(
+    final legacyAuto = (data['autoTapperLevel'] as int? ?? 0).clamp(
       0,
       maxAutoTapperLevel,
+    );
+    upgrades = UpgradeProgress.restore(
+      catalog.upgrades,
+      data['upgradeState'],
+      tap: legacyTap,
+      auto: legacyAuto,
     );
     _packsOpened = max(0, data['packsOpened'] as int? ?? 0);
 

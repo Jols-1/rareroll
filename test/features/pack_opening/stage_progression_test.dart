@@ -307,7 +307,7 @@ void main() {
       };
       final migrated = SaveRepository.migrate(Map<String, dynamic>.from(save));
       final game = PackGame(catalog: catalog())..loadFromJson(migrated);
-      expect(migrated['saveVersion'], 5);
+      expect(migrated['saveVersion'], SaveRepository.currentSaveVersion);
       expect(game.stage, 1);
       expect(game.stageProgress, 0);
       expect(game.coins, 321);

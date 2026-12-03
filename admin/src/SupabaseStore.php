@@ -31,6 +31,10 @@ final class SupabaseStore
     public function save(array $data, int $revision): void
     {
         $errors = Catalog::errors($data, false, false);
+        if ($errors === []) {
+            $previous = $this->read()['catalog'] ?? null;
+            $errors = UpgradeRules::compatibility($data, is_array($previous) ? $previous : null);
+        }
         if ($errors !== []) throw new DomainException(implode("\n", $errors));
         $this->client->rpc('rr_admin_save', ['p_expected' => $revision, 'p_catalog' => StageRules::transport($data)]);
     }

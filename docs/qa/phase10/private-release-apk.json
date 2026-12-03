@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0+5",
+  "artifact": "build/app/outputs/flutter-apk/app-release.apk",
+  "privateCopy": ".tmp/phase10-private-apk/rareroll-phase10-1.0.0+5.apk",
+  "bytes": 65642864,
+  "sha256": "519c7fb21721ae0b9189e11d51af8b23a8cd3a365b01d49b1673748a3a121323",
+  "entrypoint": "lib/main.dart",
+  "mode": "release",
+  "publicDistribution": false,
+  "signing": "existing Android Debug private test certificate",
+  "certificateSha256": "a17fdf9438cd71ebb62641712d372bf8648a0501b84a61120ddd97736346c206",
+  "priorApkPreserved": true,
+  "nativeVerification": {
+    "target": "reused Android 16 API 36 emulator",
+    "installedInPlace": true,
+    "coinsPreserved": 30,
+    "ordinaryCardsBefore": 11,
+    "ordinaryCardsAfterOneOpening": 12,
+    "stageProgressBefore": "1/5",
+    "stageProgressAfterOneOpening": "2/5",
+    "coldRestartPreserved": true,
+    "duplicateRewards": false,
+    "catalogAfterRestart": 19,
+    "bulkX10DisabledCost": 30690,
+    "maxAffordableQuantity": 1,
+    "maxAffordableCost": 30,
+    "noUpgradePurchaseCharged": true,
+    "preferencesPreserved": {
+      "music": 0.35,
+      "effects": 0.65,
+      "reduceMotion": false,
+      "vibration": false
+    },
+    "saveNowExercised": true,
+    "physicalDeviceTested": false
+  }
+}

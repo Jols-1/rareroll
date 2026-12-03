@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/StageRules.php';
+require_once __DIR__ . '/UpgradeRules.php';
 
 /**
  * @phpstan-type Rarity array{id: string, name: string, color: string}
@@ -138,6 +139,7 @@ final class Catalog
             }
         }
         if ($errors === []) $errors = StageRules::errors($data);
+        if ($errors === []) $errors = UpgradeRules::errors($data);
         if ($errors !== [] || !$publishing) {
             return $errors;
         }

@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:rareroll/features/pack_opening/models/game_catalog.dart';
 import 'package:rareroll/features/pack_opening/models/pack_game.dart';
+import 'package:rareroll/features/pack_opening/models/upgrade_catalog.dart';
 import 'package:rareroll/features/pack_opening/services/catalog_repository.dart';
 import 'package:rareroll/features/pack_opening/services/catalog_storage.dart';
 import 'package:rareroll/features/pack_opening/services/catalog_storage_native.dart';
@@ -91,6 +92,41 @@ CatalogRepository repository(
 }
 
 void main() {
+  test(
+    'upgrade contracts survive cached offline restart and historical rollback',
+    () async {
+      final storage = MemoryCatalogStorage();
+      final current = release();
+      current['catalog']['upgrades'] = UpgradeCatalog.defaultJson();
+      final repo = repository(storage, () => current);
+      final snapshot = await repo.synchronize();
+      final game = PackGame(catalog: snapshot.catalog);
+      game.loadFromJson({...game.toJson(), 'coins': 100000});
+      expect(game.buyUpgrade('legacy_tap', 10), true);
+      expect(game.buyUpgrade('workshop_tap_percent', 1), true);
+      final save = SaveRepository.migrate({
+        'saveVersion': SaveRepository.currentSaveVersion,
+        ...game.toJson(),
+      });
+      final offline = repository(
+        storage,
+        () => throw const SocketException('offline'),
+      );
+      final cached = (await offline.cached(reference: snapshot.reference))!;
+      expect(cached.catalog.upgradeConfig, isNotNull);
+      final restored = PackGame(catalog: cached.catalog)..loadFromJson(save);
+      expect(restored.tapStrength, game.tapStrength);
+      expect(restored.coins, game.coins);
+      expect(restored.upgrades.level('legacy_tap'), 10);
+      expect(restored.upgrades.level('workshop_tap_percent'), 1);
+      expect(restored.effectiveTapPower, game.effectiveTapPower);
+      final rollback = PackGame(catalog: GameCatalog.starter())
+        ..loadFromJson(restored.toJson());
+      expect(rollback.tapStrength, restored.tapStrength);
+      expect(rollback.upgrades.level('workshop_tap_percent'), 1);
+      expect(rollback.coins, restored.coins);
+    },
+  );
   testWidgets(
     'staged spawn catalog activates after paid FIFO finishes without replacing partial progress',
     (tester) async {

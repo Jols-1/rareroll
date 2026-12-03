@@ -8,6 +8,8 @@ import '../models/helper_definition.dart';
 import '../models/pack_game.dart';
 import '../models/opening_sequence.dart';
 import '../models/pack_definition.dart';
+import '../models/upgrade_catalog.dart';
+import '../models/upgrade_progress.dart';
 import '../services/catalog_repository.dart';
 import '../services/save_repository.dart';
 
@@ -157,6 +159,7 @@ class PackViewModel extends ChangeNotifier {
   bool get canReloadCatalog =>
       _repository != null && !isLoading && !sessionStarted;
   bool get sessionStarted =>
+      _game.upgrades.offers.any((d) => _game.upgrades.level(d.id) > 0) ||
       packsOpened > 0 ||
       progress > 0 ||
       _restoredSave ||
@@ -203,6 +206,7 @@ class PackViewModel extends ChangeNotifier {
       !isLoading && _notifyIfChanged(_game.setVibrationEnabled(value));
 
   bool get hasProgress =>
+      _game.upgrades.offers.any((d) => _game.upgrades.level(d.id) > 0) ||
       storedPackTotal > 0 ||
       progress > 0 ||
       packsOpened > 0 ||
@@ -233,10 +237,10 @@ class PackViewModel extends ChangeNotifier {
   int get tapStrengthLevel => _game.tapStrengthLevel;
   int get tapStrength => _game.effectiveTapPower;
   int get nextTapStrength => _game.nextEffectiveTapPower;
-  int get maxTapStrengthLevel => PackGame.maxTapStrengthLevel;
+  int get maxTapStrengthLevel => _game.tapLevelLimit;
   int get baseTapStrength => _game.tapStrength;
   int get tapUpgradeCost => _game.tapUpgradeCost;
-  bool get tapUpgradeMaxed => tapStrengthLevel == PackGame.maxTapStrengthLevel;
+  bool get tapUpgradeMaxed => tapStrengthLevel >= maxTapStrengthLevel;
   bool get upgradeWouldStrandPlayer => _game.upgradeWouldStrandPlayer;
   bool get canUpgradeTap => !isLoading && _game.canUpgradeTap;
   bool buyTapUpgrade() {
@@ -254,7 +258,7 @@ class PackViewModel extends ChangeNotifier {
   int get autoTapperLevel => _game.autoTapperLevel;
   double get autoProgressPerSecond => _game.autoProgressPerSecond;
   double get nextAutoProgressPerSecond => _game.nextAutoProgressPerSecond;
-  int get maxAutoTapperLevel => PackGame.maxAutoTapperLevel;
+  int get maxAutoTapperLevel => _game.autoLevelLimit;
   int get autoTapperCost => _game.autoTapperCost;
   bool get autoTapperMaxed => _game.autoTapperMaxed;
   bool get canBuyAutoTapper => !isLoading && _game.canBuyAutoTapper;
@@ -302,7 +306,7 @@ class PackViewModel extends ChangeNotifier {
         !isLoading &&
         !_saveBlocked &&
         !_automationSuspended &&
-        autoTapperLevel > 0 &&
+        autoProgressPerSecond > 0 &&
         _game.canTap;
     if (shouldRun && _ticker != null && !_ticker!.isActive) {
       _lastTick = null;
@@ -562,6 +566,21 @@ class PackViewModel extends ChangeNotifier {
   }
 
   int get stage => _game.stage;
+  List<UpgradeShop> get upgradeShops => _game.upgrades.shops;
+  List<UpgradeShop> get lockedUpgradeShops => _game.upgrades.lockedShops;
+  int upgradeLevel(String id) => _game.upgrades.level(id);
+  int maxedUpgrades(UpgradeShop shop) => _game.upgrades.maxedIn(shop);
+  double get criticalCoinsChance => _game.criticalCoinsChance;
+  double get criticalCoinsBonus => _game.criticalCoinsBonus;
+  UpgradeQuote? upgradeQuote(String id, int quantity) =>
+      _game.upgradeQuote(id, quantity);
+  bool buyUpgrade(String id, int quantity, {required int expectedLevel}) =>
+      !isLoading &&
+      _act(
+        () => _game.buyUpgrade(id, quantity, expectedLevel: expectedLevel),
+        GameFeedbackKind.purchase,
+        upgrade: true,
+      );
   int get stageProgress => _game.stageProgress;
   int get stageRequired => _game.stageRequired;
   int? get nextMilestone => _game.nextMilestone;
