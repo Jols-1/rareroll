@@ -28,14 +28,14 @@ final class Store
             throw new LogicException('Another session changed this draft. Reload before editing again.');
         }
         $old = Catalog::decode($existing['draft']);
-        $next = Catalog::decode(json_encode($data, JSON_THROW_ON_ERROR));
+        $next = Catalog::decode(json_encode(StageRules::transport($data), JSON_THROW_ON_ERROR));
         foreach (['cards', 'packs', 'rarities'] as $collection) {
             if (array_diff(array_column($old[$collection], 'id'), array_column($next[$collection], 'id')) !== []) {
                 throw new DomainException('Existing IDs cannot be removed or renamed. Disable cards instead.');
             }
         }
         $query = $this->db->prepare('UPDATE catalog SET draft = ?, revision = revision + 1 WHERE id = 1 AND revision = ?');
-        $query->execute([json_encode($data, JSON_THROW_ON_ERROR), $revision]);
+        $query->execute([json_encode(StageRules::transport($data), JSON_THROW_ON_ERROR), $revision]);
         if ($query->rowCount() !== 1) {
             throw new LogicException('Another session changed this draft. Reload before editing again.');
         }

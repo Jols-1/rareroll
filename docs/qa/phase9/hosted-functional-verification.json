@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-04",
+  "environment": "Live InfinityFree website and existing Supabase project",
+  "revision": 31,
+  "release": 17,
+  "stagePreview": true,
+  "softlockRejectedWithoutSaving": true,
+  "stageEconomy": true,
+  "widths": [390, 1440],
+  "baseSpawnDefaultsPreserved": true,
+  "artworkImages": 8,
+  "publicApkDistribution": false,
+  "missingCsrfStatus": 403,
+  "pageErrors": [],
+  "anonymous": {
+    "homepage": "RareRoll - The Art of Chance",
+    "adminCatalogStatus": 401,
+    "privateReleaseRegistryStatus": 401,
+    "protectedSourceStatus": 302,
+    "protectedConfigurationStatus": 302,
+    "protectedStorageStatus": 302,
+    "protectedPortalLogin": true,
+    "publicApks": 0
+  },
+  "publication": {
+    "surface": "Authenticated hosted Stage Management and Publish actions",
+    "onlyChange": "Stage progression rules changed.",
+    "authoredPayloadMd5ExcludingStages": "464d7e34cf5d6d90df452ea19c2dc51f",
+    "draftMd5": "6e38dedbb21b8cdd927db1026d1fa5d8",
+    "priorReleases": 10,
+    "currentReleaseCount": 11,
+    "priorHistoryMd5Unchanged": "8dff1971dad82b960048748806c6758d",
+    "draftMatchesPublished": true,
+    "rolledBackTransactionVerification": true,
+    "privateHelperExecutionDenied": true,
+    "publicV1CatalogAndDartParser": true
+  }
+}

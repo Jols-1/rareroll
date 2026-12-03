@@ -34,11 +34,15 @@ class GameFeedback {
     this.packTierId,
     this.tapPosition,
     this.upgrade = false,
+    this.completedStage,
+    this.milestoneCoins = 0,
   });
   final int serial, progress, coinDelta, earnings, discoveries;
   final GameFeedbackKind kind;
   final bool completed;
   final bool upgrade;
+  final int? completedStage;
+  final int milestoneCoins;
   final String? packTierId;
   final ({double x, double y})? tapPosition;
 }
@@ -118,6 +122,8 @@ class PackViewModel extends ChangeNotifier {
           : 0,
       discoveries: discoveredCount - oldDiscoveries,
       completed: completed,
+      completedStage: completed ? _game.lastCompletedStage : null,
+      milestoneCoins: completed ? _game.lastMilestoneCoins : 0,
       packTierId: completed ? tier : null,
       tapPosition: tapPosition,
     );
@@ -555,6 +561,10 @@ class PackViewModel extends ChangeNotifier {
     super.dispose();
   }
 
+  int get stage => _game.stage;
+  int get stageProgress => _game.stageProgress;
+  int get stageRequired => _game.stageRequired;
+  int? get nextMilestone => _game.nextMilestone;
   int get progress => _game.progress;
   int get tapsRequired => _game.tapsRequired;
   int get tapsRemaining => _game.tapsRemaining;

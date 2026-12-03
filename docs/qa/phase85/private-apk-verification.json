@@ -1,0 +1,31 @@
+{
+    "path":  ".tmp/phase85-private-apk/prior-paid-loop-1.0.0+1.apk",
+    "bytes":  65200448,
+    "sha256":  "0d90964c08180614beffb5444e73cfac0e89dc10e66b0531ea6374174ca89120",
+    "version":  "1.0.0+2",
+    "package":  "com.example.rareroll",
+    "publiclyDistributed":  false,
+    "forbiddenPackagedPaths":  [
+
+                               ],
+    "architectures":  [
+                          "arm64-v8a",
+                          "armeabi-v7a",
+                          "x86_64"
+                      ],
+    "liveEndpointInAllBinaries":  true,
+    "privateCredentialMarkersPresent":  false,
+    "signatureSchemeV2Verified":  true,
+    "signingCertificateSha256":  "a17fdf9438cd71ebb62641712d372bf8648a0501b84a61120ddd97736346c206",
+    "signing":  "existing Android Debug certificate; private testing only",
+    "minSdk":  24,
+    "targetSdk":  36,
+    "oldApkPreserved":  ".tmp/phase85-private-apk/prior-paid-loop-1.0.0+1.apk",
+    "portraitOrientationVerified":  true,
+    "internetPermissionVerified":  true,
+    "installedVersionCode":  2,
+    "installedVersionName":  "1.0.0",
+    "nativeSmokeEvidence":  "docs/qa/phase85/android-private-apk-verification.json",
+    "nativeSmoke":  "save restore, progress after cold restart, one opening and free successor passed using cached catalog v4",
+    "liveCatalogActivationOnEmulatorVerified":  false
+}

@@ -23,7 +23,7 @@ for folder in ('public', 'src'):
         name = path.relative_to(source / 'public').as_posix() if folder == 'public' else path.relative_to(source).as_posix()
         data = path.read_bytes()
         if folder == 'public' and path.suffix == '.php':
-            data = data.decode('utf-8').replace('dirname(__DIR__)', '__DIR__').encode('utf-8')
+            data = data.decode('utf-8').replace('dirname(__DIR__)', 'dirname(__DIR__)' if path.relative_to(source / 'public').parts[0] == 'admin' else '__DIR__').encode('utf-8')
         files[name] = data
 files['storage/.htaccess'] = b'Require all denied\n'
 files['private/.htaccess'] = b'Require all denied\n'

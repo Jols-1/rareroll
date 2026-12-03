@@ -8,6 +8,7 @@ import 'special_cards_screen.dart';
 import 'upgrades_screen.dart';
 import 'settings_screen.dart';
 import 'widgets/game_desk.dart';
+import 'widgets/stage_hud.dart';
 import 'widgets/game_scene.dart';
 import 'widgets/game_modal.dart';
 import 'widgets/game_audio_scope.dart';
@@ -69,6 +70,7 @@ class _GameScreenState extends State<GameScreen>
         child: Column(
           children: [
             _hud(context),
+            StageHud(viewModel: widget.viewModel),
             Expanded(
               child: GameTabTransition(
                 index: _tabIndex,

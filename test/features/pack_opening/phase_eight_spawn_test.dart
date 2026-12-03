@@ -50,7 +50,7 @@ void main() {
     }
     expect(counts.keys.toSet(), {'beginner', 'basic'});
     expect(counts['basic']! / 10000, closeTo(.75, .02));
-    expect(game.coins, 30);
+    expect(game.coins, 530); // Provisional stage 5/10/15 milestone coins.
     expect(game.packsOpened, 10000);
   });
 

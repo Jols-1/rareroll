@@ -23,7 +23,8 @@ class CatalogRepository {
   CatalogRepository({
     http.Client? client,
     Uri? endpoint,
-    this.timeout = const Duration(seconds: 5),
+    // Allow full artwork transfers on mobile connections; gameplay uses cache.
+    this.timeout = const Duration(seconds: 30),
     CatalogStorage? storage,
     bool persistent = false,
     this.maxCacheBytes = 64 * 1024 * 1024,
@@ -248,6 +249,7 @@ class CatalogRepository {
     int? version,
   }) => GameCatalog(
     version: version ?? catalog.version,
+    stageConfig: catalog.stageConfig,
     startingCoins: catalog.startingCoins,
     rarities: catalog.rarities,
     packs: catalog.packs,

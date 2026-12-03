@@ -32,7 +32,7 @@ final class SupabaseStore
     {
         $errors = Catalog::errors($data, false, false);
         if ($errors !== []) throw new DomainException(implode("\n", $errors));
-        $this->client->rpc('rr_admin_save', ['p_expected' => $revision, 'p_catalog' => $data]);
+        $this->client->rpc('rr_admin_save', ['p_expected' => $revision, 'p_catalog' => StageRules::transport($data)]);
     }
 
     public function publish(int $revision, ?int $current): void

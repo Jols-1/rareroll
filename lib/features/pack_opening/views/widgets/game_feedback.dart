@@ -208,7 +208,8 @@ class _GameTransactionFeedbackState extends State<GameTransactionFeedback>
     if (event.serial == _seen) return;
     _seen = event.serial;
     if (!mounted || !GameMotion.enabled(context)) return;
-    if (event.earnings > 0 ||
+    if (event.completedStage != null ||
+        event.earnings > 0 ||
         event.kind == GameFeedbackKind.purchase ||
         event.discoveries > 0 ||
         event.coinDelta < 0) {
@@ -313,7 +314,24 @@ class _TransactionPainter extends CustomPainter {
         19,
       );
     }
-    if (event!.discoveries > 0) {
+    if (event!.completedStage != null) {
+      _label(
+        canvas,
+        'STAGE ${event!.completedStage} COMPLETE',
+        Offset(size.width / 2 - 95, size.height * .20 - 12 * t),
+        GameTokens.gold.withValues(alpha: 1 - t),
+        18,
+      );
+      if (event!.milestoneCoins > 0) {
+        _label(
+          canvas,
+          '+${event!.milestoneCoins} milestone coins',
+          Offset(size.width / 2 - 95, size.height * .20 + 23 - 12 * t),
+          GameTokens.paper.withValues(alpha: 1 - t),
+          16,
+        );
+      }
+    } else if (event!.discoveries > 0) {
       _label(
         canvas,
         event!.discoveries == 1

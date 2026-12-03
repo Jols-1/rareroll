@@ -1,0 +1,25 @@
+{
+  "evidenceType": "Observed native diagnostic log summary; safe fields transcribed from RR_NATIVE_CATALOG output",
+  "date": "2026-12-04",
+  "target": "Android 16 API 36 x86_64 emulator",
+  "dataSource": "Existing live Supabase project bimbaptpquotgbrlooze",
+  "build": "Disposable QA debug entrypoint, versionCode 3, installed in place without uninstall or reset",
+  "passed": true,
+  "nativeVersion": 12,
+  "cards": 8,
+  "packs": 6,
+  "nativeDiskCacheVerified": true,
+  "controllerBoundaryActivation": "Published catalog / v12",
+  "clonedStateOnly": true,
+  "clonedSaveProgressBefore": 0,
+  "playerSaveWritten": false,
+  "playerSaveHashUnchanged": true,
+  "timeoutSeconds": 30,
+  "observedRequests": [
+    {"operation": "rr_catalog_v1", "status": 200, "receivedBytes": 3771, "elapsedMilliseconds": 1344},
+    {"operation": "rr_asset_v1", "status": 200, "receivedBytes": 230, "elapsedMilliseconds": 126},
+    {"operation": "authored PNG Storage download", "status": 200, "receivedBytes": 1459679, "elapsedMilliseconds": 3679}
+  ],
+  "priorFailure": "Two synchronization attempts exceeded the former five-second per-request deadline; catalog and asset headers were HTTP 200.",
+  "limits": "Emulator and live data; controller activation used an in-memory clone, not persisted gameplay rewards. No physical-device claim. QA entrypoint/APK is private and is not a release artifact. Emulator closed without reset."
+}

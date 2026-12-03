@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eeefe4"><title>RareRoll — The Art of Chance</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding:32px}body{margin:0;background:#eeefe5;color:#25352b;font:16px "Segoe UI",Arial,sans-serif}header,footer,.hero,.gallery,.pack,.notes,.last{padding-inline:clamp(22px,6.5vw,130px)}header,footer,nav,.actions{display:flex;align-items:center;gap:28px}header,footer{justify-content:space-between;padding-block:22px;border-bottom:1px solid #29392e33}a{color:inherit;text-decoration:none}.brand{font-size:27px;font-weight:720;letter-spacing:-1.7px;display:flex;align-items:center;gap:12px}.brand b{font: bold 27px Georgia;color:#e7eacb;background:#344435;padding:0 5px;border:2px solid #929971;box-shadow:3px -3px #eeefe5,4px -4px #56664c}nav,.under,.cta,button{font-size:14px;font-weight:600}button{font-family:inherit;color:inherit;cursor:pointer}.cta{display:inline-block;background:#a6462a;color:white;padding:16px 23px;border:0;border-radius:3px}.cta:hover{background:#85381f}.compact{padding:12px 18px}.hero{min-height:calc(100svh - 85px);display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 78% 46%,#c8ceaf,transparent 49%),#eeefe5}.intro{padding-block:60px;z-index:1}small,label{font:600 10px/1.5 Consolas,monospace;letter-spacing:2px}.intro>small{color:#6b5935}h1,h2,strong{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(70px,7.9vw,136px);letter-spacing:-.077em;line-height:.91;margin:27px 0}h1 em{color:#586c48;font-weight:400}p,li{line-height:1.65;color:#586254}.actions{margin-top:27px;flex-wrap:wrap;gap:20px}.under{border-bottom:1px solid;padding:8px 0}.stage{height:min(650px,76vh);position:relative;display:grid;place-items:center;perspective:1100px}.orbit{position:absolute;width:112%;aspect-ratio:1;border:1px solid #5f70442b;border-radius:100%;outline:1px dashed #5f70442b;outline-offset:-25px}.card,.back{grid-area:1/1;width:clamp(206px,22vw,350px);aspect-ratio:.69;border-radius:13px;box-shadow:2px 3px #676e50,12px 22px 32px #19281942}.back{background:repeating-radial-gradient(ellipse,#49563c 0 2px,#394a38 3px 9px);border:8px double #999e72;display:grid;place-items:center;font:italic 80px Georgia;color:#bac093}.left{transform:translate(-21%,-3%) rotate(-17deg) scale(.89)}.right{transform:translate(23%,4%) rotate(17deg) scale(.87)}.card{padding:9px;background:#e6e4c9;border:6px double #686d4d;display:flex;flex-direction:column;position:relative;transform:rotateY(var(--y,-8deg)) rotateX(var(--x,5deg)) rotate(5deg);animation:float 6s ease-in-out infinite;transition:transform .18s}.cardhead,.cardfoot{background:#334937;color:#f2efd5}.cardhead{display:flex;justify-content:space-between;padding:9px;font:10px Consolas;letter-spacing:1px}.cardhead i{color:#c3ab76}canvas,.thumb img,#detail img{image-rendering:pixelated}.card canvas{width:100%;min-height:0;flex:1}.cardfoot{display:grid;text-align:left;padding:10px 12px;position:relative}.cardfoot strong{font-size:clamp(23px,2.3vw,38px)}.cardfoot small,.cardfoot label{font-size:8px}.cardfoot label{color:#c6cea7}.caption{position:absolute;bottom:2%;font-size:9px}.gallery,.pack,.notes,.last{padding-block:clamp(64px,8vw,125px)}h2{font-size:clamp(38px,5vw,77px);letter-spacing:-.06em;line-height:1.02;margin:15px 0 30px}.gallery{background:#faf9ef}.gallery button{width:100%;display:flex;align-items:center;gap:30px;text-align:left;border:solid #899379;border-width:1px 0;background:transparent;padding:15px 0}.thumb img{width:110px}.gallery strong{display:block;font-size:32px;margin:8px 0}.arrow{margin-left:auto;font-size:36px}.pack,.notes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}.pack,.last{background:#263c31;color:#eeeedc}.pack p{color:#c6cebd}.wrapper{justify-self:center;display:grid;place-items:center;width:170px;height:230px;background:repeating-linear-gradient(100deg,#8e9a72,#465d45 24%,#748963 42%);border-block:9px ridge #a5b18b;transform:rotate(8deg);box-shadow:12px 20px 32px #17251b}.wrapper b{font:70px Georgia;border:3px double;padding:0 10px}.notes{align-items:start}.notes h2{font-size:42px}.last{text-align:center}dialog{border:1px solid #8d9774;background:#f2f1e3;padding:24px;width:min(360px,90vw);color:inherit}dialog::backdrop{background:#15271fd4}dialog button{display:block;margin:0 0 12px auto;background:transparent;border:0;padding:8px}#detail img{width:100%}dialog h2{font-size:38px;margin-bottom:0}@keyframes float{50%{translate:0 -8px}}@media(max-width:740px){header{gap:10px;flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between}.hero{grid-template-columns:1fr}.intro{padding:45px 0 0}h1{font-size:74px}.stage{height:405px}.orbit{width:330px}.card,.back{width:202px}.pack,.notes{grid-template-columns:1fr;gap:34px}.wrapper{grid-row:1}.actions{gap:14px}.thumb img{width:80px}}@media(prefers-reduced-motion:reduce){*,html{animation:none!important;scroll-behavior:auto;transition:none!important}}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.card{overflow:hidden}.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 22% 28% at var(--light,35%) var(--height,25%),#fffadbcc,transparent 90%),repeating-linear-gradient(126deg,transparent 0 8px,#f6d59955 9px,transparent 10px 18px);mix-blend-mode:soft-light;opacity:0;transition:opacity .35s}.card:is(:hover,:focus-visible,:active)::after{opacity:1}.download{display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;padding:14px 17px;border-radius:3px;font-size:14px;font-weight:600}.download:hover,.download:focus-visible{background:#b2b99433}.last .download{margin:8px}.actions .under{flex-basis:max-content}.orbit::after{content:"✦";position:absolute;left:13%;top:12%;font-size:22px;color:#8c8358}.pack{background:radial-gradient(ellipse at 75% 50%,#486047,#263c31 60%)}.wrapper{position:relative;overflow:hidden}.wrapper::after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,#faf2c149 50%,transparent 58%);transform:translateX(-70%);transition:transform .85s}.pack:focus-within .wrapper::after,.pack:hover .wrapper::after{transform:translateX(70%)}#detail{position:relative;overflow:hidden}#detail i{position:absolute;width:6%;height:6%;pointer-events:none}dialog[open]{animation:arrive .24s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){.wrapper::after{display:none}}
+.reveal-toggle{background:#eeefe5;border:1px solid #86917a;padding:9px 15px;border-radius:20px;min-height:38px;z-index:2}.reveal-toggle[aria-pressed=true]{background:#344936;color:#fbf4ce}.reveal-toggle:focus-visible{outline:3px solid #ae522f;outline-offset:3px}
+.gallery{overflow:hidden}.wheel{display:grid;place-items:center;perspective:950px;padding:28px 0 40px;background:radial-gradient(ellipse at 50% 85%,#b1baa344,transparent 55%)}.gallery .slide{--spread:95%;grid-area:1/1;width:clamp(158px,19vw,252px);display:grid;gap:0;border:5px double #919778;border-radius:9px;background:#344738;color:#ececd7;padding:7px;box-shadow:4px 10px 18px #152b2233;transform:translateX(calc(var(--slot)*var(--spread))) rotateY(calc(var(--slot)*-38deg)) translateZ(-54px);transition:transform .55s cubic-bezier(.2,.75,.2,1),filter .3s,box-shadow .3s;filter:brightness(.83)}.gallery .slide[data-active=true]{transform:translateZ(20px);z-index:2;filter:none}.gallery .slide img{width:100%;image-rendering:pixelated}.gallery .slide small{padding:4px 5px}.gallery .slide strong{font-size:clamp(20px,2.4vw,32px);margin:6px}.gallery .slide:hover,.gallery .slide:focus-visible{filter:brightness(1.09);box-shadow:3px 14px 26px #152b2244}.gallery .slide[data-active=true]:hover{transform:translateZ(36px) rotateY(-4deg) rotateX(3deg)}.wheel-controls{display:flex;align-items:center;justify-content:center;gap:18px;font:13px Consolas,monospace}.wheel-controls button{width:44px;height:44px;padding:0;justify-content:center;border:1px solid #919778;border-radius:50%}.wheel-controls button:hover{background:#344738;color:white}nav a,.under{transition:color .2s}nav a:hover,.under:hover{color:#a6462a}@media(max-width:650px){.gallery .slide{--spread:57%}}@media(prefers-reduced-motion:reduce){.gallery .slide[data-active=true]:hover{transform:translateZ(20px)}}
+@media (prefers-reduced-motion:no-preference) {
+  .gallery .slide {
+    --pop: translateX(calc(var(--slot) * var(--spread))) translateY(-10px) translateZ(100px) rotateY(calc(var(--slot) * -18deg)) rotateX(3deg);
+  }
+  .gallery .slide:focus-visible {
+    transform:var(--pop);
+    z-index:3;
+    box-shadow:0 20px 30px #152b2255;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .gallery .slide:hover, .gallery .slide[data-active=true]:hover {
+    transform:var(--pop);
+    z-index:4;
+    box-shadow:0 20px 30px #152b2255;
+    transition-duration:.24s;
+  }
+}
+</style></head><body>
+<header><a class="brand" href="#home"><b>R</b>RareRoll</a><nav aria-label="Main navigation"><a href="#collection">Collection</a><a href="#rarities">Rarities</a><a href="#guide">How to play</a></nav><a class="cta compact" href="#pack">Play demo ↗</a></header>
+<main><section class="hero" id="home"><div class="intro"><small>✦ &nbsp; THE ART OF CHANCE</small><h1>Every roll.<br>A new<br><em>discovery.</em></h1><p>Open packs. Unearth extraordinary cards.<br>Build a collection that is uniquely yours.</p><div class="actions"><a class="cta" href="#pack">Open a pack &nbsp; ↗</a><a class="download" href="RareRoll-offline.html" download>↓ Download offline demo</a><a class="under" href="#collection">Explore collection ↓</a></div></div><div class="stage"><div class="orbit"></div><canvas class="sky" aria-hidden="true"></canvas><div class="back left">R</div><div class="back right">R</div><button class="card" id="featured" aria-label="Inspect Common card 001"><span class="cardhead">RAREROLL <i>✦</i> Nº 001</span><canvas class="artwork" width="192" height="204" aria-label="Pixel art of a two-leaf sprout on a floating moss island"></canvas><span class="cardfoot"><small>THE COLLECTION</small><strong>Card 001</strong><label>◆ &nbsp; COMMON</label></span></button><button class="caption reveal-toggle" aria-pressed="false">✧ Reveal hidden moth</button></div></section>
+<section id="collection" class="gallery"><small>FIELD CATALOGUE</small><h2>Discover the collection.</h2><div class="wheel" role="region" aria-label="Card art carousel"></div><div class="wheel-controls"><button id="prev" aria-label="Previous card">←</button><span id="position" aria-live="polite"></span><button id="next" aria-label="Next card">→</button></div></section>
+<section id="pack" class="pack"><div><small>THE ART OF CHANCE</small><h2>Break the seal.</h2><p>Try a preview pack and reveal the featured collectible.</p><button class="cta" id="open">Open preview pack ↗</button><p id="result" role="status"></p></div><div class="wrapper" aria-hidden="true"><small>RAREROLL</small><b>R</b><small>PREVIEW PACK</small></div></section>
+<section class="notes"><div id="rarities"><small>RARITY EXHIBITION</small><h2>Common ground.</h2><p>The first specimen carries the Common mark. Look for the rarity beneath each card’s artwork.</p></div><div id="guide"><small>HOW TO PLAY</small><h2>From pack to collection.</h2><ol><li>Choose a pack.</li><li>Open it to reveal your pull.</li><li>Inspect the artwork and rarity.</li></ol></div></section><section class="last"><h2>Your next discovery awaits.</h2><a class="cta" href="#pack">Play the demo ↗</a> <a class="download" href="RareRoll-offline.html" download>↓ Download offline demo</a></section></main><footer>RareRoll Studio <a href="#home">Back to top ↑</a></footer><dialog><button id="close" autofocus>Close ×</button><div id="detail"></div><h2>Card 001</h2><p>Common · Featured collection specimen</p></dialog><script>const find = selector => document.querySelector(selector);
+const canvas = find('.artwork');
+const ctx = canvas.getContext('2d');
+let seed = 821;
+function random() { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; }
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+rect(0,0,192,204,'#dbd9b6');
+ctx.fillStyle='#f6e8bc';ctx.beginPath();ctx.arc(113,67,44,0,Math.PI*2);ctx.fill();
+for(let layer=0;layer<4;layer++){
+ for(let x=0;x<192;x+=2){
+ const y=92+layer*22+Math.floor(13*Math.sin(x*.04+layer)+8*Math.sin(x*.08+layer*2));
+ rect(x,y,2,204-y,['#b5bc97','#97a784','#758d70','#546e59'][layer]);
+ }
+}
+for(let i=0;i<1900;i++){rect(Math.floor(random()*192),Math.floor(random()*204),1,1,random()>.5?'#fff4':'#293b2412');}
+for(let x=32;x<159;x+=4){
+ const distance=Math.abs(x-96)/65;
+ const top=122+Math.floor(distance*distance*10+random()*3);
+ const depth=Math.floor((1-distance)*(35+random()*18));
+ rect(x,top,4,depth+4,['#635d43','#4c513c','#746548'][Math.floor(random()*3)]);
+ rect(x,top-4,4,8,['#859351','#9da85d','#687f48'][Math.floor(random()*3)]);
+}
+rect(90,86,7,36,'#53643b');rect(94,91,4,29,'#788253');
+function leaf(x,y,direction){
+ const rows=[6,12,16,19,20,19,16,13,9,5];
+ rows.forEach((width,i)=>{let start=x+direction*i*2;rect(direction>0?start:start-width,y+i*2,width,3,'#496944');rect(direction>0?start:start-width,y+i*2,width-3,2,i<5?'#acb46a':'#829653');});
+}
+leaf(64,69,1);leaf(124,65,-1);
+for(let i=0;i<32;i++){const x=Math.floor(random()*185),y=Math.floor(random()*190);rect(x,y,1,3,'#f5edbf');rect(x-1,y+1,3,1,'#f5edbf');}
+const art=canvas.toDataURL();
+for(const selector of ['#detail']){const img=new Image();img.src=art;img.alt='Two-leaf sprout above a floating moss island';find(selector).append(img);}
+const card=find('#featured'), stage=find('.stage'), dialog=find('dialog');
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+ stage.onpointermove=e=>{const r=stage.getBoundingClientRect();card.style.setProperty('--y',((e.clientX-r.left)/r.width*26-13)+'deg');card.style.setProperty('--x',(10-(e.clientY-r.top)/r.height*20)+'deg');};
+ stage.onpointerleave=()=>card.removeAttribute('style');
+}
+card.onclick=()=>inspectStudy(0);
+find('#close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog&&!e.target.matches(':hover'))dialog.close();};
+find('#open').onclick=async function(){
+ this.disabled=true;
+ try{
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ await find('.wrapper').animate([{transform:'rotate(8deg)'},{transform:'rotate(-6deg) scale(1.06)'},{transform:'rotateY(180deg)',opacity:0}],{duration:600}).finished;
+ }
+ find('#result').textContent='You revealed Card 001 · Common';
+ this.textContent='Open another preview ↗';inspectStudy(0); reconstruct();
+ } finally {this.disabled=false;}
+};
+const observer=new IntersectionObserver(entries=>card.style.animationPlayState=entries[0].isIntersecting?'running':'paused');
+observer.observe(stage);
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const sky = find('.sky');
+const skyCtx = sky.getContext('2d');
+const stars = Array.from({length:65},()=>({x:random(),y:random(),phase:random()*6.28}));
+let frame=0, visible=false;
+function paintSky(time){
+ const w=sky.width,h=sky.height;
+ skyCtx.clearRect(0,0,w,h);
+ for(const s of stars){
+ const t=still.matches?0:time*.00018;
+ const x=s.x*w+Math.sin(t+s.phase)*8,y=((s.y+1-t*.027)%1+1)%1*h;
+ skyCtx.globalAlpha=.4+.35*Math.sin(t*3+s.phase);
+ skyCtx.fillStyle='#8e8147';skyCtx.fillRect(x-2,y,5,1);skyCtx.fillRect(x,y-2,1,5);
+ }
+ frame=visible&&!document.hidden&&!still.matches?requestAnimationFrame(paintSky):0;
+}
+function refreshSky(){cancelAnimationFrame(frame);if(visible&&!document.hidden)paintSky(0);}
+new ResizeObserver(()=>{sky.width=Math.max(1,sky.clientWidth);sky.height=Math.max(1,sky.clientHeight);refreshSky();}).observe(sky);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refreshSky();}).observe(stage);
+document.addEventListener('visibilitychange',refreshSky);still.addEventListener('change',refreshSky);
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--light',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--height',((e.clientY-r.top)/r.height*100)+'%');});
+function reconstruct(){
+ if(still.matches)return;
+ const holder=find('#detail'), img=holder.querySelector('img');
+ img.animate([{opacity:0},{opacity:0,offset:.5},{opacity:1}],600);
+ const pixels=ctx.getImageData(0,0,192,204).data;
+ const count=innerWidth<660?70:160;
+ for(let i=0;i<count;i++){
+ const x=Math.floor(random()*192),y=Math.floor(random()*204),p=(192*y+x)*4;
+ const speck=document.createElement('i');
+ speck.style.cssText='left:'+x/192*100+'%;top:'+y/204*100+'%;background:rgb('+[pixels[p],pixels[p+1],pixels[p+2]].join(',')+')';
+ holder.append(speck);
+ const a=speck.animate([{transform:'translate('+((random()-.5)*200)+'px,'+((random()-.5)*160)+'px) rotate(130deg) scale(.4)',opacity:0},{opacity:1,offset:.25},{transform:'translate(0,0) scale(1.3)',opacity:1},{opacity:0}],{duration:500+random()*230,easing:'ease-out'});
+ a.onfinish=()=>speck.remove();
+ }
+}
+// Refract the original pixel plate at the moving edge of a moonlit colour wash.
+function setupLiquidReveal(){
+ const toggle=find('.reveal-toggle');
+ const {width,height}=canvas;
+ const original=ctx.getImageData(0,0,width,height);
+ const output=ctx.createImageData(width,height);
+ const source=original.data, dest=output.data;
+ let x=width/2,y=height/2,targetX=x,targetY=y,radius=0,targetRadius=0;
+ let pinned=false,request=0,previous=0;
+ function render(time){
+  request=0;
+  const dt=previous?Math.min(60,time-previous):16;
+  previous=time;
+  const ease=still.matches?1:1-Math.exp(-dt/70);
+  x+=(targetX-x)*ease;y+=(targetY-y)*ease;
+  radius+=(targetRadius-radius)*ease;
+  dest.set(source);
+  if(radius>.1){
+   const extent=Math.ceil(radius*1.18+5);
+   for(let py=Math.max(0,Math.floor(y-extent));py<Math.min(height,y+extent);py++){
+    for(let px=Math.max(0,Math.floor(x-extent));px<Math.min(width,x+extent);px++){
+     const dx=px-x,dy=py-y,angle=Math.atan2(dy,dx),distance=Math.hypot(dx,dy);
+     const edge=radius*(1+.09*Math.sin(3*angle+x*.026)+.055*Math.cos(5*angle-y*.027))-distance;
+     if(edge<=0)continue;
+     const mix=Math.min(1,edge/4),rim=Math.max(0,1-Math.abs(edge-4)/5);
+     const sx=Math.max(0,Math.min(width-1,Math.round(px+rim*4*Math.cos(angle))));
+     const sy=Math.max(0,Math.min(height-1,Math.round(py+rim*4*Math.sin(angle))));
+     const sample=(sy*width+sx)*4,i=(py*width+px)*4;
+     for(let c=0;c<3;c++)dest[i+c]+=mix*(mothPixels[sample+c]+rim*55-dest[i+c]);    }
+   }
+  }
+  ctx.putImageData(output,0,0);
+  if(Math.max(Math.abs(targetX-x),Math.abs(targetY-y),Math.abs(targetRadius-radius))>.08)request=requestAnimationFrame(render);
+  else previous=0;
+ }
+ function update(){if(!request)request=requestAnimationFrame(render);}
+ canvas.addEventListener('pointermove',event=>{
+  if(pinned||event.pointerType==='touch')return;
+  targetX=event.offsetX*width/canvas.clientWidth;targetY=event.offsetY*height/canvas.clientHeight;
+  targetRadius=43;update();
+ });
+ canvas.addEventListener('pointerleave',()=>{if(!pinned){targetRadius=0;update();}});
+ toggle.onclick=()=>{
+  pinned=!pinned;toggle.setAttribute('aria-pressed',String(pinned));
+  targetX=width/2;targetY=height/2;targetRadius=pinned?180:0;update();
+ };
+}
+
+
+function makeStudy(kind){
+ const plate=document.createElement('canvas');plate.width=192;plate.height=204;
+ const g=plate.getContext('2d');
+ const box=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h);};
+ const shape=(points,color)=>{g.fillStyle=color;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();};
+ const moth=kind==='moth';
+ box(0,0,192,204,moth?'#253b43':'#643e37');
+ for(let i=0;i<260;i++)box(random()*192,random()*204,1,1,'#e4d6ac77');
+ g.strokeStyle='#d1ae7755';
+ for(const radius of [51,57,78]){g.beginPath();g.arc(96,103,radius,0,Math.PI*2);g.stroke();}
+ if(moth){
+ for(const side of [-1,1]){
+ g.save();g.translate(96,103);g.scale(side,1);
+ shape([[0,0],[18,-29],[66,-49],[57,-15],[38,6],[54,39],[28,34],[14,62],[9,25]],'#bec9a9');
+ shape([[4,0],[26,-21],[57,-40],[42,-12],[17,6]],'#708e83');
+ shape([[8,10],[32,8],[46,32],[28,21],[16,41]],'#8caa97');
+ g.fillStyle='#d8b773';g.beginPath();g.arc(34,-15,7,0,7);g.fill();box(32,-18,4,6,'#394c4a');
+ shape([[0,-7],[3,-20],[13,-28],[6,-18]],'#dbc488');g.restore();
+ }
+ box(93,89,6,37,'#cbb17b');
+ }else{
+ shape([[94,167],[86,134],[72,112],[61,76],[74,99],[91,118],[97,83],[102,106],[125,76],[110,112],[103,144],[110,167]],'#c99b6e');
+ for(let i=0;i<630;i++){const a=random()*Math.PI*2,r=Math.sqrt(random());box(94+Math.cos(a)*53*r,80+Math.sin(a)*35*r,4,5,['#ae5738','#d68749','#e9b86c','#914737'][i%4]);}
+ shape([[66,168],[112,161],[134,172],[115,179],[76,176]],'#d1a372');
+ }
+ return plate;
+}
+const mothPlate=makeStudy('moth');
+const mothPixels=mothPlate.getContext('2d').getImageData(0,0,192,204).data;
+const studies=[
+ {name:'Card 001',label:'Common',image:art},
+ {name:'Lunar moth',label:'Artwork study',image:mothPlate.toDataURL()},
+ {name:'Ember canopy',label:'Artwork study',image:makeStudy('tree').toDataURL()}
+];
+function inspectStudy(index){
+ const s=studies[index], img=find('#detail img');
+ img.src=s.image;img.alt=s.name;find('dialog h2').textContent=s.name;find('dialog p').textContent=s.label;dialog.showModal();
+}
+let selected=0;
+const wheel=find('.wheel');
+const slides=studies.map((s,i)=>{
+ const b=document.createElement('button');b.className='slide';
+ b.innerHTML='<small>RAREROLL　✦</small><img alt=""><strong></strong><small class="meta"></small>';
+ b.querySelector('img').src=s.image;b.querySelector('strong').textContent=s.name;b.querySelector('.meta').textContent=s.label;
+ b.onclick=()=>i===selected?inspectStudy(i):select(i);wheel.append(b);return b;
+});
+function select(index){
+ selected=(index+slides.length)%slides.length;
+ slides.forEach((b,i)=>{const offset=(i-selected+4)%3-1;b.style.setProperty('--slot',offset);b.dataset.active=String(!offset);b.setAttribute('aria-label',(offset?'Select ':'Inspect ')+studies[i].name);});
+ find('#position').textContent=(selected+1)+' / 3　·　'+studies[selected].name;
+}
+find('#prev').onclick=()=>select(selected-1);find('#next').onclick=()=>select(selected+1);
+find('#collection').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(selected+(e.key==='ArrowRight'?1:-1));}};
+select(0);setupLiquidReveal();
+</script></body></html>
+
+
+
+

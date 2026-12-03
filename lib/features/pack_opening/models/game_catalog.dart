@@ -1,6 +1,7 @@
 import '../services/card_generator.dart';
 import 'card_definition.dart';
 import 'pack_definition.dart';
+import 'stage_config.dart';
 
 class GameCatalog {
   GameCatalog({
@@ -9,6 +10,7 @@ class GameCatalog {
     required List<CardRarity> rarities,
     required List<PackDefinition> packs,
     required List<CardDefinition> cards,
+    this.stageConfig,
   }) : rarities = List.unmodifiable(rarities),
        packs = List.unmodifiable(packs),
        cards = List.unmodifiable(cards) {
@@ -23,6 +25,10 @@ class GameCatalog {
     cards: CardGenerator.cards,
   );
 
+  final StageConfig? stageConfig;
+  late final StageConfig stages =
+      stageConfig ??
+      StageConfig.fallback(packs, cards.map((c) => c.id).toSet());
   final int version;
   final int startingCoins;
   final List<CardRarity> rarities;
@@ -40,6 +46,7 @@ class GameCatalog {
 
   Map<String, dynamic> toJson() => {
     'schemaVersion': 1,
+    if (stageConfig != null) 'stages': stageConfig!.toJson(),
     'startingCoins': startingCoins,
     'rarities': [
       for (final r in rarities)
@@ -180,6 +187,13 @@ class GameCatalog {
       rarities: rarities,
       packs: packs,
       cards: cards,
+      stageConfig: data.containsKey('stages')
+          ? StageConfig.fromJson(
+              data['stages'],
+              packs,
+              cards.map((c) => c.id).toSet(),
+            )
+          : null,
     );
   }
 
@@ -246,6 +260,15 @@ class GameCatalog {
         }
       }
     }
+    // Force validation of default or configured stage pools before use.
+    if (stageConfig != null) {
+      StageConfig.fromJson(
+        stageConfig!.toJson(),
+        packs,
+        cards.map((c) => c.id).toSet(),
+      );
+    }
+    stages.at(1);
     final beginner = pack('beginner');
     if (beginner == null ||
         beginner.minCards != 1 ||

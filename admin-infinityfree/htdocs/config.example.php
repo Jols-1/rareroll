@@ -11,6 +11,8 @@ return [
     'supabase_url' => 'https://YOUR_PROJECT.supabase.co',
     'supabase_key' => 'YOUR_PUBLISHABLE_KEY',
     'secure_cookies' => true, // false only for HTTP loopback development.
+    // Enable only after explicit APK approval and temporary admin removal.
+    'apk_distribution_enabled' => false,
     // Optional temporary "admin" login alias; both values must be configured.
     // SQL membership, keyed by this verified UUID, owns the MFA exemption.
     'test_admin_email' => '',

@@ -1,0 +1,60 @@
+{
+  "catalogVersion": 12,
+  "provisionalBalance": true,
+  "reports": [
+    {
+      "stage": 1,
+      "samples": 2,
+      "packsRequired": 5,
+      "meanDurability": 109.0,
+      "workSeconds": 136.25,
+      "openingSeconds": 0.0,
+      "stageSeconds": 136.25,
+      "meanStageCoins": 14486.0,
+      "coinsPerSecond": 106.31926605504587,
+      "manualTapsPerSecond": 4.0,
+      "tapLevel": 0,
+      "autoLevel": 0,
+      "helpers": {},
+      "seed": 20261205,
+      "timing": "effective model rates; combined input timing estimated",
+      "rewards": "actual model draws, helper rolls, milestone grants and sales"
+    },
+    {
+      "stage": 5,
+      "samples": 2,
+      "packsRequired": 5,
+      "meanDurability": 15.6,
+      "workSeconds": 19.5,
+      "openingSeconds": 0.0,
+      "stageSeconds": 19.5,
+      "meanStageCoins": 252.5,
+      "coinsPerSecond": 12.948717948717949,
+      "manualTapsPerSecond": 4.0,
+      "tapLevel": 0,
+      "autoLevel": 0,
+      "helpers": {},
+      "seed": 20261209,
+      "timing": "effective model rates; combined input timing estimated",
+      "rewards": "actual model draws, helper rolls, milestone grants and sales"
+    },
+    {
+      "stage": 15,
+      "samples": 2,
+      "packsRequired": 5,
+      "meanDurability": 31.0,
+      "workSeconds": 38.75,
+      "openingSeconds": 0.0,
+      "stageSeconds": 38.75,
+      "meanStageCoins": 505.0,
+      "coinsPerSecond": 13.03225806451613,
+      "manualTapsPerSecond": 4.0,
+      "tapLevel": 0,
+      "autoLevel": 0,
+      "helpers": {},
+      "seed": 20261219,
+      "timing": "effective model rates; combined input timing estimated",
+      "rewards": "actual model draws, helper rolls, milestone grants and sales"
+    }
+  ]
+}

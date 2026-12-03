@@ -6,6 +6,7 @@ import 'card_definition.dart';
 import 'helper_definition.dart';
 import 'pack_definition.dart';
 import 'game_catalog.dart';
+import 'stage_config.dart';
 
 /// Pure Dart gameplay rules, independent of widgets and animation timing.
 class PackGame {
@@ -208,6 +209,54 @@ class PackGame {
   bool _resolving = false;
   bool _openingPending = false;
   bool get openingPending => _openingPending;
+  int _stage = 1, _stageProgress = 0, _rewardedThrough = 0;
+  StageValues? _stageContract;
+  int? _lastCompletedStage;
+  int _lastMilestoneCoins = 0;
+  int get stage => _stage;
+  int get stageProgress => _stageProgress;
+  StageValues get stageValues => _stageContract ??= catalog.stages.at(_stage);
+  int get stageRequired => stageValues.required;
+  int? get nextMilestone => catalog.stages.nextMilestone(
+    _rewardedThrough >= _stage ? _stage + 1 : _stage,
+  );
+  int? get lastCompletedStage => _lastCompletedStage;
+  int get lastMilestoneCoins => _lastMilestoneCoins;
+  static int _add(int current, int amount) =>
+      amount > StageConfig.maxMoney - current
+      ? StageConfig.maxMoney
+      : current + amount;
+  void _credit(int amount) {
+    _coins = _add(_coins, amount);
+  }
+
+  void _awardCard(String id, int amount) {
+    _ownedCards[id] = _add(_ownedCards[id] ?? 0, amount);
+    _discovered.add(id);
+  }
+
+  void _completeStagePack() {
+    _lastCompletedStage = null;
+    _lastMilestoneCoins = 0;
+    if (++_stageProgress < stageRequired) return;
+    if (_stage == StageConfig.maxStage && _rewardedThrough >= _stage) {
+      _stageProgress = 0;
+      return;
+    }
+    _lastCompletedStage = _stage;
+    if (_stage > _rewardedThrough) {
+      _lastMilestoneCoins = stageValues.coins;
+      _credit(stageValues.coins);
+      for (final reward in stageValues.cards.entries) {
+        _awardCard(reward.key, reward.value);
+      }
+      _rewardedThrough = _stage;
+    }
+    _stageProgress = 0;
+    if (_stage < StageConfig.maxStage) _stage++;
+    _stageContract = catalog.stages.at(_stage);
+  }
+
   int _progress = 0;
   int _packsOpened = 0;
   List<CardDefinition> _lastRewards = const [];
@@ -235,7 +284,7 @@ class PackGame {
   Map<String, int> get ownedCards => Map.unmodifiable(_ownedCards);
   int ownedCount(String id) => _ownedCards[id] ?? 0;
   int get ownedCardTotal =>
-      _ownedCards.values.fold(0, (sum, count) => sum + count);
+      _ownedCards.values.fold(0, (sum, count) => _add(sum, count));
   bool isDiscovered(String id) => _discovered.contains(id);
   int get discoveredCount => _discovered.length;
   int get progress => _progress;
@@ -264,10 +313,13 @@ class PackGame {
   int cardSaleValue(CardDefinition card) =>
       (card.saleValue * (1 + _helpers.saleBonus)).floor();
 
-  int get saleTotal => catalog.cards.fold(
-    0,
-    (total, card) => total + cardSaleValue(card) * (_ownedCards[card.id] ?? 0),
-  );
+  int get saleTotal => catalog.cards.fold(0, (total, card) {
+    final value = cardSaleValue(card), count = _ownedCards[card.id] ?? 0;
+    final amount = value > 0 && count > StageConfig.maxMoney ~/ value
+        ? StageConfig.maxMoney
+        : value * count;
+    return _add(total, amount);
+  });
 
   // Compatibility stubs for old callers. Pack purchasing is retired.
   bool canBuy(String packId) => false;
@@ -278,19 +330,20 @@ class PackGame {
     if (_resolving || _openingPending || _activePack != null) return false;
     _advanceQueue();
     if (_activePack == null) {
-      final pool = catalog.packs.where(
-        (p) => p.spawnEnabled && p.spawnWeight > 0,
-      );
-      final total = pool.fold(0.0, (sum, p) => sum + p.spawnWeight);
+      final pool = catalog.stages.pool(catalog.packs, _stage);
+      if (pool.isEmpty) {
+        throw const FormatException('Stage spawn pool unavailable.');
+      }
+      final total = pool.fold(0.0, (sum, p) => sum + p.weight);
       var roll = _generator.random.nextDouble() * total;
       for (final pack in pool) {
-        roll -= pack.spawnWeight;
+        roll -= pack.weight;
         if (roll < 0) {
-          _activePack = pack;
+          _activePack = stageValues.scale(pack.pack);
           break;
         }
       }
-      _activePack ??= pool.last;
+      _activePack ??= stageValues.scale(pool.last.pack);
       _progress = 0;
     }
     return true;
@@ -336,15 +389,16 @@ class PackGame {
       if (_autoSellEnabled) {
         _lastAutoSale += cardSaleValue(card);
       } else {
-        _ownedCards.update(card.id, (count) => count + 1, ifAbsent: () => 1);
+        _awardCard(card.id, 1);
       }
       _discovered.add(card.id);
     }
-    _coins += _lastAutoSale;
+    _credit(_lastAutoSale);
     _lastRewards = List.unmodifiable(rewards);
     _lastFirstDiscoveries = List.unmodifiable(firstDiscoveries);
     _lastOpenedPack = _activePack;
-    _packsOpened++;
+    _packsOpened = _add(_packsOpened, 1);
+    _completeStagePack();
     _activePack = null;
     _progress = 0;
     _autoProgress = 0;
@@ -381,7 +435,7 @@ class PackGame {
     } else {
       _ownedCards[cardId] = remaining;
     }
-    _coins += cardSaleValue(card);
+    _credit(cardSaleValue(card));
     return true;
   }
 
@@ -389,7 +443,7 @@ class PackGame {
     if (_resolving || _ownedCards.isEmpty) return false;
     final proceeds = saleTotal;
     _ownedCards.clear();
-    _coins += proceeds;
+    _credit(proceeds);
     return true;
   }
 
@@ -402,6 +456,10 @@ class PackGame {
         .toList();
     return {
       'spawnLoop': 1,
+      'stage': _stage,
+      'stageProgress': _stageProgress,
+      'rewardedThroughStage': _rewardedThrough,
+      'stageContract': stageValues.toJson(),
       'openingPending': _openingPending,
       'coins': _coins,
       'tapStrengthLevel': _tapStrengthLevel,
@@ -426,7 +484,15 @@ class PackGame {
       'helpers': _helpers.toJson(),
       'activePack': _activePack == null
           ? null
-          : {'packId': _activePack!.id, 'progress': _progress},
+          : {
+              'packId': _activePack!.id,
+              'progress': _progress,
+              'scaledRules': {
+                'tapsRequired': _activePack!.tapsRequired,
+                'minCards': _activePack!.minCards,
+                'maxCards': _activePack!.maxCards,
+              },
+            },
       'purchaseQueue': queueList,
     };
   }
@@ -460,7 +526,10 @@ class PackGame {
         throw const FormatException('Paid pack missing from catalog.');
       }
     }
-    _coins = max(0, data['coins'] as int? ?? catalog.startingCoins);
+    _coins = (data['coins'] as int? ?? catalog.startingCoins).clamp(
+      0,
+      StageConfig.maxMoney,
+    );
     final automation = data['automation'];
     final settings = automation is Map ? automation : const {};
     _autoSellUnlocked = settings['autoSellUnlocked'] == true;
@@ -516,6 +585,38 @@ class PackGame {
       );
     }
 
+    // Missing Phase 9 fields begin at Stage 1; lifetime openings are not replayed.
+    final stage = data['stage'] ?? 1;
+    final progress = data['stageProgress'] ?? 0;
+    final rewarded = data['rewardedThroughStage'] ?? 0;
+    if (stage is! int ||
+        stage < 1 ||
+        stage > StageConfig.maxStage ||
+        progress is! int ||
+        progress < 0 ||
+        rewarded is! int ||
+        rewarded < 0 ||
+        rewarded > stage ||
+        (stage < StageConfig.maxStage && rewarded >= stage)) {
+      throw const FormatException('Invalid saved stage progression.');
+    }
+    final contract = data['stageContract'];
+    final values = contract == null
+        ? catalog.stages.at(stage)
+        : StageValues.fromJson(
+            Map<String, dynamic>.from(contract as Map),
+            catalog.cards.map((c) => c.id).toSet(),
+          );
+    if (values.stage != stage || progress >= values.required) {
+      throw const FormatException('Invalid saved stage progress.');
+    }
+    _stage = stage;
+    _stageProgress = progress;
+    _rewardedThrough = rewarded;
+    _stageContract = values;
+    _lastCompletedStage = null;
+    _lastMilestoneCoins = 0;
+
     // Restore active pack
     _openingPending = false;
     _activePack = null;
@@ -525,7 +626,33 @@ class PackGame {
       final packId = savedActive['packId'] as String?;
       final savedProgress = savedActive['progress'] as int? ?? 0;
       if (packId != null && catalog.pack(packId) != null) {
-        _activePack = catalog.pack(packId);
+        final original = catalog.pack(packId)!;
+        final scaled = savedActive['scaledRules'];
+        if (scaled != null) {
+          if (scaled is! Map ||
+              scaled['tapsRequired'] is! int ||
+              scaled['minCards'] is! int ||
+              scaled['maxCards'] is! int ||
+              (scaled['tapsRequired'] as int) < 1 ||
+              (scaled['tapsRequired'] as int) > 1000000000 ||
+              (scaled['minCards'] as int) < 1 ||
+              (scaled['maxCards'] as int) > 100 ||
+              (scaled['maxCards'] as int) < (scaled['minCards'] as int)) {
+            throw const FormatException('Invalid frozen pack rules.');
+          }
+          _activePack = PackDefinition(
+            id: original.id,
+            name: original.name,
+            price: original.price,
+            minCards: scaled['minCards'] as int,
+            maxCards: scaled['maxCards'] as int,
+            tapsRequired: scaled['tapsRequired'] as int,
+            rarityHint: original.rarityHint,
+            odds: original.odds,
+          );
+        } else {
+          _activePack = original;
+        }
         _progress = savedProgress.clamp(0, effectiveRequiredProgress - 1);
       }
     }

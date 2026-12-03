@@ -2,7 +2,7 @@
 
 PHP 8.2+ and plain JavaScript; no frontend build step. `admin/` is authoritative. Never edit the generated `admin-infinityfree/htdocs/` copy directly.
 
-Phase 8 changes Pack Management to **Pack spawning**: enabled status, relative weights/effective probabilities, durability, reward count range and independent card rarity odds. Price editing is removed; hidden legacy V1 prices remain compatible with existing APKs. Historical releases without spawn settings use documented defaults. The prepared database migration must be approved/applied before deploying this workflow and publishing spawn changes. See [Phase 8 results, tests and deployment order](../docs/PHASE_8_IMPLEMENTATION_RESULTS.md). No hosted replacement has been made.
+Phase 8 changes Pack Management to **Pack spawning**: enabled status, relative weights/effective probabilities, durability, reward count range and independent card rarity odds. Price editing is removed; hidden legacy V1 prices remain compatible with existing APKs. Historical releases without spawn settings use documented defaults. The owner-approved Phase 8 migration is applied as `20261203152629`; the Phase 8.5 website is deployed with the current catalog/draft preserved. See [Phase 8 results, tests and deployment order](../docs/PHASE_8_IMPLEMENTATION_RESULTS.md). See [Phase 8.5 live deployment results](../docs/PHASE_8_5_IMPLEMENTATION_RESULTS.md).
 
 ## Configuration and startup
 
@@ -78,3 +78,17 @@ The Free-plan provider timebox/inactivity settings remain disabled. PHP retains 
 
 The separately authorized `admin` alias maps to one confirmed Supabase UUID in protected configuration. Its private membership row has the sole temporary MFA exemption and publisher permission. All other administrators still require MFA. See [account details, verification and removal](../docs/TEMPORARY_TEST_ADMIN.md), and remove this access before public release. Deleting its membership immediately removes protected RPC/private Storage access; disabling only the browser UI is insufficient.
 
+
+## Phase 8.5 website and release registry
+
+The supplied landing page is public at `/`; the administrator workspace is at `/admin/`. Existing `/api.php`, `/catalog.php`, `/art.php` and `/upload.php` contracts remain. Admin assets live under `/admin/assets/`. The standalone browser demo is separate from the native Flutter game.
+
+Workspace sections cover overview, cards, weighted pack spawning, rarities, referenced artwork, starting balance/import/export, read-only ordinary-card economy expectations, publication, immutable catalog history, Android releases, connection status and future module contracts. Planned systems are readiness descriptions only; they do not activate new client mechanics.
+
+`/releases.php` requires the existing authenticated membership/MFA session. Writes require CSRF and an expected registry revision. Candidates record immutable build metadata for explicit GitHub release asset URLs; this does not upload or verify a binary. Duplicate builds are rejected. Publisher-only publication/withdrawal appends status events. Debug signatures cannot be published. Records are in protected `storage/releases/apk-releases.json`, serialized under a lock and committed using atomic replacement. Preserve this directory in backups and deployments. No new database migration is needed for this website-owned registry.
+
+Public APK distribution defaults to disabled. Enabling protected `apk_distribution_enabled` requires separate owner approval, removal of temporary administrator access, production signing and verified release assets. Configured alias mappings also force distribution off. `/downloads.php` exposes only published release metadata, excluding actor/audit identities. The landing remains usable when metadata is unavailable. Withdrawal removes a download from the public list without deleting its history or changing installed saves.
+
+Economy analysis uses the draft, uniform card counts, enabled per-rarity pools and weighted free spawning. It excludes helper/Special Card bonuses, upgrades, automation and opening time. It is not the old paid-pack profit simulation.
+
+Additional checks: `node --test admin/tests/economy.test.mjs` and `playwright-cli -s=YOUR_LOCAL_SESSION run-code --filename=admin/tests/phase85-ui.js` (loopback PHP on 8258; mocked authenticated catalog/release APIs). Deployment status and approval scope are in `docs/PHASE_8_5_IMPLEMENTATION_RESULTS.md`.

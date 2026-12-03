@@ -1,87 +1,15 @@
 <?php
-
 declare(strict_types=1);
-
-$uri = $_SERVER['REQUEST_URI'] ?? '/';
-if (!is_string($uri) || !in_array(parse_url($uri, PHP_URL_PATH), ['/', '/index.php'], true)) {
-    http_response_code(404);
-    header('Content-Type: text/plain; charset=utf-8');
-    echo 'Not found.';
-    exit;
-}
-
-header("Content-Security-Policy: default-src 'self'; img-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
-header('X-Content-Type-Options: nosniff');
-header('Referrer-Policy: no-referrer');
-header('Cache-Control: no-store');
+header("X-Content-Type-Options: nosniff");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+header("Referrer-Policy: no-referrer");
 ?>
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="RareRoll administration. Manage cards, pack balance, and published game data.">
-    <meta name="theme-color" content="#202b29">
-    <title>RareRoll — Studio</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/admin.css">
-    <script src="/assets/app.js?v=test-admin-1" type="module"></script>
-</head>
-<body>
-    <a class="skip" href="#main">Skip to content</a>
-    <div id="auth" class="auth-shell" hidden>
-        <div class="auth-brand"><span class="brand-mark" aria-hidden="true">R</span> RareRoll <span>STUDIO</span></div>
-        <section class="auth-card">
-            <span class="eyebrow">YOUR GAME, YOUR RULES</span>
-            <h1 id="auth-title">Welcome back.</h1>
-            <p id="auth-description">Sign in to manage your card collection and game balance.</p>
-            <form id="auth-form">
-                <label><span id="login-label">Username</span><input name="username" required minlength="3" maxlength="80" autocomplete="username" spellcheck="false" ></label>
-                <label>Password<input name="password" type="password" required maxlength="72" autocomplete="current-password"></label>
-                <p id="auth-error" class="error" role="alert" hidden></p>
-                <button class="button primary" id="auth-submit">Sign in</button>
-            </form>
-            <form id="mfa-form" hidden>
-                <p>Scan the QR code in your authenticator when shown, then enter its code.</p>
-                <img id="mfa-qr" alt="Authenticator enrollment QR code" width="220" height="220" hidden>
-                <label>Authenticator code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
-                <p id="mfa-error" class="error" role="alert" hidden></p>
-                <button class="button primary">Verify MFA</button>
-                <button class="button" type="button" id="mfa-cancel">Cancel</button>
-            </form>
-        </section>
-        <p class="auth-foot">A little fine-tuning. A better next pack.</p>
-    </div>
-    <div id="shell" class="shell" hidden>
-        <aside class="sidebar">
-            <a href="#cards" class="brand"><span class="brand-mark" aria-hidden="true">R</span><span>RareRoll<small>GAME STUDIO</small></span></a>
-            <div class="workspace"><span class="workspace-icon" aria-hidden="true">✦</span><div>RareRoll<small>Game configuration</small></div><span class="local-dot" aria-hidden="true"></span></div>
-            <p class="nav-label">WORKSPACE</p>
-            <nav aria-label="Administration">
-                <a href="#cards" data-nav="cards"><span aria-hidden="true">▧</span>Card library <span id="nav-card-count" class="nav-count">0</span></a>
-                <a href="#packs" data-nav="packs"><span aria-hidden="true">▣</span>Pack spawning</a>
-                <a href="#rarities" data-nav="rarities"><span aria-hidden="true">◇</span>Rarities</a>
-                <a href="#publish" data-nav="publish"><span aria-hidden="true">↗</span>Publish</a>
-            </nav>
-            <div class="sidebar-note"><span aria-hidden="true">◌</span><strong>Room to experiment.</strong><p>Changes stay in your draft until you publish them.</p></div>
-            <div class="account"><span class="avatar" aria-hidden="true">A</span><div id="account-name">Administrator</div><button id="logout" aria-label="Sign out" title="Sign out">↪</button></div>
-        </aside>
-        <div class="workspace-main">
-            <header class="topbar"><span>Workspace <span class="breadcrumb" aria-hidden="true">/</span> <strong id="breadcrumb">Card library</strong></span><span id="draft-status" class="status-pill">Draft</span></header>
-            <main id="main" tabindex="-1">
-                <div id="page"></div>
-            </main>
-            <footer class="workspace-footer"><span>RA R E / R O L L <span class="footer-separator">—</span> Small changes. Better discoveries.</span><span id="revision-label"></span></footer>
-        </div>
-    </div>
-    <div id="loading" class="loading" role="status">Opening your workspace…</div>
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-    <dialog id="editor" aria-labelledby="editor-title">
-        <form id="editor-form">
-            <header class="dialog-head"><div><span class="eyebrow">DRAFT EDITOR</span><h2 id="editor-title">Edit card</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Close editor">×</button></header>
-            <div id="editor-fields" class="dialog-body"></div>
-            <div class="dialog-foot"><p id="editor-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="button" id="delete-record" hidden>Delete draft card</button><button type="button" class="button" id="cancel-editor">Cancel</button><button type="submit" class="button primary" id="save-editor">Save draft</button></div></div>
-        </form>
-    </dialog>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eeefe4"><title>RareRoll — The Art of Chance</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="landing-releases.js"></script></head><body>
+<header><a class="brand" href="#home"><b>R</b>RareRoll</a><nav aria-label="Main navigation"><a href="#collection">Collection</a><a href="#rarities">Rarities</a><a href="#guide">How to play</a></nav><a class="cta compact" href="#pack">Play demo ↗</a></header>
+<main><section class="hero" id="home"><div class="intro"><small>✦ &nbsp; THE ART OF CHANCE</small><h1>Every roll.<br>A new<br><em>discovery.</em></h1><p>Open packs. Unearth extraordinary cards.<br>Build a collection that is uniquely yours.</p><div class="actions"><a class="cta" href="#pack">Open a pack &nbsp; ↗</a><a class="download" href="RareRoll-offline.html" download>↓ Download offline demo</a><a class="under" href="#collection">Explore collection ↓</a></div></div><div class="stage"><div class="orbit"></div><canvas class="sky" aria-hidden="true"></canvas><div class="back left">R</div><div class="back right">R</div><button class="card" id="featured" aria-label="Inspect Common card 001"><span class="cardhead">RAREROLL <i>✦</i> Nº 001</span><canvas class="artwork" width="192" height="204" aria-label="Pixel art of a two-leaf sprout on a floating moss island"></canvas><span class="cardfoot"><small>THE COLLECTION</small><strong>Card 001</strong><label>◆ &nbsp; COMMON</label></span></button><button class="caption reveal-toggle" aria-pressed="false">✧ Reveal hidden moth</button></div></section>
+<section id="collection" class="gallery"><small>FIELD CATALOGUE</small><h2>Discover the collection.</h2><div class="wheel" role="region" aria-label="Card art carousel"></div><div class="wheel-controls"><button id="prev" aria-label="Previous card">←</button><span id="position" aria-live="polite"></span><button id="next" aria-label="Next card">→</button></div></section>
+<section id="pack" class="pack"><div><small>THE ART OF CHANCE</small><h2>Break the seal.</h2><p>Try a preview pack and reveal the featured collectible.</p><button class="cta" id="open">Open preview pack ↗</button><p id="result" role="status"></p></div><div class="wrapper" aria-hidden="true"><small>RAREROLL</small><b>R</b><small>PREVIEW PACK</small></div></section>
+<section class="notes"><div id="rarities"><small>RARITY EXHIBITION</small><h2>Common ground.</h2><p>The first specimen carries the Common mark. Look for the rarity beneath each card’s artwork.</p></div><div id="guide"><small>HOW TO PLAY</small><h2>From pack to collection.</h2><ol><li>A free pack spawns automatically.</li><li>Tap to open it and reveal your cards.</li><li>Collect or sell; the next pack spawns automatically.</li></ol></div></section><section class="last"><h2>Your next discovery awaits.</h2><a class="cta" href="#pack">Play the demo ↗</a> <a class="download" href="RareRoll-offline.html" download>↓ Download offline demo</a></section><section id="releases" class="notes"><div><h2>RareRoll for Android</h2><div id="public-downloads"><p>Android downloads are not available yet.</p></div><p>This browser demo is separate from the Flutter game.</p></div><div><h2>Installation</h2><p>Use an approved GitHub APK release. Verify its checksum. Keep your existing application installed to preserve saves.</p><a href="/admin/">Administrator portal</a></div></section></main><footer>RareRoll Studio <a href="#home">Back to top ↑</a></footer><dialog><button id="close" autofocus>Close ×</button><div id="detail"></div><h2>Card 001</h2><p>Common · Featured collection specimen</p></dialog></body></html>
+
+
+
