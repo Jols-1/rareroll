@@ -1,0 +1,26 @@
+{
+  "target": "Android 16 native emulator",
+  "entrypoint": "disposable repository/activation probe then normal app",
+  "playerSaveWritten": false,
+  "fixtureNote": "separate in-memory funded sample; no player grants",
+  "nativeVersion": 19,
+  "cards": 8,
+  "packs": 7,
+  "nativeDiskCacheVerified": true,
+  "legacyMigrationVerified": true,
+  "fixtureChecks": [
+    "shop unlocking",
+    "MAX and x10 exact cost",
+    "stale duplicate rejected",
+    "multiple owned tappers",
+    "clock/ledger restoration",
+    "ordinary-card Critical Coins"
+  ],
+  "fixtureStateOnly": true,
+  "controllerBoundaryActivation": "Published catalog / v19",
+  "clonedSaveProgressBefore": 0,
+  "clonedStateOnly": true,
+  "playerSaveHashUnchanged": true,
+  "passed": true,
+  "evidenceBoundary": "Android emulator + live Supabase repository; mechanics use separate in-memory funded fixture, controller uses cloned save. No physical-device performance claim."
+}

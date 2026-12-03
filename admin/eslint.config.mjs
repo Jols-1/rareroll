@@ -3,7 +3,7 @@ export default [{
     languageOptions: {
         ecmaVersion: 2023,
         sourceType: 'module',
-        globals: Object.fromEntries(['window', 'document', 'location', 'history', 'fetch', 'FormData', 'Blob', 'URL', 'Intl', 'structuredClone', 'confirm', 'clearTimeout', 'setTimeout'].map(name => [name, 'readonly'])),
+        globals: Object.fromEntries(['window', 'document', 'location', 'history', 'fetch', 'FormData', 'Blob', 'URL', 'Intl', 'structuredClone', 'TextEncoder', 'confirm', 'clearTimeout', 'setTimeout'].map(name => [name, 'readonly'])),
     },
     rules: {
         'no-undef': 'error',

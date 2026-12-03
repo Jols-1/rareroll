@@ -20,4 +20,14 @@ Stage progression, capped scaling, progressive pack eligibility, deterministic m
 
 Private Android release 1.0.0+4 built and signature-verified using the existing test certificate; physical Android testing is the owner's next validation. Phase 8.5 native synchronization gap is closed: Android downloaded/cached live release 12 and activated it at the controller boundary using cloned state, with persisted save unchanged. See Phase 9 evidence and the bounded download deadline adjustment.
 
-[Phase 9 implementation/migration report](docs/PHASE_9_IMPLEMENTATION_RESULTS.md). Phase 10 is not authorized.
+[Phase 9 implementation/migration report](docs/PHASE_9_IMPLEMENTATION_RESULTS.md).
+
+## Phase 10 - deployed, 4 December 2026
+
+From main `5e0ce94`: progressive shops with permanent configurable 70%-ceil unlocks, repeated reusable upgrade effects, sale-only Critical Coins, multiple independent Auto Tappers on the shared scheduler, additive percentage bonuses and x1/x10/x100/MAX purchasing are implemented. Save v6 migrates old levels once and freezes unlocked contracts; Auto-Sell, stages, inventory, active packs and offline catalogs remain compatible.
+
+Owner-approved migration `20261203184641` and the verified 54-file admin package are live. Upgrade rules published as release 19 / draft 51; all newer user content from release 18 and every historical release are preserved. Hosted publishing/rolled-back rollback, security and native release-19 synchronization pass. Private release APK 1.0.0+5 uses the existing test certificate; public downloads stay disabled. Flutter 192 tests, PHP 49/147, JavaScript 13, analysis/static/SQL/package checks and phone previews pass.
+
+Frozen shops do not receive later CMS cost/power/offer edits. Global rebalancing needs an explicit preservation-aware contract migration; comprehensive balancing remains Phase 19. Owner physical-device testing and pull-request review follow. Phase 11 has not started and is not authorized.
+
+[Phase 10 report and save migration](docs/PHASE_10_IMPLEMENTATION_RESULTS.md).

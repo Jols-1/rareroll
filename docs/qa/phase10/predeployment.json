@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-04",
+  "base": "5e0ce940672f9dc06858f79b5ace30494e2e36cc",
+  "branch": "phase10-upgrade-shops",
+  "status": "prepared; not deployed",
+  "artifacts": {
+    "supabase/migrations/20261203184641_rareroll_upgrade_shops.sql": {
+      "sha256": "230efae80b36b25272e36cef7d5a4e70c533a169ef1d2e3700124a674a27b649",
+      "bytes": 19021
+    },
+    ".tmp/phase10-admin-final.zip": {
+      "sha256": "5ed74f2f3944804f24d1c82dc0e83dbcfe4419ff9855dc5ccdb29ad1a89995ac",
+      "bytes": 114172
+    },
+    ".tmp\\phase10-upgrades-addition.json": {
+      "sha256": "d331b259e20a82869baba54f9267f41fe2a2fa1d5b9192f9c2e7fb8458df4a0f",
+      "bytes": 5403
+    }
+  },
+  "codeFiles": 54,
+  "checks": {
+    "flutterFullSuite": 192,
+    "catalogCacheFocusedSuiteAfterStrongerAssertions": 33,
+    "phpTests": 49,
+    "phpAssertions": 147,
+    "javascriptTests": 13,
+    "flutterAnalysis": "clean",
+    "phpstan": "clean",
+    "eslint": "clean",
+    "sqlVm": [
+      "platform helper",
+      "no platform helper"
+    ],
+    "gamePreviewWidths": [
+      320,
+      390,
+      430
+    ],
+    "adminPreviewWidths": [
+      390,
+      1440
+    ]
+  },
+  "livePreflight": "Required after approval; last verified Phase 9 release 17 / draft 31, not freshly verified. MCP OAuth refresh unavailable.",
+  "publicApkDownloads": "disabled; unchanged"
+}

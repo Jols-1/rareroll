@@ -250,6 +250,7 @@ class CatalogRepository {
   }) => GameCatalog(
     version: version ?? catalog.version,
     stageConfig: catalog.stageConfig,
+    upgradeConfig: catalog.upgradeConfig,
     startingCoins: catalog.startingCoins,
     rarities: catalog.rarities,
     packs: catalog.packs,

@@ -28,6 +28,8 @@ final class Store
             throw new LogicException('Another session changed this draft. Reload before editing again.');
         }
         $old = Catalog::decode($existing['draft']);
+        $compatibility = UpgradeRules::compatibility($data, $old);
+        if ($compatibility !== []) throw new DomainException(implode("\n", $compatibility));
         $next = Catalog::decode(json_encode(StageRules::transport($data), JSON_THROW_ON_ERROR));
         foreach (['cards', 'packs', 'rarities'] as $collection) {
             if (array_diff(array_column($old[$collection], 'id'), array_column($next[$collection], 'id')) !== []) {
