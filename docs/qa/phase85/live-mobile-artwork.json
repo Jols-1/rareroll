@@ -1,0 +1,13 @@
+{
+  "release": 12,
+  "exactMobileHeaders": true,
+  "directStorageArtwork": [
+    {
+      "id": "f0dd62386e6f010e65d8cd9a23bf9957.png",
+      "bytes": 1459679,
+      "mime": "image/png",
+      "hashMatches": true,
+      "metadataBytes": 1459679
+    }
+  ]
+}

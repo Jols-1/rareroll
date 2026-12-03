@@ -7,8 +7,9 @@ require_once __DIR__ . '/Store.php';
 require_once __DIR__ . '/Supabase.php';
 require_once __DIR__ . '/SupabaseStore.php';
 require_once __DIR__ . '/ContentTransfer.php';
+require_once __DIR__ . '/ApkReleases.php';
 
-/** @return array{dsn:string,user:string,password:string,secure_cookies:bool,backend:string,supabase_url:string,supabase_key:string,test_admin_email:string,test_admin_uuid:string} */
+/** @return array{dsn:string,user:string,password:string,secure_cookies:bool,backend:string,supabase_url:string,supabase_key:string,test_admin_email:string,test_admin_uuid:string,apk_distribution_enabled:bool} */
 function config(): array
 {
     $explicit = getenv('RAREROLL_CONFIG');
@@ -28,7 +29,8 @@ function config(): array
     return ['dsn' => $string('dsn'), 'user' => $string('user'), 'password' => $string('password'),
         'backend' => $string('backend', 'mysql'), 'supabase_url' => $string('supabase_url'), 'supabase_key' => $string('supabase_key'),
         'secure_cookies' => ($value['secure_cookies'] ?? true) !== false,
-        'test_admin_email' => $string('test_admin_email'), 'test_admin_uuid' => $string('test_admin_uuid')];
+        'test_admin_email' => $string('test_admin_email'), 'test_admin_uuid' => $string('test_admin_uuid'),
+        'apk_distribution_enabled' => ($value['apk_distribution_enabled'] ?? false) === true && $string('test_admin_uuid') === '' && $string('test_admin_email') === ''];
 }
 
 function hostedSetupEnabled(): bool { return false; } // No first-admin enrollment over HTTP.

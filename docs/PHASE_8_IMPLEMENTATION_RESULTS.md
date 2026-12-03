@@ -2,7 +2,7 @@
 
 Date: 3 December 2026 (Asia/Singapore).
 
-Implementation is local. Live database migration, hosted replacement and catalog publication require approval. Phase 9 is not started; Phase 7 presentation work affected by the new loop remains deferred.
+Phase 8 migration and Phase 8.5 website deployment were approved and applied on 3 December 2026; current catalog content remains unchanged. See [Phase 8.5 live results](PHASE_8_5_IMPLEMENTATION_RESULTS.md). Phase 9 is not started; Phase 7 presentation work affected by the new loop remains deferred.
 
 ## Gameplay
 
@@ -47,11 +47,11 @@ Price editing and price display were removed from Pack Management. Existing posi
 
 The complete suite retains an existing collection-dialog hit-test warning during an unrelated scroll/close check; its assertions pass. The deferred Phase 7 large-text presentation review is not declared complete by Phase 8 checks.
 
-## Deployment requirements
+## Original deployment preparation (completed through Phase 8.5)
 
 Read-only live verification found **active release 12, draft revision 30, ten historical releases**, newer than the handover. None were changed. Both live catalog function bodies match their reviewed baseline versions.
 
-Prepared migration: [20261203134042_rareroll_pack_spawning.sql](../supabase/migrations/20261203134042_rareroll_pack_spawning.sql). SHA-256: `c4df57f264d6175492bc62d2455c7bab7fe3de69979af33c1ddf77bae611db81`.
+Prepared migration: [20261203152629_rareroll_pack_spawning.sql](../supabase/migrations/20261203152629_rareroll_pack_spawning.sql). SHA-256: `c4df57f264d6175492bc62d2455c7bab7fe3de69979af33c1ddf77bae611db81`.
 
 It replaces only the existing validation/release functions, adding spawn validation and explicit field projection. A preflight guard rejects changes to either reviewed function body. It does not change table schemas, grants, Auth membership, artwork policies, current pointers, draft content or historical release rows.
 
@@ -66,3 +66,5 @@ After explicit approval:
 5. Verify the published payload in both the Phase 8 client and previous APK. Historical rollback appends a new release using the selected historical payload; never delete or rewrite releases.
 
 No release APK has been rebuilt or replaced by Phase 8; the earlier release APK remains the old paid-loop artifact. A new distributable build should follow the approved configuration/deployment decision. Temporary test administrator removal remains governed by the existing public-release gate.
+
+The approved migration is recorded as `20261203152629`; its prepared SQL hash is unchanged. The 47-file Phase 8.5 package supersedes the earlier 28-file package. Transactional live publish/rollback and stale HTTP guards pass while active release 12/draft 30 remain unchanged. Fresh private APK results are recorded in the Phase 8.5 report.

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "migration": {
+    "preparedVersion": "20261203134042",
+    "appliedVersion": "20261203152629",
+    "sha256": "c4df57f264d6175492bc62d2455c7bab7fe3de69979af33c1ddf77bae611db81",
+    "historyRepaired": false
+  },
+  "hosting": {
+    "files": 47,
+    "packageSha256": "312de4be07562961a60cc5fcd88ea776ba122a98582debe15b5fcea7c7f94abe",
+    "backupSha256": "5a093cc0c601fea2fe4200bd31e58ab9e930bb9f062ad4f70d9e19dd801f42e9",
+    "manifestMismatches": [],
+    "privateConfigurationUnchanged": true
+  },
+  "liveState": {
+    "release": 12,
+    "draftRevision": 30,
+    "historicalReleases": 10,
+    "draftMd5": "464d7e34cf5d6d90df452ea19c2dc51f",
+    "cards": 8,
+    "packs": 6,
+    "rarities": 5
+  },
+  "verification": {
+    "authenticatedSections": 12,
+    "widths": [
+      390,
+      1440
+    ],
+    "artworkLoaded": 8,
+    "missingCsrfStatus": 403,
+    "stalePublishStatus": 409,
+    "staleRollbackStatus": 409,
+    "anonymousCatalogAdminStatus": 401,
+    "anonymousApkRegistryStatus": 401,
+    "publicApkDownloads": 0,
+    "transactionPublishAndRollbackPassed": true,
+    "transactionRolledBack": true,
+    "mainMfaPolicyUnchanged": true,
+    "pageRuntimeErrors": []
+  },
+  "flutter": {
+    "analysis": "clean",
+    "testsPassed": 166
+  },
+  "privateApk": {
+    "version": "1.0.0+2",
+    "sha256": "0d90964c08180614beffb5444e73cfac0e89dc10e66b0531ea6374174ca89120",
+    "nativeCachedSaveAndSpawnSmokePassed": true,
+    "nativeLatestReleaseActivationVerified": false,
+    "directRpcAndArtworkCompatibilityPassed": true,
+    "publiclyDistributed": false
+  }
+}

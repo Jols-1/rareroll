@@ -1,0 +1,16 @@
+{
+  "version": 12,
+  "cards": 8,
+  "packs": 6,
+  "schemaVersion": 1,
+  "spawnWeights": {
+    "beginner": 60.0,
+    "basic": 25.0,
+    "advanced": 10.0,
+    "premium": 4.0,
+    "legendary": 1.0,
+    "testing_ulool": 1.0
+  },
+  "legacyPricesPreserved": true,
+  "directSupabase": true
+}

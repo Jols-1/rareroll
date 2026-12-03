@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "ranges": [
+    {
+      "from": 1,
+      "to": 1000000,
+      "packs": {
+        "base": 5,
+        "growth": 0,
+        "cap": 1000
+      },
+      "durability": {
+        "base": 1,
+        "growth": 0.04,
+        "cap": 50
+      },
+      "rewards": {
+        "base": 1,
+        "growth": 0.01,
+        "cap": 5
+      }
+    }
+  ],
+  "packUnlocks": {
+    "beginner": 1,
+    "basic": 3,
+    "advanced": 6,
+    "premium": 10,
+    "legendary": 15
+  },
+  "overrides": [],
+  "milestones": [
+    {
+      "stage": 5,
+      "coins": 50
+    },
+    {
+      "stage": 10,
+      "coins": 150
+    },
+    {
+      "stage": 15,
+      "coins": 300
+    }
+  ]
+}

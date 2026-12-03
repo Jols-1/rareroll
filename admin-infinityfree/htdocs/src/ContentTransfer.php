@@ -13,6 +13,7 @@ final class ContentTransfer
     {
         if ($next === null) return ['No draft imported.'];
         $changes = [];
+        if (($old['stages'] ?? null) != ($next['stages'] ?? null)) $changes[] = 'Stage progression rules changed.';
         if (($old['startingCoins'] ?? null) !== ($next['startingCoins'] ?? null)) $changes[] = 'Starting coins changed.';
         foreach (['rarities', 'packs', 'cards'] as $type) {
             $previous = []; $current = [];

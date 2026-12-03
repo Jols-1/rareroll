@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/StageRules.php';
+
 /**
  * @phpstan-type Rarity array{id: string, name: string, color: string}
  * @phpstan-type Card array{id: string, name: string, rarity: string, saleValue: int, description: string, art: string, packs: list<string>, enabled: bool}
@@ -135,6 +137,7 @@ final class Catalog
                 $errors[] = "$id: every rarity needs an odds entry.";
             }
         }
+        if ($errors === []) $errors = StageRules::errors($data);
         if ($errors !== [] || !$publishing) {
             return $errors;
         }

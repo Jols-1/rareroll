@@ -108,7 +108,9 @@ class _GameAudioScopeState extends State<GameAudioScope>
     }
     if (!event.completed) return;
     final cards = vm.lastRewards;
-    final cue = vm.lastHelper != null
+    final cue = event.completedStage != null
+        ? GameSound.stageComplete
+        : vm.lastHelper != null
         ? GameSound.special
         : cards.any((card) => card.rarity.id == 'legendary')
         ? GameSound.legendary

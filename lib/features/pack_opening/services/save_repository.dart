@@ -9,7 +9,7 @@ class SaveRepository {
   final SharedPreferencesAsync _prefs;
 
   static const _key = 'rareroll_save';
-  static const currentSaveVersion = 4;
+  static const currentSaveVersion = 5;
 
   Future<Map<String, dynamic>?> load() async {
     final raw = await _prefs.getString(_key);
@@ -55,6 +55,13 @@ class SaveRepository {
       // Paid active progress/FIFO and retired automation fields stay intact.
       data['spawnLoop'] = 1;
       data['saveVersion'] = 4;
+    }
+    if (version < 5) {
+      data['stage'] = 1;
+      data['stageProgress'] = 0;
+      data['rewardedThroughStage'] = 0;
+      data.remove('stageContract');
+      data['saveVersion'] = 5;
     }
     return data;
   }

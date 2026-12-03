@@ -56,7 +56,10 @@ void main() {
       earned += game.saleTotal;
       game.sellAll();
       game.finishOpening();
-      expect(game.coins, 1000000 + earned);
+      final milestones =
+          (i >= 24 ? 50 : 0) + (i >= 49 ? 150 : 0) + (i >= 74 ? 300 : 0);
+      expect(game.coins, 1000000 + earned + milestones);
+      expect(game.stage, 1 + (i + 1) ~/ 5);
       expect(game.packsOpened, i + 1);
       expect(game.progress, 0);
       if (i % 100 == 0) {

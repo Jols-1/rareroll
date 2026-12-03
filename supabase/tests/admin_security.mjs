@@ -221,6 +221,40 @@ assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog,b
 assert.ok(restoredVersion>spawnVersion);
 await db.exec('rollback');
 console.log('Phase 8 spawn fields, malformed/empty pool rejection, separate rarity validation, legacy prices, projection and historical rollback passed.');
+// Phase 9: real SQL stage validation, additive projection and historical rollback.
+await as('authenticated',id,'aal2');await db.exec('begin');
+const preStages=await sql('select public.rr_catalog_v1() as value');
+let stageRevision=(await sql('select public.rr_admin_draft() as value')).revision;
+const staged=structuredClone(fixture);staged.stages=JSON.parse(readFileSync('test/features/pack_opening/stage_contract_fixture.json','utf8'));
+stageRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[stageRevision,staged]);
+const stageVersion=await sql('select public.rr_admin_release($1,$2,null) as value',[preStages.version,stageRevision]);
+assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog.stages,staged.stages);
+for(const mutate of [
+ d=>{d.stages.ranges[0].from=2;},
+ d=>{d.stages.ranges[0].to=999999;},
+ d=>{d.stages.ranges[0].durability.growth=-1;},
+ d=>{d.stages.ranges[0].rewards.cap=101;},
+ d=>{d.stages.packUnlocks.beginner=2;},
+ d=>{d.stages.overrides=[{stage:2,eligiblePacks:['legendary']}];},
+ d=>{d.stages.overrides=[{stage:1,spawnWeights:{beginner:0}}];},
+ d=>{d.stages.overrides=[{stage:5},{stage:5}];},
+ d=>{d.stages.milestones=[{stage:5,coins:1,cards:{unknown:1}}];},
+ d=>{d.stages.milestones=[{stage:5,coins:1000000001}];},
+ d=>{d.stages.privateNote='do not project';},
+ d=>{d.stages.ranges[0].durability.privateNote='do not project';},
+ d=>{d.stages.schemaVersion=2;},
+]) {
+ const bad=structuredClone(staged);mutate(bad);
+ stageRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[stageRevision,bad]);
+ await db.exec('savepoint invalid_stage');
+ await deny('select public.rr_admin_release($1,$2,null)','22023',[stageVersion,stageRevision]);
+ await db.exec('rollback to invalid_stage');
+ assert.equal((await sql('select public.rr_catalog_v1() as value')).version,stageVersion);
+}
+const stageRestore=await sql('select public.rr_admin_release($1,null,$2) as value',[stageVersion,preStages.version]);
+assert.ok(stageRestore>stageVersion);assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog,preStages.catalog);
+await db.exec('rollback');
+console.log('Phase 9 stage ranges, curves, future pool softlocks, milestones, privacy projection and historical rollback passed.');
 // An unexpectedly repurposed platform helper must stop the first migration.
 const incompatible=new PGlite();
 await incompatible.exec('create role anon; create role authenticated; create function public.rls_auto_enable() returns integer language sql as $$ select 1 $$;');
