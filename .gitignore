@@ -79,3 +79,30 @@ app.*.map.json
 /admin-infinityfree/htdocs/private/config.php
 /admin/tools/*.phar
 /admin/tools/.phpunit.result.cache
+
+# Local archives and diagnostic outputs (never commit credentials or signing keys)
+/archives/
+/private-archive/
+/artifacts/
+**/__pycache__/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.apk
+*.aab
+*.apks
+*.zip
+.env
+.env.*
+!.env.example
+/android/key.properties
+**/signing.properties
+/RareRoll-private-archive/
+
+# Share only editor exclusions; keep personal launch/tasks configuration local.
+!/.vscode/
+/.vscode/*
+!/.vscode/settings.json

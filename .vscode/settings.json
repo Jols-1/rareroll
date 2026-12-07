@@ -1,0 +1,47 @@
+{
+  "java.compile.nullAnalysis.mode": "automatic",
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "files.exclude": {
+    "**/.git": true,
+    "**/build": true,
+    "**/.dart_tool": true,
+    "**/.widget_preview": true,
+    "**/node_modules": true,
+    "**/__pycache__": true,
+    ".tmp": true,
+    ".playwright-cli": true,
+    "admin/storage": true,
+    "admin-infinityfree/htdocs/private/config.php": true,
+    "archives": true,
+    "private-archive": true
+  },
+  "search.exclude": {
+    "**/build/**": true,
+    "**/.dart_tool/**": true,
+    "**/.widget_preview/**": true,
+    "**/node_modules/**": true,
+    "**/.pub-cache/**": true,
+    "**/__pycache__/**": true,
+    ".agents/**": true,
+    ".tmp/**": true,
+    ".playwright-cli/**": true,
+    "admin/storage/**": true,
+    "admin-infinityfree/**": true,
+    "supabase/.temp/**": true,
+    "docs/history/**": true,
+    "docs/qa/**": true,
+    "archives/**": true,
+    "private-archive/**": true,
+    "**/*.zip": true,
+    "**/*.apk": true
+  },
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/.dart_tool/**": true,
+    "**/.widget_preview/**": true,
+    "**/node_modules/**": true,
+    "**/.tmp/**": true,
+    "**/.playwright-cli/**": true,
+    "**/admin/storage/**": true
+  }
+}

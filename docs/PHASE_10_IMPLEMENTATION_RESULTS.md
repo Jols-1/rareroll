@@ -1,5 +1,7 @@
 # Phase 10: progressive upgrade shops and multiple Auto Tappers
 
+> Artifact locations: Phase 10.5 privately archived historical packages, backups and generated build outputs after SHA-256 verification. Original paths/hashes below remain historical identifiers; see [archive restoration](maintenance/PHASE_10_5_CLEANUP.md). Stable private APK copies remain in the workspace.
+
 Date: 4 December 2026 (Asia/Singapore). Base: main `5e0ce94`; work branch `phase10-upgrade-shops`.
 Status: owner-approved live deployment complete at release 19 / draft 51. Private Android release 1.0.0+5 built and signature-verified; final native/Git delivery is recorded below. Public APK downloads remain disabled. Phase 11 is excluded.
 
