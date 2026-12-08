@@ -63,11 +63,12 @@ export function upgradeTotals(config,levels={},helpers={}){
  result.autoDps=result.autoTapper*(1+result.autoPercent)*(1+.25*(helpers.clockwork_owl??0));result.criticalChance=Math.min(1,result.criticalChance);
  result.expectedSaleMultiplier=1+result.criticalChance*result.criticalBonus;return result;
 }
-export function upgradeOpeningSeconds(config,levels,progress,tapsPerSecond=4){
- number(tapsPerSecond,0,100);const totals=upgradeTotals(config,levels);
+export function upgradeOpeningSeconds(config,levels,progress,tapsPerSecond=4,tapBonus=0){
+ number(tapsPerSecond,0,100);number(tapBonus,0,1000000);const totals=upgradeTotals(config,levels);
+ const tapPower=Math.max(1,Math.min(1000000000,Math.floor((1+totals.tapFlat)*(1+totals.tapPercent+tapBonus))));
  if(!tapsPerSecond&&!totals.autoDps)return null;
  const enough=t=>{
-  const manual=Math.floor(t*tapsPerSecond+1e-9)*totals.tapPower;
+  const manual=Math.floor(t*tapsPerSecond+1e-9)*tapPower;
   const automatic=config.definitions.filter(d=>d.type==='autoTapper').reduce((v,d)=>v+Math.floor((t+1e-10)/(d.intervalMs/1000))*d.powerPerLevel*(levels[d.id]??0),0);
   return manual+Math.floor(automatic*(1+totals.autoPercent)+1e-9)>=progress;
  };

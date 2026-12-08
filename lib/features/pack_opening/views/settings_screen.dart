@@ -265,7 +265,7 @@ Future<bool> confirmGameReset(BuildContext context, PackViewModel vm) async {
     builder: (ctx) => GameDialog(
       title: 'Clear save?',
       content: const Text(
-        'Reset coins, packs, cards, upgrades, Special Cards, and settings. This cannot be undone.',
+        'Delete all progress, including coins, packs, cards, upgrades, permanent Special Cards, lifetime discoveries, rebirths, permanent bonuses and settings. This cannot be undone.',
         style: TextStyle(color: GameTokens.paper),
       ),
       actions: [

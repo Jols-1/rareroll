@@ -98,6 +98,15 @@ void main() {
       final storage = MemoryCatalogStorage();
       final current = release();
       current['catalog']['upgrades'] = UpgradeCatalog.defaultJson();
+      current['catalog']['prestige'] = {
+        'schemaVersion': 1,
+        'firstStage': 60,
+        'stageIncrease': 30,
+        'coinBonus': .07,
+        'tapBonus': .06,
+        'specialChanceBonus': .002,
+        'maxSpecialChanceBonus': .2,
+      };
       final repo = repository(storage, () => current);
       final snapshot = await repo.synchronize();
       final game = PackGame(catalog: snapshot.catalog);
@@ -114,6 +123,8 @@ void main() {
       );
       final cached = (await offline.cached(reference: snapshot.reference))!;
       expect(cached.catalog.upgradeConfig, isNotNull);
+      expect(cached.catalog.prestige.firstStage, 60);
+      expect(cached.catalog.prestige.coinBonus, .07);
       final restored = PackGame(catalog: cached.catalog)..loadFromJson(save);
       expect(restored.tapStrength, game.tapStrength);
       expect(restored.coins, game.coins);

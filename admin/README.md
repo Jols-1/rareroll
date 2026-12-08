@@ -98,3 +98,7 @@ Upgrade Management edits only the optional `upgrades` catalog field through the 
 Checks: `node --test admin/tests/*.test.mjs` and `playwright-cli -s=YOUR_LOCAL_SESSION run-code --filename=admin/tests/phase10-ui.js` (loopback PHP 8259; mocked APIs). PHP tests include `UpgradeRulesTest.php`. The owner-approved deployed HTTPS ZIP, migration, live verification and SHA-256 values are recorded in [Phase 10 results](../docs/PHASE_10_IMPLEMENTATION_RESULTS.md). Deployment must preserve private configuration, artwork, sessions and release history. Public APK distribution remains disabled.
 
 Additional checks: `node --test admin/tests/economy.test.mjs` and `playwright-cli -s=YOUR_LOCAL_SESSION run-code --filename=admin/tests/phase85-ui.js` (loopback PHP on 8258; mocked authenticated catalog/release APIs). Deployment status and approval scope are in `docs/PHASE_8_5_IMPLEMENTATION_RESULTS.md`.
+
+## Phase 11 Prestige Management (deployed)
+
+Prestige Management edits the optional `prestige` catalog field through existing shared-draft revision/CSRF controls. Requirements, future coin/manual bonuses and acquisition increment/cap are configurable; already earned bonuses stay in player saves. Read [Phase 11 results](../docs/PHASE_11_IMPLEMENTATION_RESULTS.md) for the approved migration, verified 56-file deployment and release 22 / draft 55. Unpublished owner edits remain in the draft; do not publish them incidentally. Public APK distribution stays disabled. Local mock UI: `admin/tests/phase11-ui.js` on loopback PHP 8261.

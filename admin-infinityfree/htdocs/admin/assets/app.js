@@ -1,3 +1,4 @@
+import {mountPrestigeEditor,prestigeDefaults,prestigeScenario} from './prestige.mjs';
 import {upgradeDefaults,upgradeTotals,upgradeOpeningSeconds} from './upgrades.mjs';
 import {mountUpgradeEditor} from './upgrade-editor.mjs';
 import {stageDefaults,stagePreview} from './stages.mjs';
@@ -18,6 +19,7 @@ let rarityFilter = '';
 let previousHash = location.hash;
 let releaseState = null;
 let economyStage = 1;
+let economyRebirths = 0;
 let economyUpgradeLevels = {};
 
 async function request(action, body) {
@@ -111,7 +113,7 @@ function pageHead(kicker, title, description, action = '') {
 function render() {
     if (!state || $('#shell').hidden) return;
     const route = location.hash.slice(1) || 'dashboard';
-    const names = { upgrades:'Upgrade Management', stages: 'Stage Management', dashboard: 'Dashboard', economy: 'Economy insights', artwork: 'Artwork library', configuration: 'Game configuration', history: 'Version history', releases: 'Game releases', status: 'System status', planned: 'Planned systems', cards: 'Card library', packs: 'Pack spawning', rarities: 'Rarities', publish: 'Publish' };
+    const names = { prestige:'Prestige Management', upgrades:'Upgrade Management', stages: 'Stage Management', dashboard: 'Dashboard', economy: 'Economy insights', artwork: 'Artwork library', configuration: 'Game configuration', history: 'Version history', releases: 'Game releases', status: 'System status', planned: 'Planned systems', cards: 'Card library', packs: 'Pack spawning', rarities: 'Rarities', publish: 'Publish' };
     const page = state.needsImport ? 'publish' : (Object.hasOwn(names, route) ? route : 'cards');
     $('#breadcrumb').textContent = names[page];
     $('#mobile-navigation').value = page;
@@ -123,7 +125,7 @@ function render() {
     $('#nav-card-count').textContent = (state.catalog?.cards.length ?? 0);
     $('#draft-status').textContent = state.publishedRevision === state.revision ? 'Published' : 'Unpublished draft';
     $('#revision-label').textContent = `Draft v${state.revision}`;
-    ({ upgrades:renderUpgrades, stages: renderStages, dashboard: renderDashboard, economy: renderEconomy, artwork: renderArtwork, configuration: renderConfiguration, history: renderHistory, releases: renderReleases, status: renderStatus, planned: renderPlanned, cards: renderCards, packs: renderPacks, rarities: renderRarities, publish: renderPublish })[page]();
+    ({ prestige:renderPrestige, upgrades:renderUpgrades, stages: renderStages, dashboard: renderDashboard, economy: renderEconomy, artwork: renderArtwork, configuration: renderConfiguration, history: renderHistory, releases: renderReleases, status: renderStatus, planned: renderPlanned, cards: renderCards, packs: renderPacks, rarities: renderRarities, publish: renderPublish })[page]();
 }
 
 function renderCards() {
@@ -548,12 +550,15 @@ function renderEconomy() {
     const report = stagePreview(state.catalog,state.catalog.stages??stageDefaults(state.catalog),economyStage);
     const metric = value => value === null ? 'Invalid pool' : number(value);
     const upgradeConfig=state.catalog.upgrades??upgradeDefaults(),powers=upgradeTotals(upgradeConfig,economyUpgradeLevels);
-    const workSeconds=report.rows.reduce((sum,row)=>sum+row.probability*(upgradeOpeningSeconds(upgradeConfig,economyUpgradeLevels,row.progress)??0),0)*report.required;
-    const income=report.sale===null?null:(report.sale*report.required+report.milestoneCardIncome)*powers.expectedSaleMultiplier+report.coins;
+    const earned=prestigeScenario(state.catalog.prestige??prestigeDefaults(),economyRebirths);
+    powers.tapPower=Math.max(1,Math.min(1000000000,Math.floor((1+powers.tapFlat)*(1+powers.tapPercent+earned.taps))));
+    const workSeconds=report.rows.reduce((sum,row)=>sum+row.probability*(upgradeOpeningSeconds(upgradeConfig,economyUpgradeLevels,row.progress,4,earned.taps)??0),0)*report.required;
+    const income=report.sale===null?null:((report.sale*report.required+report.milestoneCardIncome)*powers.expectedSaleMultiplier+report.coins)*(1+earned.coins);
     $('#page').innerHTML = pageHead('READ-ONLY ANALYSIS', 'Economy insights', 'Stage-adjusted expectations from the current draft. Packs spawn for free.') +
-        `<section class="panel"><h2>Owned-upgrade scenario</h2><p>What-if levels may include future shops. Uses additive bonuses, individual attack intervals and the actual cost/effect formulas. Four evenly spaced taps per second, without Special Cards.</p><label>Upgrade levels JSON (stable ID to level)<textarea id="economy-upgrade-levels">${esc(JSON.stringify(economyUpgradeLevels,null,2))}</textarea></label><button class="button" id="preview-economy-upgrades">Apply scenario</button><p class="error" id="economy-upgrade-error" role="alert"></p><p>${number(powers.tapPower)} tap power / ${number(powers.autoDps)} auto damage/sec. Estimated active work ${number(workSeconds)} seconds per stage. Expected proceeds ${metric(income)} coins including Critical Coins and milestones.</p></section><section class="panel"><label>Preview stage<input id="economy-stage" type="number" min="1" max="1000000" step="1" value="${economyStage}"></label><p>Stage ${economyStage}: ${report.required} packs ? durability ?${number(report.durability)} ? card quantity ?${number(report.rewards)} ? ${report.coins} milestone coins</p><p>The Dart simulator includes actual helper/reward transactions and reveal timing; this preview excludes those effects.</p></section><div class="stats"><div><span class="stat-label">COINS / OPENING</span><strong>${metric(report.sale)}</strong><span>Weighted ordinary-card sale value</span></div><div><span class="stat-label">PROGRESS / OPENING</span><strong>${number(report.progress)}</strong><span>Weighted base durability</span></div><div><span class="stat-label">COINS / PROGRESS</span><strong>${metric(report.perProgress)}</strong><span>Long-run baseline ratio</span></div></div>
+        `<section class="panel"><h2>Owned-upgrade scenario</h2><label>Rebirth count<input id="economy-rebirths" type="number" min="0" max="1000000" step="1" value="${economyRebirths}"></label><p>Rebirth scenario assumes current draft rewards for each rebirth; existing saved bonuses may differ.</p><p>What-if levels may include future shops. Uses additive bonuses, individual attack intervals and the actual cost/effect formulas. Four evenly spaced taps per second, without Special Cards.</p><label>Upgrade levels JSON (stable ID to level)<textarea id="economy-upgrade-levels">${esc(JSON.stringify(economyUpgradeLevels,null,2))}</textarea></label><button class="button" id="preview-economy-upgrades">Apply scenario</button><p class="error" id="economy-upgrade-error" role="alert"></p><p>${number(powers.tapPower)} tap power / ${number(powers.autoDps)} auto damage/sec. Estimated active work ${number(workSeconds)} seconds per stage. Expected proceeds ${metric(income)} coins including Critical Coins and milestones.</p></section><section class="panel"><label>Preview stage<input id="economy-stage" type="number" min="1" max="1000000" step="1" value="${economyStage}"></label><p>Stage ${economyStage}: ${report.required} packs ? durability ?${number(report.durability)} ? card quantity ?${number(report.rewards)} ? ${report.coins} milestone coins</p><p>The Dart simulator includes actual helper/reward transactions and reveal timing; this preview excludes those effects.</p></section><div class="stats"><div><span class="stat-label">COINS / OPENING</span><strong>${metric(report.sale)}</strong><span>Weighted ordinary-card sale value</span></div><div><span class="stat-label">PROGRESS / OPENING</span><strong>${number(report.progress)}</strong><span>Weighted base durability</span></div><div><span class="stat-label">COINS / PROGRESS</span><strong>${metric(report.perProgress)}</strong><span>Long-run baseline ratio</span></div></div>
         <div class="table-scroll"><table><caption>Draft pack reward expectations</caption><thead><tr><th scope="col">Pack</th><th scope="col">Spawn chance</th><th scope="col">Cards / opening</th><th scope="col">Coins / opening</th><th scope="col">Base progress</th></tr></thead><tbody>${report.rows.map(row => `<tr><th scope="row">${esc(row.name)}</th><td>${number(row.probability * 100)}%</td><td>${number(row.expectedCards)}</td><td>${metric(row.sale)}</td><td>${number(row.progress)}</td></tr>`).join('')}</tbody></table></div><section class="panel"><h2>What these numbers mean</h2><p>Rarity is rolled independently per ordinary card, then enabled cards in that pack and rarity are equally likely. Reward count is uniform between the configured bounds. Disabled packs contribute zero spawn probability.</p><p>The baseline table excludes upgrades and bonuses. The scenario above includes upgrade effects, scheduled automatic attacks and Critical Coins. Helper drops, Special Cards, opening presentation and player decisions require the full simulator. These are estimates, not guaranteed rewards.</p></section>`;
     $('#preview-economy-upgrades').onclick=()=>{try{const levels=JSON.parse($('#economy-upgrade-levels').value);if(!levels||typeof levels!=='object'||Array.isArray(levels))throw Error('Enter an upgrade-level object.');upgradeTotals(upgradeConfig,levels);economyUpgradeLevels=levels;renderEconomy();}catch(error){$('#economy-upgrade-error').textContent=error.message;}};
+    $('#economy-rebirths').addEventListener('change',event=>{const n=Number(event.target.value);if(Number.isInteger(n)&&n>=0&&n<=1000000){economyRebirths=n;renderEconomy();}});
     $('#economy-stage').addEventListener('change',event=>{const n=Number(event.target.value);if(Number.isInteger(n)&&n>=1&&n<=1000000){economyStage=n;renderEconomy();}});
 }
 
@@ -568,7 +573,7 @@ function renderPlanned() {
         ['Upgrade milestones', 'Future milestones and automatic purchasing remain deferred. Upgrade shops are managed in Upgrade Management.'],
         ['Card Mastery', 'Stable card IDs, mastery thresholds, duplicate requirements and permanent bonuses.'],
         ['Permanent Special Cards', 'Separate collectible category, drop pools, stacking limits and bonus definitions.'],
-        ['Worlds & prestige', 'World IDs, reset scope, permanent currency and cross-world retention rules.'],
+        ['Worlds & Boss Packs', 'World destinations and boss encounters follow Prestige; no new currency is implemented.'],
         ['Boosters & consumables', 'Duration, stacking, inventory, expiry and offline-clock behavior.'],
         ['Quests, achievements & contracts', 'Objective IDs, counters, reward claims and versioned completion state.'],
         ['Events', 'UTC availability windows, audience rules and fallback when offline.'],
@@ -636,6 +641,15 @@ function renderUpgrades(){
  mountUpgradeEditor($('#upgrades-root'),state.catalog,{dirty:()=>{dirty=true;},save:async upgrades=>{
   if(busy)throw Error('Another operation is running.');busy=true;
   try{state=await request('save',{catalog:{...structuredClone(state.catalog),upgrades},revision:state.revision});dirty=false;render();toast('Upgrade rules saved to draft. Review before publishing.');}
+  finally{busy=false;}
+ }});
+}
+
+function renderPrestige(){
+ $('#page').innerHTML=pageHead('PERMANENT PROGRESSION','Prestige Management','Rebirth requirements and future permanent rewards.')+'<div id="prestige-root"></div>';
+ mountPrestigeEditor($('#prestige-root'),state.catalog,{dirty:()=>{dirty=true;},save:async prestige=>{
+  if(busy)throw Error('Another operation is running.');busy=true;
+  try{state=await request('save',{catalog:{...structuredClone(state.catalog),prestige},revision:state.revision});dirty=false;render();toast('Prestige saved to draft. Review before publishing.');}
   finally{busy=false;}
  }});
 }

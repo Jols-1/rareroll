@@ -1,0 +1,203 @@
+{
+  "phase": 11,
+  "base": "6abc253095ef0d865f17534052a22821cdf3efad",
+  "branch": "phase11-rebirth",
+  "localOnly": false,
+  "liveChanges": true,
+  "publicApkPublication": false,
+  "saveVersion": 7,
+  "defaults": {
+    "schemaVersion": 1,
+    "firstStage": 50,
+    "stageIncrease": 25,
+    "coinBonus": 0.05,
+    "tapBonus": 0.05,
+    "specialChanceBonus": 0.001,
+    "maxSpecialChanceBonus": 0.25
+  },
+  "checks": {
+    "dartAnalysis": "clean",
+    "flutterTests": 203,
+    "phpTests": 50,
+    "phpAssertions": 157,
+    "phpStan": "level 9 clean",
+    "javascriptTests": 15,
+    "eslint": "clean",
+    "postgresVM": [
+      "platform helper",
+      "without platform helper"
+    ],
+    "packageFiles": 56,
+    "gameBrowser": {
+      "data": "synthetic local fixture with real SharedPreferences Web",
+      "widths": [
+        320,
+        390,
+        430
+      ],
+      "cancelPreserved": true,
+      "savedOnce": true,
+      "restoredRebirths": 1,
+      "stage": 1,
+      "coins": 30,
+      "helperLevels": 1,
+      "lifetimeOpenings": 500,
+      "offlineTapAndLocalSave": true
+    },
+    "adminBrowser": {
+      "data": "mocked APIs",
+      "widths": [
+        320,
+        390,
+        430
+      ],
+      "validationAndRevision": true,
+      "unrelatedCatalogPreserved": true
+    },
+    "finalSettingsTests": 10,
+    "changedFileSecretScan": "clean",
+    "localMarkdownLinks": 258,
+    "live": {
+      "before": {
+        "release": 19,
+        "draft": 53,
+        "immutableReleases": 13
+      },
+      "after": {
+        "release": 22,
+        "draft": 55,
+        "immutableReleases": 14
+      },
+      "priorReleasePayloadsUnchanged": true,
+      "publishedOnlyPrestige": true,
+      "ownerUnpublishedDraftPreserved": true,
+      "migrationHistorySourceExact": true,
+      "functionTransformationsExact": true,
+      "privateHelperDenied": true,
+      "deployedCodeHashes": 56,
+      "protectedRuntimeUnchanged": true,
+      "hostedPrestigeIssues": 0,
+      "invalidFormBlockedBeforePost": true,
+      "stalePublish": 409,
+      "staleRollback": 409,
+      "missingCsrf": 403,
+      "publishAndHistoricalRollbackProbe": "passed inside rolled-back transaction",
+      "anonymousCatalog": 401,
+      "anonymousHistory": 401,
+      "publicApkReleases": 0
+    },
+    "native": {
+      "first": {
+        "target": "reused Android 16 emulator",
+        "mode": "debug native fixture",
+        "isolatedKey": true,
+        "playerSaveWritten": false,
+        "coldRestart": false,
+        "catalogVersion": 22,
+        "diskCacheVerified": true,
+        "restartUsedCacheOnly": false,
+        "playerSaveVersionBefore": 6,
+        "playerMigrationCloneVerified": true,
+        "playerCoins": 30,
+        "playerCards": 12,
+        "playerStage": 1,
+        "playerStageProgress": 2,
+        "rebirth": 1,
+        "stage": 1,
+        "coins": 3000,
+        "helperLevels": [
+          1,
+          1
+        ],
+        "lifetimeOpenings": 777,
+        "permanentBonuses": {
+          "count": 1,
+          "coins": 0.05,
+          "taps": 0.05,
+          "special": 0.001
+        },
+        "duplicateRejected": true,
+        "saveVersion": 7,
+        "playerSaveHashUnchanged": true,
+        "passed": true
+      },
+      "restart": {
+        "target": "reused Android 16 emulator",
+        "mode": "debug native fixture",
+        "isolatedKey": true,
+        "playerSaveWritten": false,
+        "coldRestart": true,
+        "catalogVersion": 22,
+        "diskCacheVerified": true,
+        "restartUsedCacheOnly": true,
+        "playerSaveVersionBefore": 6,
+        "playerMigrationCloneVerified": true,
+        "playerCoins": 30,
+        "playerCards": 12,
+        "playerStage": 1,
+        "playerStageProgress": 2,
+        "rebirth": 1,
+        "stage": 1,
+        "coins": 3000,
+        "helperLevels": [
+          1,
+          1
+        ],
+        "lifetimeOpenings": 777,
+        "permanentBonuses": {
+          "count": 1,
+          "coins": 0.05,
+          "taps": 0.05,
+          "special": 0.001
+        },
+        "duplicateRejected": true,
+        "saveVersion": 7,
+        "playerSaveHashUnchanged": true,
+        "passed": true
+      },
+      "isolatedKeysRemoved": true,
+      "privatePlayerBackupVerified": true,
+      "release": {
+        "versionCode": 6,
+        "debuggable": false,
+        "savedMigrationViaUI": true,
+        "coldRestartVerified": true,
+        "coins": 30,
+        "cards": 12,
+        "stage": 1,
+        "stageProgress": 2,
+        "music": 0.35,
+        "effects": 0.65,
+        "reducedMotion": false,
+        "vibration": false
+      }
+    },
+    "postgresAdditiveDraftPreservation": "passed",
+    "gitPrivacy": {
+      "trackedPrivateArtifacts": 0,
+      "representativeExclusionsVerified": 6,
+      "externalArchiveOutsideRepository": true
+    },
+    "deliveryReview": "No material issues found in intended Phase 11 changes"
+  },
+  "artifacts": {
+    "migration": "supabase/migrations/20261208115019_rareroll_prestige.sql",
+    "migrationSha256": "70ee8671e13653e2b8390e55bfcab6e22d7a420ee1119ab260565f1866a5e9d3",
+    "package": ".tmp/phase11/admin-release.zip",
+    "packageSha256": "2f150b35b0cce9fc52e44b41c19a0c7a457b9b5cfe67f7ff885b36dda3bb9cef",
+    "privateApk": {
+      "path": ".tmp/phase11-private-apk/rareroll-phase11-1.0.0+6.apk",
+      "bytes": 65790476,
+      "sha256": "70e6bc7a7a88da0367169b08e9a8c48e9d527fc4aa6913e7f46116833ee37a45",
+      "versionCode": 6,
+      "signatureVerified": true,
+      "existingTestCertificate": true
+    }
+  },
+  "limits": [
+    "Existing web /game reload warning avoided using root-route reload",
+    "Web debug engine emitted disposed EngineFlutterView assertions during hot restart, then restarted successfully",
+    "Network-disabled web preview could not fetch audio/favicon; gameplay and local save continued",
+    "Android emulator functional verification only; owner physical-device acceptance and native power-loss durability are untested"
+  ]
+}

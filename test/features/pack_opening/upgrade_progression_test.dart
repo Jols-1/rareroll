@@ -257,7 +257,7 @@ void main() {
           'automation': {'autoSellUnlocked': true, 'autoSellEnabled': true},
         };
         final migrated = SaveRepository.migrate(Map<String, dynamic>.from(old));
-        expect(migrated['saveVersion'], 6);
+        expect(migrated['saveVersion'], SaveRepository.currentSaveVersion);
         final game = PackGame()..loadFromJson(migrated);
         expect(game.coins, 99);
         expect(game.effectiveTapPower, 6);
