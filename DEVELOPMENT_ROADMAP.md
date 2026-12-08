@@ -28,7 +28,7 @@ From main `5e0ce94`: progressive shops with permanent configurable 70%-ceil unlo
 
 Owner-approved migration `20261203184641` and the verified 54-file admin package are live. Upgrade rules published as release 19 / draft 51; all newer user content from release 18 and every historical release are preserved. Hosted publishing/rolled-back rollback, security and native release-19 synchronization pass. Private release APK 1.0.0+5 uses the existing test certificate; public downloads stay disabled. Flutter 192 tests, PHP 49/147, JavaScript 13, analysis/static/SQL/package checks and phone previews pass.
 
-Frozen shops do not receive later CMS cost/power/offer edits. Global rebalancing needs an explicit preservation-aware contract migration; comprehensive balancing remains Phase 19. Owner physical-device testing and pull-request review follow. Phase 11 has not started and is not authorized.
+Frozen shops do not receive later CMS cost/power/offer edits. Global rebalancing needs an explicit preservation-aware contract migration; comprehensive balancing remains Phase 19. PR #2 merged at `6abc253`; owner physical-device testing remains a release follow-up. Phase 11 delivery is recorded below.
 
 [Phase 10 report and save migration](docs/PHASE_10_IMPLEMENTATION_RESULTS.md).
 
@@ -36,6 +36,17 @@ Frozen shops do not receive later CMS cost/power/offer edits. Global rebalancing
 
 Generated caches/build outputs cleaned after checksum preservation; approved historical artifacts moved to a private external archive. Compact entry documents, tracked-source-first exploration boundaries, editor exclusions and a dry-run cleanup tool reduce future context and disk overhead. Gameplay, saves, migrations, animation, hosted code and public downloads are unchanged. [Cleanup results and archive restoration](docs/maintenance/PHASE_10_5_CLEANUP.md).
 
-Finalization: reviewed maintenance commit/push authorized on the existing feature branch. Read-only verification confirms public release 19, matching hosted upgrade modules, protected anonymous APIs and empty APK downloads. PR #2 remains open/unmerged; authenticated draft/migration/history checks were not repeated.
+Finalization: reviewed maintenance commit/push authorized on the existing feature branch. Read-only verification confirms public release 19, matching hosted upgrade modules, protected anonymous APIs and empty APK downloads. PR #2 subsequently merged at `6abc253`; authenticated draft/migration/history checks were not repeated.
 
-Phase 11 remains unstarted and requires separate authorization.
+## Phase 11 - Prestige / Rebirth, deployed 8 December 2026
+
+From main `6abc253`, branch `phase11-rebirth`. Save v7 adds an earned-bonus ledger and an atomic, persisted rebirth transaction. Rebirth resets run progression, ordinary inventory, upgrades/automation and pack state while retaining lifetime history, preferences and permanent Special/Helper ownership at Level 1. Provisional requirements are Stage 50 + 25 per prior rebirth; rewards are additive +5% income/+5% manual power and configurable acquisition chance. CMS Prestige Management, optional catalog rules, offline synchronization and economy previews are implemented. Owner-approved migration `20261208115019` and verified 56-file HTTPS package are live. Only prestige was added to published release 19, producing release 22; draft 55 retains the owner's unpublished edits. All 13 earlier releases, artwork and private runtime are unchanged. Private Android 1.0.0+6 is built with the existing test certificate; public downloads stay disabled. [Implementation and delivery verification](docs/PHASE_11_IMPLEMENTATION_RESULTS.md).
+
+## Prioritized progression
+
+1. Phase 11: Prestige/Rebirth delivered; complete owner device acceptance before any next phase.
+2. Phase 12: Worlds (planning priority only; implementation not authorized).
+3. Phase 13: Boss Packs.
+4. Phase 14: Advanced offline progression.
+
+Card Mastery and individual card economic effects are deferred. No secondary currencies, prestige skill trees or new character artwork are included. Values remain provisional; comprehensive balancing remains Phase 19. Do not proceed to Phase 12.

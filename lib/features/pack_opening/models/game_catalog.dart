@@ -3,6 +3,7 @@ import 'card_definition.dart';
 import 'pack_definition.dart';
 import 'stage_config.dart';
 import 'upgrade_catalog.dart';
+import 'prestige_config.dart';
 
 class GameCatalog {
   GameCatalog({
@@ -13,6 +14,7 @@ class GameCatalog {
     required List<CardDefinition> cards,
     this.stageConfig,
     this.upgradeConfig,
+    this.prestigeConfig,
   }) : rarities = List.unmodifiable(rarities),
        packs = List.unmodifiable(packs),
        cards = List.unmodifiable(cards) {
@@ -29,6 +31,8 @@ class GameCatalog {
 
   final StageConfig? stageConfig;
   final UpgradeCatalog? upgradeConfig;
+  final PrestigeConfig? prestigeConfig;
+  PrestigeConfig get prestige => prestigeConfig ?? const PrestigeConfig();
   late final UpgradeCatalog upgrades =
       upgradeConfig ?? UpgradeCatalog.defaults();
   late final StageConfig stages =
@@ -53,6 +57,7 @@ class GameCatalog {
     'schemaVersion': 1,
     if (stageConfig != null) 'stages': stageConfig!.toJson(),
     if (upgradeConfig != null) 'upgrades': upgradeConfig!.toJson(),
+    if (prestigeConfig != null) 'prestige': prestigeConfig!.toJson(),
     'startingCoins': startingCoins,
     'rarities': [
       for (final r in rarities)
@@ -202,6 +207,9 @@ class GameCatalog {
           : null,
       upgradeConfig: data.containsKey('upgrades')
           ? UpgradeCatalog.fromJson(data['upgrades'])
+          : null,
+      prestigeConfig: data.containsKey('prestige')
+          ? PrestigeConfig.fromJson(data['prestige'])
           : null,
     );
   }

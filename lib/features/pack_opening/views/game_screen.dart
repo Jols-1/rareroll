@@ -7,6 +7,7 @@ import 'collection_screen.dart';
 import 'special_cards_screen.dart';
 import 'upgrades_screen.dart';
 import 'settings_screen.dart';
+import 'rebirth_screen.dart';
 import 'widgets/game_desk.dart';
 import 'widgets/stage_hud.dart';
 import 'widgets/game_scene.dart';
@@ -154,6 +155,16 @@ class _GameScreenState extends State<GameScreen>
                   ),
                 ],
               ),
+            ),
+          ),
+        ),
+        IconButton(
+          tooltip: 'Rebirth',
+          icon: const Icon(Icons.autorenew_rounded, color: GameTokens.gold),
+          onPressed: () => Navigator.of(context).push(
+            gameRoute<void>(
+              context,
+              (_) => RebirthScreen(viewModel: widget.viewModel),
             ),
           ),
         ),

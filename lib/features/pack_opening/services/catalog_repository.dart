@@ -251,6 +251,7 @@ class CatalogRepository {
     version: version ?? catalog.version,
     stageConfig: catalog.stageConfig,
     upgradeConfig: catalog.upgradeConfig,
+    prestigeConfig: catalog.prestigeConfig,
     startingCoins: catalog.startingCoins,
     rarities: catalog.rarities,
     packs: catalog.packs,

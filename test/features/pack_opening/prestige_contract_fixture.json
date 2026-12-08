@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "firstStage": 50,
+  "stageIncrease": 25,
+  "coinBonus": 0.05,
+  "tapBonus": 0.05,
+  "specialChanceBonus": 0.001,
+  "maxSpecialChanceBonus": 0.25
+}

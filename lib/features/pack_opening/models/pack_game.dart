@@ -9,6 +9,7 @@ import 'game_catalog.dart';
 import 'stage_config.dart';
 import 'upgrade_catalog.dart';
 import 'upgrade_progress.dart';
+import 'prestige_config.dart';
 
 /// Pure Dart gameplay rules, independent of widgets and animation timing.
 class PackGame {
@@ -21,6 +22,13 @@ class PackGame {
 
   final CardGenerator _generator;
   final GameCatalog catalog;
+  RebirthProgress rebirths = const RebirthProgress();
+  int get rebirthRequirement => catalog.prestige.requiredStage(rebirths.count);
+  bool get canRebirth =>
+      !_resolving &&
+      !_openingPending &&
+      stage >= rebirthRequirement &&
+      rebirths.count < PrestigeConfig.maxRebirths;
   int _coins = PackCatalog.startingCoins;
   late UpgradeProgress upgrades = UpgradeProgress(catalog.upgrades);
   int get _tapStrengthLevel => upgrades.level('legacy_tap');
@@ -40,7 +48,8 @@ class PackGame {
     return (flat *
             (1 +
                 upgrades.effect(UpgradeEffect.tapPercent) +
-                _helpers.manualTapBonus))
+                _helpers.manualTapBonus +
+                rebirths.taps))
         .floor()
         .clamp(1, 1000000000);
   }
@@ -226,11 +235,12 @@ class PackGame {
     'legendary': 0.02,
   };
 
-  double specialCardDropChance(String packId) => _helperChances[packId] ?? 0;
+  double specialCardDropChance(String packId) =>
+      ((_helperChances[packId] ?? 0) + rebirths.special).clamp(0, 1);
 
   /// Roll for a helper card bonus. Returns the awarded helper or null.
   HelperDefinition? _rollHelper(PackDefinition pack) {
-    final chance = _helperChances[pack.id] ?? 0;
+    final chance = specialCardDropChance(pack.id);
     if (chance <= 0) return null;
     if (_generator.random.nextDouble() >= chance) return null;
     // Pick a random helper that isn't maxed
@@ -293,8 +303,10 @@ class PackGame {
     }
     _lastCompletedStage = _stage;
     if (_stage > _rewardedThrough) {
-      _lastMilestoneCoins = stageValues.coins;
-      _credit(stageValues.coins);
+      _lastMilestoneCoins = (stageValues.coins * (1 + rebirths.coins))
+          .floor()
+          .clamp(0, StageConfig.maxMoney);
+      _credit(_lastMilestoneCoins);
       for (final reward in stageValues.cards.entries) {
         _awardCard(reward.key, reward.value);
       }
@@ -397,7 +409,9 @@ class PackGame {
 
   /// Sale value with Golden Dealer bonus.
   int cardSaleValue(CardDefinition card) =>
-      (card.saleValue * (1 + _helpers.saleBonus)).floor();
+      (card.saleValue * (1 + _helpers.saleBonus + rebirths.coins))
+          .floor()
+          .clamp(0, StageConfig.maxMoney);
 
   double get criticalCoinsChance =>
       upgrades.effect(UpgradeEffect.criticalChance).clamp(0, 1);
@@ -556,6 +570,28 @@ class PackGame {
     return true;
   }
 
+  /// Reset one run, retaining lifetime history and earned permanent rewards.
+  /// The controller performs this on a candidate and persists it before use.
+  bool rebirth({required int expectedCount}) {
+    if (!canRebirth || rebirths.count != expectedCount) return false;
+    final next = rebirths.earn(catalog.prestige);
+    final fresh = PackGame(catalog: catalog).toJson();
+    loadFromJson({
+      ...fresh,
+      'rebirth': next.toJson(),
+      'packsOpened': _packsOpened,
+      'discovered': _discovered.toList(),
+      'helpers': {for (final id in _helpers.ownedHelperIds) id: 1},
+      'musicVolume': musicVolume,
+      'effectsVolume': effectsVolume,
+      'reducedMotion': _reducedMotion,
+      'vibrationEnabled': _vibrationEnabled,
+    });
+    _lastCriticalCoins = 0;
+    _lastHelper = null;
+    return true;
+  }
+
   // ── Serialization ──
 
   Map<String, dynamic> toJson() {
@@ -565,6 +601,7 @@ class PackGame {
         .toList();
     return {
       'spawnLoop': 1,
+      'rebirth': rebirths.toJson(),
       'stage': _stage,
       'stageProgress': _stageProgress,
       'rewardedThroughStage': _rewardedThrough,
@@ -608,6 +645,7 @@ class PackGame {
   }
 
   void loadFromJson(Map<String, dynamic> data) {
+    final savedRebirth = RebirthProgress.fromJson(data['rebirth']);
     // A changed or offline catalog must not silently delete paid player assets.
     // Reject before mutation; the view model preserves the original save.
     final inventory = data['ownedCards'];
@@ -636,6 +674,7 @@ class PackGame {
         throw const FormatException('Paid pack missing from catalog.');
       }
     }
+    rebirths = savedRebirth;
     _coins = (data['coins'] as int? ?? catalog.startingCoins).clamp(
       0,
       StageConfig.maxMoney,

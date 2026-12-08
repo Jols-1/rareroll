@@ -10,6 +10,7 @@ import '../models/opening_sequence.dart';
 import '../models/pack_definition.dart';
 import '../models/upgrade_catalog.dart';
 import '../models/upgrade_progress.dart';
+import '../models/prestige_config.dart';
 import '../services/catalog_repository.dart';
 import '../services/save_repository.dart';
 
@@ -523,6 +524,67 @@ class PackViewModel extends ChangeNotifier {
     _saveTimer?.cancel();
     _saveTimer = null;
     await _performSave();
+  }
+
+  RebirthProgress get rebirthProgress => _game.rebirths;
+  PrestigeConfig get prestigeRules => _game.catalog.prestige;
+  int get rebirthRequirement => _game.rebirthRequirement;
+  int get rebirthStartingCoins => _game.catalog.startingCoins;
+  bool get canRebirth =>
+      !isLoading &&
+      !_disposed &&
+      !_saveBlocked &&
+      _saveRepository != null &&
+      _game.canRebirth;
+
+  /// Single-flight durable replacement. Old queued writes finish before this
+  /// snapshot; no gameplay or reset can write over it while it is being saved.
+  Future<bool> rebirth({required int expectedCount}) async {
+    if (!canRebirth || expectedCount != rebirthProgress.count) return false;
+    isLoading = true;
+    ++_catalogEpoch;
+    _saveTimer?.cancel();
+    _saveTimer = null;
+    _openingTimer?.cancel();
+    _syncTicker();
+    notifyListeners();
+    try {
+      await _saveChain;
+      if (_disposed) return false;
+      final candidate = PackGame(catalog: _game.catalog)
+        ..loadFromJson(_game.toJson());
+      if (!candidate.rebirth(expectedCount: expectedCount)) return false;
+      final snapshot = candidate.toJson();
+      final catalogSnapshot = _catalogSnapshot;
+      if (catalogSnapshot != null) {
+        await _repository?.preserve(catalogSnapshot);
+        snapshot['catalogRef'] = Map<String, dynamic>.from(
+          catalogSnapshot.reference,
+        );
+      }
+      // One complete envelope, never a clear followed by a second write.
+      await _saveRepository!.save(snapshot);
+      _game = candidate;
+      if (_disposed) return true;
+      _feedback = null;
+      openingEvents.value = null;
+      _restoredSave = true;
+      saveStatus = 'Rebirth saved. A new run begins.';
+      return true;
+    } catch (_) {
+      // A write may have reached storage before its Future failed. Do not
+      // overwrite that potentially committed rebirth with the old run.
+      _saveBlocked = true;
+      saveStatus =
+          'Rebirth save unconfirmed. Retry loading saved progress in Settings.';
+      return false;
+    } finally {
+      isLoading = false;
+      if (!_disposed) {
+        _syncTicker();
+        notifyListeners();
+      }
+    }
   }
 
   Future<void> clearSave() async {

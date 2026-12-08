@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:rareroll/features/pack_opening/models/game_catalog.dart';
+import 'package:rareroll/features/pack_opening/models/prestige_config.dart';
 import 'package:rareroll/features/pack_opening/models/helper_definition.dart';
 import 'package:rareroll/features/pack_opening/models/pack_game.dart';
 import 'package:rareroll/features/pack_opening/models/stage_config.dart';
@@ -37,11 +38,14 @@ Map<String, Object?> simulateStage(
   double tapsPerSecond = 4,
   int tapLevel = 0,
   int autoLevel = 0,
+  int rebirths = 0,
   Map<String, int> helpers = const {},
   Map<String, int> upgradeLevels = const {},
   bool reducedMotion = false,
 }) {
-  if (stage < 1 ||
+  if (rebirths < 0 ||
+      rebirths > PrestigeConfig.maxRebirths ||
+      stage < 1 ||
       stage > StageConfig.maxStage ||
       samples < 1 ||
       samples > 10000 ||
@@ -86,6 +90,15 @@ Map<String, Object?> simulateStage(
     }
     game.loadFromJson({
       ...game.toJson(),
+      'rebirth': {
+        'count': rebirths,
+        'coins': rebirths * catalog.prestige.coinBonus,
+        'taps': rebirths * catalog.prestige.tapBonus,
+        'special': (rebirths * catalog.prestige.specialChanceBonus).clamp(
+          0,
+          catalog.prestige.maxSpecialChanceBonus,
+        ),
+      },
       'stage': stage,
       'stageProgress': 0,
       'rewardedThroughStage': stage - 1,
@@ -141,6 +154,7 @@ Map<String, Object?> simulateStage(
   return {
     'stage': stage,
     'samples': samples,
+    'rebirths': rebirths,
     'packsRequired': required,
     'meanDurability': durability / openings,
     'workSeconds': work / samples,
@@ -192,6 +206,7 @@ void main(List<String> args) {
         tapsPerSecond: double.parse(values['taps-per-second'] ?? '4'),
         tapLevel: int.parse(values['tap-level'] ?? '0'),
         autoLevel: int.parse(values['auto-level'] ?? '0'),
+        rebirths: int.parse(values['rebirths'] ?? '0'),
         helpers: helpers,
         upgradeLevels: values.containsKey('upgrade-levels')
             ? Map<String, int>.from(

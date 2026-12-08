@@ -289,6 +289,39 @@ await db.exec('reset role');
 for(const role of ['anon','authenticated'])for(const fn of ['rareroll_private.validate_upgrades(jsonb)','rareroll_private.upgrade_compatibility(jsonb,jsonb)'])assert.equal((await db.query("select has_function_privilege($1,$2,'execute') as allowed",[role,fn])).rows[0].allowed,false);
 await db.exec('rollback');
 console.log('Phase 10 upgrade ownership, costs, completion budget, privacy, safe edits and historical rollback passed.');
+await as('authenticated',id,'aal2');await db.exec('begin');
+const beforePrestige=await sql('select public.rr_catalog_v1() as value');
+let prestigeRevision=(await sql('select public.rr_admin_draft() as value')).revision;
+const prestigeFixture=structuredClone(fixture);prestigeFixture.prestige=JSON.parse(readFileSync('test/features/pack_opening/prestige_contract_fixture.json','utf8'));
+prestigeRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[prestigeRevision,prestigeFixture]);
+const prestigeVersion=await sql('select public.rr_admin_release($1,$2,null) as value',[beforePrestige.version,prestigeRevision]);
+assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog.prestige,prestigeFixture.prestige);
+for(const change of [{firstStage:1},{stageIncrease:-1},{coinBonus:2},{specialChanceBonus:.5},{privateToken:'must not leak'},{schemaVersion:2}]){
+ const bad=structuredClone(prestigeFixture);Object.assign(bad.prestige,change);
+ prestigeRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[prestigeRevision,bad]);
+ await db.exec('savepoint invalid_prestige');await deny('select public.rr_admin_release($1,$2,null)','22023',[prestigeVersion,prestigeRevision]);await db.exec('rollback to invalid_prestige');
+ assert.equal((await sql('select public.rr_catalog_v1() as value')).version,prestigeVersion);
+}
+await sql('select public.rr_admin_release($1,null,$2) as value',[prestigeVersion,beforePrestige.version]);
+assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog,beforePrestige.catalog);
+await db.exec('reset role');for(const role of ['anon','authenticated'])assert.equal((await db.query("select has_function_privilege($1,'rareroll_private.validate_prestige(jsonb)','execute') as allowed",[role])).rows[0].allowed,false);
+await db.exec('rollback');console.log('Phase 11 prestige validation, optional historical projection, privacy, rollback and private helper denial passed.');
+// Additive delivery must preserve independently edited, unpublished drafts.
+await as('authenticated',id,'aal2');await db.exec('begin');
+const deliveryBase=await sql('select public.rr_catalog_v1() as value');
+const ownerDraft=structuredClone(fixture);ownerDraft.cards[0].name+=' unpublished';
+let deliveryRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[(await sql('select public.rr_admin_draft() as value')).revision,ownerDraft]);
+const publishedCandidate=structuredClone(deliveryBase.catalog);publishedCandidate.prestige=prestigeFixture.prestige;
+deliveryRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[deliveryRevision,publishedCandidate]);
+const deliveredVersion=await sql('select public.rr_admin_release($1,$2,null) as value',[deliveryBase.version,deliveryRevision]);
+const restoredOwner={...ownerDraft,prestige:prestigeFixture.prestige};
+await sql('select public.rr_admin_save($1,$2::jsonb) as value',[deliveryRevision,restoredOwner]);
+const delivered=(await sql('select public.rr_catalog_v1() as value')).catalog;
+const retained=(await sql('select public.rr_admin_draft() as value')).catalog;
+assert.deepEqual(delivered.prestige,prestigeFixture.prestige);delete delivered.prestige;
+assert.deepEqual(delivered,deliveryBase.catalog);assert.deepEqual(retained,restoredOwner);
+assert.ok(deliveredVersion>deliveryBase.version);await db.exec('rollback');
+console.log('Additive prestige publication preserves owner unpublished draft edits atomically.');
 // An unexpectedly repurposed platform helper must stop the first migration.
 const incompatible=new PGlite();
 await incompatible.exec('create role anon; create role authenticated; create function public.rls_auto_enable() returns integer language sql as $$ select 1 $$;');
