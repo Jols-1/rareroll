@@ -38,6 +38,7 @@ Map<String, Object?> simulateStage(
   int tapLevel = 0,
   int autoLevel = 0,
   Map<String, int> helpers = const {},
+  Map<String, int> upgradeLevels = const {},
   bool reducedMotion = false,
 }) {
   if (stage < 1 ||
@@ -50,8 +51,7 @@ Map<String, Object?> simulateStage(
       tapLevel < 0 ||
       tapLevel > 10 ||
       autoLevel < 0 ||
-      autoLevel > 10 ||
-      (tapsPerSecond == 0 && autoLevel == 0)) {
+      autoLevel > 10) {
     throw const FormatException(
       'Invalid simulator inputs or zero progress rate.',
     );
@@ -75,6 +75,15 @@ Map<String, Object?> simulateStage(
       catalog: catalog,
       generator: CardGenerator(random: random),
     );
+    final levels = <String, int>{...upgradeLevels};
+    for (final entry in {
+      'legacy_tap': tapLevel,
+      'legacy_auto': autoLevel,
+    }.entries) {
+      if (catalog.upgrades.definitions.any((d) => d.id == entry.key)) {
+        levels.putIfAbsent(entry.key, () => entry.value);
+      }
+    }
     game.loadFromJson({
       ...game.toJson(),
       'stage': stage,
@@ -85,15 +94,29 @@ Map<String, Object?> simulateStage(
       'tapStrengthLevel': tapLevel,
       'autoTapperLevel': autoLevel,
       'helpers': helpers,
+      'upgradeState': {
+        'schemaVersion': 1,
+        'levels': levels,
+        'elapsed': <String, double>{},
+        'shops': catalog.upgrades.shops
+            .map(
+              (s) => {
+                ...s.toJson(),
+                'definitions': s.upgrades.map((d) => d.toJson()).toList(),
+              },
+            )
+            .toList(),
+      },
     });
     final initial = game.coins;
     for (var pack = 0; pack < required; pack++) {
-      final rate =
-          game.effectiveTapPower * tapsPerSecond + game.autoProgressPerSecond;
       final points = game.tapsRequired;
-      work += autoLevel == 0
-          ? (points / game.effectiveTapPower).ceil() / tapsPerSecond
-          : points / rate;
+      final seconds = game.secondsToOpen(tapsPerSecond);
+      if (seconds == null) {
+        throw const FormatException('No finite progress rate.');
+      }
+      work += seconds;
+      game.upgrades.advance(seconds, game.helpers.autoSpeedBonus);
       durability += points;
       openings++;
       // Fast-forward only the simulation's unfinished progress. The model still
@@ -129,8 +152,9 @@ Map<String, Object?> simulateStage(
     'tapLevel': tapLevel,
     'autoLevel': autoLevel,
     'helpers': helpers,
+    'upgradeLevels': upgradeLevels,
     'seed': 20261204 + stage,
-    'timing': 'effective model rates; combined input timing estimated',
+    'timing': 'shared upgrade calculations and attack intervals; evenly spaced manual taps',
     'rewards': 'actual model draws, helper rolls, milestone grants and sales',
   };
 }
@@ -169,6 +193,11 @@ void main(List<String> args) {
         tapLevel: int.parse(values['tap-level'] ?? '0'),
         autoLevel: int.parse(values['auto-level'] ?? '0'),
         helpers: helpers,
+        upgradeLevels: values.containsKey('upgrade-levels')
+            ? Map<String, int>.from(
+                jsonDecode(values['upgrade-levels']!) as Map,
+              )
+            : const {},
         reducedMotion: values['reduced-motion'] == 'true',
       ),
   ];

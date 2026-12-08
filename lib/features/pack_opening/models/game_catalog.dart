@@ -2,6 +2,7 @@ import '../services/card_generator.dart';
 import 'card_definition.dart';
 import 'pack_definition.dart';
 import 'stage_config.dart';
+import 'upgrade_catalog.dart';
 
 class GameCatalog {
   GameCatalog({
@@ -11,6 +12,7 @@ class GameCatalog {
     required List<PackDefinition> packs,
     required List<CardDefinition> cards,
     this.stageConfig,
+    this.upgradeConfig,
   }) : rarities = List.unmodifiable(rarities),
        packs = List.unmodifiable(packs),
        cards = List.unmodifiable(cards) {
@@ -26,6 +28,9 @@ class GameCatalog {
   );
 
   final StageConfig? stageConfig;
+  final UpgradeCatalog? upgradeConfig;
+  late final UpgradeCatalog upgrades =
+      upgradeConfig ?? UpgradeCatalog.defaults();
   late final StageConfig stages =
       stageConfig ??
       StageConfig.fallback(packs, cards.map((c) => c.id).toSet());
@@ -47,6 +52,7 @@ class GameCatalog {
   Map<String, dynamic> toJson() => {
     'schemaVersion': 1,
     if (stageConfig != null) 'stages': stageConfig!.toJson(),
+    if (upgradeConfig != null) 'upgrades': upgradeConfig!.toJson(),
     'startingCoins': startingCoins,
     'rarities': [
       for (final r in rarities)
@@ -193,6 +199,9 @@ class GameCatalog {
               packs,
               cards.map((c) => c.id).toSet(),
             )
+          : null,
+      upgradeConfig: data.containsKey('upgrades')
+          ? UpgradeCatalog.fromJson(data['upgrades'])
           : null,
     );
   }

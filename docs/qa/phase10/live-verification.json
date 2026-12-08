@@ -1,0 +1,56 @@
+{
+  "transaction": {
+    "current": 19,
+    "revision": 51,
+    "authoredMd5": "50ecb7704293750ad2f65ea8869a124f",
+    "releaseCount": 13,
+    "historicalMd5": "dadeb8137a6d9d7d81d4b6fe73f5f382",
+    "draftEqualsPublished": true,
+    "invalidConfigurationRejected": true,
+    "transactionOnlyPublicationAndRollback": true
+  },
+  "hosted": {
+    "release": 19,
+    "revision": 51,
+    "artwork": {
+      "count": 8,
+      "loaded": true
+    },
+    "missingCsrf": 403,
+    "previousPreviewChecks": [
+      "bulk 30690",
+      "invalid interval rejected",
+      "independent-tapper economy 6 DPS",
+      "390/1440 no overflow"
+    ],
+    "publicationsClean": true
+  },
+  "anonymous": {
+    "release": 19,
+    "upgradeShops": 3,
+    "publicApks": 0,
+    "statuses": {
+      "/api.php?action=catalog": 401,
+      "/releases.php": 401,
+      "/src/UpgradeRules.php": 302,
+      "/private/config.php": 302,
+      "/storage/releases/apk-releases.json": 302
+    },
+    "protectedPortal": true
+  },
+  "baseline": {
+    "release": 18,
+    "revision": 50,
+    "releases": 12,
+    "draftEqualsPublished": true,
+    "newerUserEditsRetained": true
+  },
+  "final": {
+    "release": 19,
+    "revision": 51,
+    "releases": 13,
+    "onlyAdditiveUpgradeRules": true,
+    "historicalReleasesUnchanged": true,
+    "publicApkDownloads": false
+  }
+}

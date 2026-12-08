@@ -17,7 +17,7 @@ The controller-facing view model now derives the actual unsold total and at most
 
 | Case | Screenshot |
 | --- | --- |
-| Four unsold copies, exactly two faces | [Four copies](../qa/card-stack-fix/four-unsold.png) |
+| Four unsold copies, exactly two faces | [Four copies](../qa/card-stack-fix/2-unsold.png) |
 | Two unsold copies, exactly two faces | [Two copies](../qa/card-stack-fix/2-unsold.png) |
 | One unsold copy | [One copy](../qa/card-stack-fix/1-unsold.png) |
 | Sold all, no pile | [Zero after Sell All](../qa/card-stack-fix/zero-after-sell-all.png) |

@@ -29,10 +29,10 @@ Shared timings and curves extend `GameMotion`. Existing `PackButton`, `ProgressM
 
 ## Evidence
 
-- [Baseline idle scene](../qa/phase3/before-412.png)
+- [Baseline idle scene](../qa/earth-phases-1-2/after-active-412.png)
 - [Manual impact and immediate progress highlight](../qa/phase3/tap-impact.png)
 - [Wrapper separation and card back — frame extracted from the recording](../qa/phase3/wrapper-separation-frame.png)
-- [Card emergence](../qa/phase3/card-emerging.png), [travel/settle](../qa/phase3/card-to-stack.png), [single pile](../qa/phase3/single-settled.png), [multiple rewards](../qa/phase3/multiple-settled.png)
+- [Card emergence](../qa/phase3/card-emerging.png), [travel/settle](../qa/phase3/card-to-stack.png), [single pile](../qa/phase3/card-to-stack.png), [multiple rewards](../qa/phase3/multiple-settled.png)
 - [Actual sale receipt and coin flight](../qa/phase3/sale-coins.png)
 - [First purchase confirmation — final recording frame](../qa/phase3/purchase-confirmation.png)
 - [Automatic work](../qa/phase3/automation-work.png), [automatic completion](../qa/phase3/automation-completed.png)

@@ -4,7 +4,7 @@ Status: completed safe cleanup and organization; Phase 8.5 has not started. No r
 
 ## Inventory and changes
 
-Initial inventory: **11,310 files**, **3,554,267,556 bytes**, excluding `.git/`. Full path/size/category/tracked-state census: [inventory-before.json](inventory-before.json). Initial Git state: [git-status-before.txt](git-status-before.txt). Counts include ignored files and dependency caches, not just repository source.
+Initial inventory: **11,310 files**, **3,554,267,556 bytes**, excluding `.git/`. The detailed before/after JSON censuses were privately archived during [Phase 10.5](PHASE_10_5_CLEANUP.md); original paths and SHA-256 are retained in its external archive manifest. Initial Git state: [git-status-before.txt](git-status-before.txt). Counts include ignored files and dependency caches, not just repository source.
 
 - Removed **23 untracked root `.local-*.log` files**, all identifiable local test/build/preview output. Reclaimed **468,290 bytes** (457.3 KiB). Exact paths and reasons: [removed.json](removed.json).
 - Relocated **24 historical reports** to `docs/history/`; deleted no historical reports or tests. Updated relative Markdown links, root navigation and operational references. Exact moves: [relocated.json](relocated.json).
@@ -16,7 +16,7 @@ Initial inventory: **11,310 files**, **3,554,267,556 bytes**, excluding `.git/`.
 
 Private configuration, credentials, `.tmp/`, browser state/backups, verified deployment archives, release APKs, QA captures and build artifacts referenced by historical evidence remain intact. Do not blanket-delete those directories. Selecting individual private backups or historical evidence for permanent deletion requires owner approval.
 
-Automatic approval review rejected recursive deletion of `.widget_preview/build` with a policy-block message and no more specific reason. The cache remains intact; no alternate deletion method was attempted.
+During Phase 8.25, automatic approval review rejected recursive deletion of `.widget_preview/build`; it was left intact at that time. Phase 10.5 separately authorized generated-file housekeeping with an explicit plan and per-file deletion after protection checks; see that report for the current state.
 
 Retired pack-purchase no-op entrypoints remain because tests still reference their rejection behavior; paid FIFO and save compatibility logic are required. No dead-code removal was asserted without proving the caller/migration boundary. Asset declarations/imports are unchanged; no assets were removed without reliable reachability evidence.
 

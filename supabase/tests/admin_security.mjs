@@ -255,6 +255,40 @@ const stageRestore=await sql('select public.rr_admin_release($1,null,$2) as valu
 assert.ok(stageRestore>stageVersion);assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog,preStages.catalog);
 await db.exec('rollback');
 console.log('Phase 9 stage ranges, curves, future pool softlocks, milestones, privacy projection and historical rollback passed.');
+// Phase 10: reusable upgrade rules, bounded completion paths and historical rollback.
+await as('authenticated',id,'aal2');await db.exec('begin');
+const preUpgrades=await sql('select public.rr_catalog_v1() as value');
+let upgradeRevision=(await sql('select public.rr_admin_draft() as value')).revision;
+const upgradeFixture=structuredClone(fixture);upgradeFixture.upgrades=JSON.parse(readFileSync('test/features/pack_opening/upgrade_contract_fixture.json','utf8'));
+upgradeRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[upgradeRevision,upgradeFixture]);
+const upgradeVersion=await sql('select public.rr_admin_release($1,$2,null) as value',[preUpgrades.version,upgradeRevision]);
+assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog.upgrades,upgradeFixture.upgrades);
+for(const mutate of [
+ d=>{d.upgrades.completionPercent=0;},
+ d=>{d.upgrades.shops[0].upgrades=[];},
+ d=>{d.upgrades.definitions[0].costGrowth=.9;},
+ d=>{d.upgrades.definitions[0].costGrowth=10;d.upgrades.definitions[0].maxLevel=1000;},
+ d=>{d.upgrades.definitions[1].intervalMs=0;},
+ d=>{d.upgrades.definitions[0].privateToken='must not leak';},
+ d=>{d.upgrades.definitions[0].type='tapPercent';},
+ d=>{d.upgrades.shops[0].upgrades.shift();d.upgrades.shops[1].upgrades.push('legacy_tap');},
+ d=>{delete d.upgrades;},
+]){
+ const bad=structuredClone(upgradeFixture);mutate(bad);
+ upgradeRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[upgradeRevision,bad]);
+ await db.exec('savepoint invalid_upgrade');await deny('select public.rr_admin_release($1,$2,null)','22023',[upgradeVersion,upgradeRevision]);await db.exec('rollback to invalid_upgrade');
+ assert.equal((await sql('select public.rr_catalog_v1() as value')).version,upgradeVersion);
+}
+const upgradeChanged=structuredClone(upgradeFixture);upgradeChanged.upgrades.definitions[0].powerPerLevel=.1;upgradeChanged.upgrades.definitions[0].maxLevel=2;upgradeChanged.upgrades.shops.reverse();
+upgradeRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[upgradeRevision,upgradeChanged]);
+const upgradeChangedVersion=await sql('select public.rr_admin_release($1,$2,null) as value',[upgradeVersion,upgradeRevision]);
+assert.equal((await sql('select public.rr_catalog_v1() as value')).catalog.upgrades.definitions[0].maxLevel,2);
+const restoredUpgrade=await sql('select public.rr_admin_release($1,null,$2) as value',[upgradeChangedVersion,preUpgrades.version]);
+assert.ok(restoredUpgrade>upgradeChangedVersion);assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog,preUpgrades.catalog);
+await db.exec('reset role');
+for(const role of ['anon','authenticated'])for(const fn of ['rareroll_private.validate_upgrades(jsonb)','rareroll_private.upgrade_compatibility(jsonb,jsonb)'])assert.equal((await db.query("select has_function_privilege($1,$2,'execute') as allowed",[role,fn])).rows[0].allowed,false);
+await db.exec('rollback');
+console.log('Phase 10 upgrade ownership, costs, completion budget, privacy, safe edits and historical rollback passed.');
 // An unexpectedly repurposed platform helper must stop the first migration.
 const incompatible=new PGlite();
 await incompatible.exec('create role anon; create role authenticated; create function public.rls_auto_enable() returns integer language sql as $$ select 1 $$;');

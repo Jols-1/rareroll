@@ -1,0 +1,29 @@
+{
+  "migration": "20261203184641",
+  "reviewedSha256": "230efae80b36b25272e36cef7d5a4e70c533a169ef1d2e3700124a674a27b649",
+  "dashboardReindentedOnly": true,
+  "functions": {
+    "validate_upgrades": {
+      "reviewedBodyMatchesIgnoringIndentation": true,
+      "liveBodyMd5": "2034dd6d567969b40175c790833dfb15"
+    },
+    "validate_catalog": {
+      "reviewedBodyMatchesIgnoringIndentation": true,
+      "liveBodyMd5": "1407c30deb68c790975b6ff30b28807d"
+    },
+    "upgrade_compatibility": {
+      "reviewedBodyMatchesIgnoringIndentation": true,
+      "liveBodyMd5": "bbdb129433c7f41a1bcd0561c4c9e7e3"
+    },
+    "release_catalog": {
+      "reviewedBodyMatchesIgnoringIndentation": true,
+      "liveBodyMd5": "514febc64489f6afc06268fb0043fbc0"
+    }
+  },
+  "catalogRevision": 50,
+  "release": 18,
+  "releaseCount": 12,
+  "draftMd5Unchanged": "50ecb7704293750ad2f65ea8869a124f",
+  "historyMd5Unchanged": "dadeb8137a6d9d7d81d4b6fe73f5f382",
+  "privateHelpersDenied": true
+}

@@ -3,7 +3,7 @@
 - Keep communication short, clear, and practical. Prefer simple solutions and quality over quantity.
 - Use the project-local skills in `.agents/skills/`. Ignore skills installed outside this project unless the user explicitly requests them or higher-priority instructions require them.
 - Read the relevant local `SKILL.md` before applying a skill. Load only skills needed for the current task.
-- Start with `HANDOVER.md` and `DEVELOPMENT_ROADMAP.md`. The old game spec is absent; current Phase 8 rules are documented in `docs/PHASE_8_IMPLEMENTATION_RESULTS.md`. Inspect implementation before changing it; work only on the requested phase.
+- Start with `HANDOVER.md` and `DEVELOPMENT_ROADMAP.md`. Phase 10 is deployed; Phase 10.5 is maintenance only. Use `docs/PHASE_10_IMPLEMENTATION_RESULTS.md` for current shops/save v6 and `docs/PHASE_8_IMPLEMENTATION_RESULTS.md` for the free-spawn rules. Inspect implementation before changing it; Phase 11 requires separate authorization.
 - Keep the game in Flutter. The planned separate admin uses PHP and plain JavaScript; do not introduce React, TypeScript, or a PHP framework merely because a skill suggests one.
 - Preserve the existing lightweight Flutter architecture. Do not add layers, packages, or tooling without a concrete need.
 - Permanent platform direction: native mobile portrait only, Android first with practical iOS compatibility. Lock portrait orientation. Design for touch, thumb reach, safe areas, and different portrait phone sizes. Keep the pack at a fixed gameplay anchor across states. Do not build or optimize web, desktop, or landscape layouts; existing platform folders may remain.
@@ -23,3 +23,13 @@
 - Active operations: `docs/`; historical reports: `docs/history/`; evidence: `docs/qa/`; cleanup manifests: `docs/maintenance/`. Historical plans are not current authorization.
 - Do not recursively explore `.git/`, `.agents/`, `.tmp/`, `.playwright-cli/`, build trees or dependency caches unless the task specifically needs them. Load only relevant local skills.
 - Preserve private configuration, verified backups, release APKs and uncommitted changes. Never publish, migrate live schemas or replace hosted code without explicit authorization.
+
+## Exploration and housekeeping
+
+- Start each task with the current `HANDOVER.md` and `DEVELOPMENT_ROADMAP.md`; use `PROJECT_FILE_INVENTORY.md` only for the compact folder map.
+- Search tracked source first: `git ls-files` for paths and `git grep` for content; use scoped `rg` for relevant untracked source. Never run an unrestricted recursive scan during normal development.
+- Do not recursively scan `.git/`, build outputs, caches, dependencies, archives, private storage, `.tmp/` or `.playwright-cli/` unless that exact area is required by the task. Metadata-only cleanup inventories are an explicit exception.
+- Load only relevant local skill instructions and the specific resources needed. Read historical reports and QA evidence only to answer a concrete question.
+- Keep logs bounded; reuse task evidence folders. Avoid duplicate screenshots, previews, full inventories and repetitive reports. Never print credentials or private session filenames.
+- Use `node tool/workspace_cleanup.mjs` to preview safe generated-file cleanup; `--apply` preserves valuable outputs with SHA-256 before removal. Close builds/previews first. Unknown directories, browser state, private backups and historical previews require separate review.
+- Archive restoration guidance is in `docs/maintenance/PHASE_10_5_CLEANUP.md`; exact locations and sensitive operational records stay private. Archive manifests preserve original paths and checksums. Never explore archive contents routinely or purge them without approval.

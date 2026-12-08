@@ -1,5 +1,7 @@
 # Phase 8.5 website and CMS overhaul
 
+> Artifact locations: Phase 10.5 privately archived historical packages, backups and generated build outputs after SHA-256 verification. Original paths/hashes below remain historical identifiers; see [archive restoration](maintenance/PHASE_10_5_CLEANUP.md). Stable private APK copies remain in the workspace.
+
 Date: 3 December 2026 (Asia/Singapore).
 Status at Phase 8.5 delivery: deployed and verified; private Phase 8 APK built, signed and smoke-tested. Follow-up on 4 December 2026: the native synchronization gap described below was completed during authorized Phase 9 work. See [Phase 9 native results](PHASE_9_IMPLEMENTATION_RESULTS.md#phase-85-native-synchronization-gap-completed) and [evidence](qa/phase9/native-catalog-sync.json). Earlier observations below remain historical evidence.
 

@@ -2,7 +2,7 @@
 
 Phase 8 free weighted pack spawning and Phase 8.25 cleanup are implemented. The approved Phase 8 migration is applied live as `20261203152629`.
 
-## Phase 8.5 ? deployed and verified
+## Phase 8.5 - deployed and verified
 
 - Supplied public landing at `/` and protected CMS at `/admin/` deployed to InfinityFree.
 - Grouped/mobile navigation, cards/rarities/weighted spawning, artwork, configuration/import/export, economy insights, publication/history, status and future module readiness verified live.
@@ -20,4 +20,22 @@ Stage progression, capped scaling, progressive pack eligibility, deterministic m
 
 Private Android release 1.0.0+4 built and signature-verified using the existing test certificate; physical Android testing is the owner's next validation. Phase 8.5 native synchronization gap is closed: Android downloaded/cached live release 12 and activated it at the controller boundary using cloned state, with persisted save unchanged. See Phase 9 evidence and the bounded download deadline adjustment.
 
-[Phase 9 implementation/migration report](docs/PHASE_9_IMPLEMENTATION_RESULTS.md). Phase 10 is not authorized.
+[Phase 9 implementation/migration report](docs/PHASE_9_IMPLEMENTATION_RESULTS.md).
+
+## Phase 10 - deployed, 4 December 2026
+
+From main `5e0ce94`: progressive shops with permanent configurable 70%-ceil unlocks, repeated reusable upgrade effects, sale-only Critical Coins, multiple independent Auto Tappers on the shared scheduler, additive percentage bonuses and x1/x10/x100/MAX purchasing are implemented. Save v6 migrates old levels once and freezes unlocked contracts; Auto-Sell, stages, inventory, active packs and offline catalogs remain compatible.
+
+Owner-approved migration `20261203184641` and the verified 54-file admin package are live. Upgrade rules published as release 19 / draft 51; all newer user content from release 18 and every historical release are preserved. Hosted publishing/rolled-back rollback, security and native release-19 synchronization pass. Private release APK 1.0.0+5 uses the existing test certificate; public downloads stay disabled. Flutter 192 tests, PHP 49/147, JavaScript 13, analysis/static/SQL/package checks and phone previews pass.
+
+Frozen shops do not receive later CMS cost/power/offer edits. Global rebalancing needs an explicit preservation-aware contract migration; comprehensive balancing remains Phase 19. Owner physical-device testing and pull-request review follow. Phase 11 has not started and is not authorized.
+
+[Phase 10 report and save migration](docs/PHASE_10_IMPLEMENTATION_RESULTS.md).
+
+## Phase 10.5 - completed workspace maintenance, 8 December 2026
+
+Generated caches/build outputs cleaned after checksum preservation; approved historical artifacts moved to a private external archive. Compact entry documents, tracked-source-first exploration boundaries, editor exclusions and a dry-run cleanup tool reduce future context and disk overhead. Gameplay, saves, migrations, animation, hosted code and public downloads are unchanged. [Cleanup results and archive restoration](docs/maintenance/PHASE_10_5_CLEANUP.md).
+
+Finalization: reviewed maintenance commit/push authorized on the existing feature branch. Read-only verification confirms public release 19, matching hosted upgrade modules, protected anonymous APIs and empty APK downloads. PR #2 remains open/unmerged; authenticated draft/migration/history checks were not repeated.
+
+Phase 11 remains unstarted and requires separate authorization.

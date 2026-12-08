@@ -1,5 +1,7 @@
 # Phase 9: stage progression and difficulty scaling
 
+> Artifact locations: Phase 10.5 privately archived historical packages, backups and generated build outputs after SHA-256 verification. Original paths/hashes below remain historical identifiers; see [archive restoration](maintenance/PHASE_10_5_CLEANUP.md). Stable private APK copies remain in the workspace.
+
 Date: 4 December 2026 (Asia/Singapore).
 Status: **Phase 9 complete**. Owner-approved live migration, website deployment, configuration publication and private release APK delivery verified. Public APK downloads remain disabled. Phase 10 is not authorized.
 

@@ -1,5 +1,7 @@
 # Phase 8: automatic pack spawning
 
+> Artifact locations: Phase 10.5 privately archived historical packages, backups and generated build outputs after SHA-256 verification. Original paths/hashes below remain historical identifiers; see [archive restoration](maintenance/PHASE_10_5_CLEANUP.md). Stable private APK copies remain in the workspace.
+
 Date: 3 December 2026 (Asia/Singapore).
 
 Phase 8 migration and Phase 8.5 website deployment were approved and applied on 3 December 2026; current catalog content remains unchanged. See [Phase 8.5 live results](PHASE_8_5_IMPLEMENTATION_RESULTS.md). Phase 9 is not started; Phase 7 presentation work affected by the new loop remains deferred.

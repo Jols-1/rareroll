@@ -9,7 +9,7 @@ class SaveRepository {
   final SharedPreferencesAsync _prefs;
 
   static const _key = 'rareroll_save';
-  static const currentSaveVersion = 5;
+  static const currentSaveVersion = 6;
 
   Future<Map<String, dynamic>?> load() async {
     final raw = await _prefs.getString(_key);
@@ -62,6 +62,11 @@ class SaveRepository {
       data['rewardedThroughStage'] = 0;
       data.remove('stageContract');
       data['saveVersion'] = 5;
+    }
+    if (version < 6) {
+      // The model materializes frozen legacy offers once, preserving old power.
+      data.remove('upgradeState');
+      data['saveVersion'] = 6;
     }
     return data;
   }
