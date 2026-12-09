@@ -24,8 +24,8 @@ header('Cache-Control: no-store');
     <meta name="theme-color" content="#202b29">
     <title>RareRoll — Studio</title>
     <link rel="icon" href="/admin/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/admin/assets/admin.css"><link rel="stylesheet" href="/admin/assets/studio.css?v=phase12-5d">
-    <script src="/admin/assets/app.js?v=phase12-5d" type="module"></script>
+    <link rel="stylesheet" href="/admin/assets/admin.css"><link rel="stylesheet" href="/admin/assets/studio.css?v=phase12-5f">
+    <script src="/admin/assets/app.js?v=phase12-5f" type="module"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>

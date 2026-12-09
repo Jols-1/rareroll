@@ -1,3 +1,6 @@
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://rareroll.rf.gd%{REQUEST_URI} [R=301,L,NE]
 Options -Indexes
 AddType text/javascript .mjs
 RedirectMatch 403 ^/(src|storage|bin|tests|tools|private)(/|$)

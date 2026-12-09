@@ -45,7 +45,7 @@ final class SupabaseStore
             if ($errors === [] && $baseline['upgradeHistoryUncertain'] === true) {
                 $draft = $baseline['catalog'];
                 $errors = UpgradeRules::compatibility($data, is_array($draft) ? $draft : null);
-                if ($errors !== []) $errors[] = 'History includes rollback or exceeds the inline history window. Keep saved draft types; create a new-ID successor.';
+                if ($errors !== []) $errors[] = 'Historical publication status is unverified after rollback or a truncated history window. Keep saved definitions and shop membership until complete publication provenance is available.';
             }
         }
         if ($errors !== []) throw new DomainException(implode("\n", $errors));

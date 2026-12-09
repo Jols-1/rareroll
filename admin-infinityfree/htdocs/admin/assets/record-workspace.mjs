@@ -3,7 +3,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 export function preserveRecordWorkspace(root){const old=mounted.get(root);if(!old)return{keys:[],active:null,scroll:{},local:false};const state=old.capture();old.dispose();return state;}
 export function disposeRecordWorkspaces(page){page.querySelectorAll('[data-record-workspace]').forEach(root=>mounted.get(root)?.dispose());}
 /** Portal existing record nodes inside their original form; no cloned values or nested modals. */
-export function mountRecordWorkspace(root,{state,records,actions=[],title='Records'}){
+export function mountRecordWorkspace(root,{state,records,actions=[],title='Records',sections}){
     const form=root.querySelector('form');if(!form)return;state.details??={};state.previews??={};state.focusByRecord??={};
     records=records.filter(record=>record.node);const byKey=new Map(records.map(record=>[record.key,record]));
     const added=records.filter(record=>!state.keys.includes(record.key));
@@ -17,11 +17,25 @@ export function mountRecordWorkspace(root,{state,records,actions=[],title='Recor
     overview.innerHTML=`<div class="action-row"><h2>${esc(title)}</h2><span data-local-status></span></div><div class="record-actions"></div><div class="record-summaries"></div><div class="record-alerts"></div><div class="editor-savebar"></div>`;
     const actionRoot=overview.querySelector('.record-actions');for(const selector of actions){const button=root.querySelector(selector);if(button)actionRoot.append(button);}
     const savebar=overview.querySelector('.editor-savebar');if(submit)savebar.append(submit);
+    if(sections){
+        overview.classList.add('categorized-workspace');
+        overview.querySelector('.action-row > h2').remove();
+        overview.querySelector('.record-summaries').remove();
+        for(const section of sections){
+            const node=document.createElement('section');node.className='workspace-category';
+            node.innerHTML=`<div class="action-row"><h2>${esc(section.title)}</h2></div>`;
+            if(section.description){const p=document.createElement('p');p.textContent=section.description;node.append(p);}
+            if(section.inline){const content=store.querySelector(section.inline);if(content)node.append(content);}
+            else{const list=document.createElement('div');list.className='record-summaries';list.dataset.recordGroup=section.prefix;node.append(list);}
+            for(const selector of section.actions??[]){const button=store.querySelector(selector)??actionRoot.querySelector(selector);if(button)node.querySelector('.action-row').append(button);}
+            overview.insertBefore(node,overview.querySelector('.record-alerts'));
+        }
+    }
     const discard=document.createElement('button');discard.type='button';discard.className='button';discard.textContent='Discard changes';discard.dataset.action='reload';savebar.append(discard);
     form.append(overview);
     const dialog=document.createElement('dialog');dialog.className='record-dialog';dialog.setAttribute('aria-label','Record editor');
     dialog.innerHTML='<header class="dialog-head"><div><button class="button small" type="button" data-record-back>Back</button><h2 data-record-title></h2></div><button type="button" class="icon-button" data-record-close aria-label="Close record editor">×</button></header><div class="record-dialog-body"></div><footer class="dialog-foot"><div data-record-errors></div><p data-operation-status role="status" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="button" data-record-back>Back</button><button type="button" class="button primary" data-record-save>Save draft</button></div></footer>';
-    form.append(dialog);const body=dialog.querySelector('.record-dialog-body'),errorRoot=overview.querySelector('.record-alerts');alerts.forEach(el=>errorRoot.append(el));
+    form.append(dialog);const body=dialog.querySelector('.record-dialog-body'),errorRoot=overview.querySelector('.record-alerts');alerts.forEach(el=>{el.tabIndex=-1;errorRoot.append(el);});
     const anchors=new Map();for(const record of records){const anchor=document.createComment(record.key);record.node.before(anchor);anchors.set(record.key,anchor);record.node.dataset.focusRecord=record.key;}
     let active=null,opener=null,disposed=false;const position={x:window.scrollX,y:window.scrollY};
     function restore(){if(!active)return;const node=byKey.get(active)?.node,anchor=anchors.get(active);if(node&&anchor?.parentNode){anchor.after(node);node.classList.remove('record-active');}active=null;}
@@ -33,7 +47,7 @@ export function mountRecordWorkspace(root,{state,records,actions=[],title='Recor
     }
     function summaries(){
         overview.querySelector('[data-local-status]').textContent=state.local?'Unsaved local edits':'';
-        overview.querySelector('.record-summaries').innerHTML=records.filter(r=>!r.parent).map(r=>`<button class="record-summary" type="button" data-open-record="${esc(r.key)}"><strong>${esc(r.title())}</strong><span>${esc(r.summary?.()??'')}</span><span aria-hidden="true">→</span></button>`).join('');
+        for(const list of overview.querySelectorAll('.record-summaries'))list.innerHTML=records.filter(r=>!r.parent&&(!list.dataset.recordGroup||r.key.startsWith(list.dataset.recordGroup))).map(r=>`<button class="record-summary" type="button" data-open-record="${esc(r.key)}"><strong>${esc(r.title())}</strong><span>${esc(r.summary?.()??'')}</span><span aria-hidden="true">→</span></button>`).join('');
     }
     function open(key,remember=true){
         if(form.getAttribute('aria-busy')==='true')return;

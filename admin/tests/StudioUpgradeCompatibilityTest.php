@@ -44,5 +44,26 @@ final class StudioUpgradeCompatibilityTest extends TestCase
         $store=$this->store($draft,$published,static fn()=>self::fail('Ambiguous historical type reached RPC.'),true);
         self::assertTrue($store->read()['upgradeHistoryUncertain']);$this->expectException(DomainException::class);$store->save($next,8);
     }
+    public function testUnpublishedOfferCanBeDeletedWithShopReferenceCleanup(): void
+    {
+        $published=[...Catalog::seed(),'upgrades'=>$this->rules()];$draft=$published;
+        $extra=$draft['upgrades']['definitions'][0];$extra['id']='unpublished_offer';$draft['upgrades']['definitions'][]=$extra;$draft['upgrades']['shops'][0]['upgrades'][]=$extra['id'];
+        $saved=false;$store=$this->store($draft,$published,static function(array $body)use(&$saved,$published){$saved=true;self::assertEquals($published['upgrades'],$body['p_catalog']['upgrades']);});
+        $store->save($published,8);self::assertTrue($saved);
+    }
+    public function testPublishedOfferCannotBeRetiredFromItsShop(): void
+    {
+        $published=[...Catalog::seed(),'upgrades'=>$this->rules()];$next=$published;$id=$next['upgrades']['definitions'][0]['id'];
+        $next['upgrades']['definitions']=array_values(array_filter($next['upgrades']['definitions'],static fn(array $d):bool=>$d['id']!==$id));
+        $next['upgrades']['shops'][0]['upgrades']=array_values(array_filter($next['upgrades']['shops'][0]['upgrades'],static fn(string $key):bool=>$key!==$id));
+        $store=$this->store($published,$published,static fn()=>self::fail('Retirement reached RPC.'));
+        $this->expectException(DomainException::class);$store->save($next,8);
+    }
+    public function testOrphanShopReferenceCannotReachSaveRpc(): void
+    {
+        $published=Catalog::seed();$draft=[...$published,'upgrades'=>$this->rules()];$next=$draft;array_shift($next['upgrades']['definitions']);
+        $store=$this->store($draft,$published,static fn()=>self::fail('Orphan reference reached RPC.'));
+        $this->expectException(DomainException::class);$store->save($next,8);
+    }
 
 }

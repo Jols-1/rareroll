@@ -1,16 +1,16 @@
 import {disposeRecordWorkspaces} from './record-workspace.mjs';
 import {operationPending,clearOperationStatus,withFeedback,operationLabel,refreshOperationStatus} from './operation-feedback.mjs';
-import {mountSpawnController} from './spawn-controller.mjs';
+import {mountSpawnController} from './spawn-controller.mjs?v=phase12-5f';
 import {probabilityBar} from './probability-editor.mjs';
-import {packPreview,bindPackFallback,formatMetric} from './pack-visuals.mjs?v=phase12-5e';
-import {mountNavigation,syncNavigation,routeContext} from './studio-navigation.mjs?v=phase12-5e';
-import {mountCardLibrary, mountPackEditor} from './content-workspace.mjs?v=phase12-5e';
-import {mountWorldEditor} from './world-editor.mjs?v=phase12-5e';
+import {packPreview,bindPackFallback,formatMetric} from './pack-visuals.mjs?v=phase12-5f';
+import {mountNavigation,syncNavigation,routeContext} from './studio-navigation.mjs?v=phase12-5f';
+import {mountCardLibrary, mountPackEditor} from './content-workspace.mjs?v=phase12-5f';
+import {mountWorldEditor} from './world-editor.mjs?v=phase12-5f';
 import {worldAt,worldDefaults} from './worlds.mjs';
-import {mountPrestigeEditor} from './prestige.mjs?v=phase12-5e';
-import {mountUpgradeEditor} from './upgrade-editor.mjs?v=phase12-5e';
+import {mountPrestigeEditor} from './prestige.mjs?v=phase12-5f';
+import {mountUpgradeEditor} from './upgrade-editor.mjs?v=phase12-5f';
 import {stageDefaults,stagePreview} from './stages.mjs?phase12-1';
-import {mountStageEditor} from './stage-editor.mjs?v=phase12-5e';
+import {mountStageEditor} from './stage-editor.mjs?v=phase12-5f';
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const number = formatMetric;
@@ -624,7 +624,7 @@ function renderStages() {
 
 function renderUpgrades(){
  $('#page').innerHTML=pageHead('PROGRESSION','Upgrades',state.upgradeHistoryUncertain?'Historical IDs may be absent after rollback. Saved types stay fixed; use a successor.':'Future unlocks only. Existing shops stay frozen.')+'<div id="upgrades-root"></div>';
- mountUpgradeEditor($('#upgrades-root'),state.catalog,{publishedUpgrades:state.upgradeHistoryUncertain?state.catalog.upgrades:state.publishedUpgrades,dirty:()=>{dirty=true;},save:async upgrades=>{
+ mountUpgradeEditor($('#upgrades-root'),state.catalog,{publishedUpgrades:state.publishedUpgrades,historyUncertain:state.upgradeHistoryUncertain===true,dirty:()=>{dirty=true;},save:async upgrades=>{
   if(busy)throw Error('Another operation is running.');busy=true;
   try{state=await request('save',{catalog:{...structuredClone(state.catalog),upgrades},revision:state.revision});dirty=false;render();}
   finally{busy=false;}

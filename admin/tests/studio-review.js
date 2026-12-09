@@ -239,6 +239,50 @@ async (page,options={}) => {
             require(bars.every(b=>b.height>=5&&b.height<=7&&!b.text&&b.label&&b.title),'Rarity bars not thin, empty or accessible');
             await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});await page.screenshot({fullPage:true,path:'.tmp/studio-review/e-packs.png'});await audit();
         });
+        await run('spawn-chances-qol',async()=>{
+            await navigate('packs');const original=JSON.stringify(state.catalog),before=saves;
+            require(await page.getByRole('heading',{name:'Spawn chances',exact:true}).isVisible(),'Spawn chances title missing');
+            require(await page.locator('[name^=spawn-weight-],[data-effective],[data-source]').count()===0,'Raw weight/source fields remain');
+            await page.getByRole('button',{name:'Save spawn chances',exact:true}).click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);require(saves===before+1&&JSON.stringify(state.catalog)===original,'No-op changed exact weights or optional fields');
+            await page.locator('#spawn-root [data-prob-lock=advanced]').check();const fixed=state.catalog.packs.find(p=>p.id==='advanced').spawnWeight;
+            await page.locator('#spawn-root [name=odds-beginner]').fill('40');require(await page.locator('#spawn-root [name=odds-advanced]').inputValue()==='20','Locked chance moved');
+            require((await page.locator('#spawn-root [data-prob-total]').textContent())==='100% total','Configured chances lost total');
+            await page.locator('[name=spawn-stage]').fill('10');await page.locator('[name=spawn-stage]').dispatchEvent('input');require((await page.locator('[data-spawn-pack=basic] [data-eligibility]').textContent())==='Zero chance','Absolute zero override lost');
+            await page.locator('[name=spawn-world]').selectOption('enchanted_forest');require(await page.locator('[name=spawn-stage]').inputValue()==='25','World selector failed');
+            await page.locator('[name=spawn-enabled-premium]').uncheck();require(await page.locator('#spawn-root [name=odds-premium]').isDisabled(),'Disabled chance editable');
+            await page.locator('[name=spawn-enabled-premium]').check();require(await page.locator('#spawn-root [name=odds-premium]').inputValue()==='0','Re-enabled pack did not start at zero');
+            await page.locator('#spawn-root [name=odds-beginner]').fill('100');require(!await page.locator('#spawn-root [name=odds-beginner]').evaluate(el=>el.validity.valid),'Lock capacity ignored');await page.locator('#spawn-root [name=odds-beginner]').fill('40');
+            const stages=JSON.stringify(state.catalog.stages),worlds=JSON.stringify(state.catalog.worlds);await page.getByRole('button',{name:'Save spawn chances',exact:true}).click();require(await page.getByRole('button',{name:/Saving draft/}).isDisabled(),'Spawn save feedback missing');await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);
+            require(state.catalog.packs.find(p=>p.id==='advanced').spawnWeight===fixed,'Locked raw weight changed');require(JSON.stringify(state.catalog.stages)===stages&&JSON.stringify(state.catalog.worlds)===worlds,'Spawn conversion rewrote absolute overrides');
+            const mass=state.catalog.packs.filter(p=>p.spawnEnabled!==false).reduce((n,p)=>n+p.spawnWeight,0);require(Math.abs(mass-5)<1e-12,'Base scale changed');
+            await page.locator('#spawn-root').scrollIntoViewIfNeeded();await audit();await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});await page.screenshot({fullPage:true,path:'.tmp/studio-review/f-spawn-chances.png'});summary.screenshots.push({kind:'qol',path:'.tmp/studio-review/f-spawn-chances.png'});
+            width=1280;await page.setViewportSize({width,height:900});await audit();width=1600;await page.setViewportSize({width,height:1000});
+        });
+        await run('spawn-chances-feedback-and-zero',async()=>{
+            await navigate('packs');await page.locator('#spawn-root [name=odds-beginner]').fill('35');saveError=true;const before=saves;await page.getByRole('button',{name:'Save spawn chances',exact:true}).click();await page.locator('#operation-feedback').filter({hasText:'Fixture save unavailable'}).waitFor();require(await page.locator('#spawn-root [name=odds-beginner]').inputValue()==='35'&&saves===before,'Failed spawn save lost edits');await page.locator('#spawn-root [name=odds-beginner]').fill('36');await page.locator('#operation-feedback').getByRole('button',{name:'Retry',exact:true}).click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);require(Math.abs(state.catalog.packs[0].spawnWeight/5*100-36)<.000002,'Spawn retry used stale percentages');
+            await page.locator('#spawn-root [name=odds-beginner]').fill('37');conflict=true;await page.getByRole('button',{name:'Save spawn chances',exact:true}).click();await page.locator('#operation-feedback').filter({hasText:'shared draft changed'}).waitFor();require(await page.locator('#spawn-root [name=odds-beginner]').inputValue()==='37'&&await page.locator('#operation-feedback').getByRole('button',{name:'Retry',exact:true}).count()===0,'Spawn conflict lost input or allows unsafe retry');await page.locator('#conflict-notice [data-action=reload]').click();
+            const saved=structuredClone(state.catalog);state.catalog.packs.forEach(p=>{p.spawnEnabled=false;p.spawnWeight=0;});
+            // Reload through the existing owner action, without saving this invalid fixture.
+            await navigate('upgrades');await page.locator('.record-overview [data-action=reload]').click();await navigate('packs');await page.locator('[name=spawn-enabled-beginner]').check();require(await page.locator('#spawn-root [name=odds-beginner]').inputValue()==='100','All-disabled fixture cannot recover');await page.locator('[name=spawn-enabled-beginner]').click();require(await page.locator('[name=spawn-enabled-beginner]').isChecked(),'Last enabled pack was disabled');
+            state.catalog=saved;await navigate('upgrades');await page.locator('.record-overview [data-action=reload]').click();
+        });
+        await run('upgrade-effects-qol',async()=>{
+            await navigate('upgrades');await open('shop:forge');await open('upgrade:draft_tap');require(!await page.locator('select[name=d1-type]').isDisabled(),'Existing unpublished definition is frozen');await page.locator('select[name=d1-type]').selectOption('tapPercent');await page.locator('[name=d1-power]').fill('7');await saveRecord();require(state.catalog.upgrades.definitions[1].type==='tapPercent'&&state.catalog.upgrades.definitions[1].powerPerLevel===.07,'Existing draft effect did not save');
+            await open('shop:forge');await open('upgrade:draft_tap');await page.locator('select[name=d1-type]').selectOption('autoTapper');await page.locator('[name=d1-interval]').fill('750');await saveRecord();require(state.catalog.upgrades.definitions[1].intervalMs===750,'Auto interval not preserved');
+            await open('shop:workshop');await open('upgrade:published_tap');require(await page.locator('select[name=d0-type]').isDisabled(),'Published type editable');require(await page.locator('[data-remove-definition="0"]').isVisible()&&await page.locator('[data-remove-definition="0"]').isDisabled(),'Published Delete action not visible/protected');require((await page.locator('#upgrade-protection-0').textContent()).includes('versioned contract migration'),'Published blocker not explained');require(await page.locator('[data-successor]').count()===0,'Manual successor workaround remains');
+            await audit();await page.screenshot({path:'.tmp/studio-review/f-published-upgrade.png'});summary.screenshots.push({kind:'qol',path:'.tmp/studio-review/f-published-upgrade.png'});await close();
+            state.upgradeHistoryUncertain=true;await page.locator('.record-overview [data-action=reload]').click();await open('shop:forge');await open('upgrade:draft_tap');require(await page.locator('select[name=d1-type]').isDisabled()&&(await page.locator('#upgrade-protection-1').textContent()).includes('history is unverified'),'Rollback provenance guard missing');await close();state.upgradeHistoryUncertain=false;await page.locator('.record-overview [data-action=reload]').click();
+        });
+        await run('delete-upgrade-qol',async()=>{
+            await navigate('upgrades');await open('shop:forge');await open('upgrade:draft_tap');await page.locator('[data-remove-definition="1"]').click();require((await page.locator('#upgrade-error').textContent()).includes('last offer'),'Empty shop deletion was not blocked');await close();
+            await open('shop:forge');await page.locator('[data-add-definition="1"]').click();require((await page.locator('dialog[open] [data-record-title]').textContent()).includes('New upgrade'),'New editor context lost');
+            await page.evaluate(()=>{window.confirm=()=>false;});await page.locator('[data-remove-definition="2"]').click();require(await page.locator('dialog[open] [name=d2-id]').count()===1,'Cancelled delete changed draft');
+            await page.evaluate(()=>{window.confirm=message=>{window.__deleteMessage=message;return true;};});await page.locator('[data-remove-definition="2"]').click();require((await page.evaluate(()=>window.__deleteMessage)).includes('require 1 of 1'),'Completion impact missing');require((await page.locator('dialog[open] [data-record-title]').textContent())==='Forge','Delete lost shop context');await saveRecord();require(state.catalog.upgrades.definitions.length===2&&state.catalog.upgrades.shops[1].upgrades.length===1,'Delete did not clean definition and reference');
+            // Delete a previously saved unpublished offer, not just a new unsaved row.
+            await open('shop:forge');await page.locator('[data-add-definition="1"]').click();await saveRecord();require(state.catalog.upgrades.definitions.length===3,'Fixture offer not saved');await open('shop:forge');await open('upgrade:upgrade_1');await page.locator('[data-remove-definition="2"]').click();await saveRecord();require(state.catalog.upgrades.definitions.length===2&&!state.catalog.upgrades.shops.some(s=>s.upgrades.includes('upgrade_1')),'Saved unpublished offer could not be deleted');
+            require(state.catalog.upgrades.definitions[0].id==='published_tap'&&state.catalog.upgrades.definitions[0].type==='tapFlat','Historical definition changed');
+            width=1280;await page.setViewportSize({width,height:900});await open('shop:forge');await open('upgrade:draft_tap');await audit();await close();width=1600;await page.setViewportSize({width,height:1000});await page.evaluate(()=>{window.confirm=()=>true;});
+        });
         await run('upgrade-context-and-compatibility',async()=>{
             await navigate('upgrades');await open('shop:forge');
             await page.locator('[data-add-definition="1"]').click();
@@ -253,11 +297,7 @@ async (page,options={}) => {
             await page.locator('select[name=d1-type]').selectOption('autoTapper');await page.locator('[name=d1-interval]').fill('750');
             await close();await open('shop:workshop');await open('upgrade:published_tap');
             require(await page.locator('select[name=d0-type]').isDisabled(),'Published type editable');
-            await page.locator('[data-successor]').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
-            await page.getByRole('button',{name:'Create successor',exact:true}).click();
-            require((await page.locator('dialog[open] [data-record-title]').textContent()).includes('Workshop / Tap strength v2'),'Successor lost context');
-            await page.locator('dialog[open] select[name$="-type"]').selectOption('tapPercent');
-            await audit();await page.screenshot({path:'.tmp/studio-review/upgrade-focused-desktop.png'});summary.screenshots.push({kind:'representative',path:'.tmp/studio-review/upgrade-focused-desktop.png'});
+            require(await page.locator('[data-remove-definition="0"]').isDisabled(),'Published retirement editable');await close();await open('shop:forge');await open('upgrade:draft_tap');
             await saveRecord();require(state.catalog.upgrades.definitions[0].type==='tapFlat'&&state.catalog.upgrades.definitions[1].intervalMs===750,'Compatibility or interval lost');
             require(state.catalog.upgrades.definitions[2].baseCost===321&&state.catalog.upgrades.definitions[2].powerPerLevel===.07,'Added upgrade changed values');
         });
@@ -298,12 +338,12 @@ async (page,options={}) => {
         });
         await run('spawn-batch-preview-and-preservation',async()=>{
             const stages=JSON.stringify(state.catalog.stages),worlds=JSON.stringify(state.catalog.worlds);const before=saves;await page.locator('[name=spawn-world]').selectOption('enchanted_forest');require(await page.locator('[name=spawn-stage]').inputValue()==='25','World preview selection reset');
-            await page.locator('[name=spawn-weight-beginner]').fill('3');await page.locator('[name=spawn-enabled-advanced]').uncheck();
+            await page.locator('#spawn-root [name=odds-beginner]').fill('3');await page.locator('[name=spawn-enabled-advanced]').uncheck();
             await page.locator('[name=spawn-stage]').fill('10');await page.locator('[name=spawn-stage]').dispatchEvent('input');
-            require((await page.locator('[data-spawn-pack=basic] [data-eligibility]').textContent())==='Zero weight','Stage zero override ignored');
-            require((await page.locator('[data-spawn-pack=beginner] [data-source]').textContent())==='Stage override','Override source missing');
-            await page.getByRole('button',{name:'Save spawn changes',exact:true}).click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);
-            require(saves===before+1&&state.catalog.packs[0].spawnWeight===3&&state.catalog.packs[2].spawnEnabled===false,'Batch did not save once');
+            require((await page.locator('[data-spawn-pack=basic] [data-eligibility]').textContent())==='Zero chance','Stage zero override ignored');
+
+            await page.getByRole('button',{name:'Save spawn chances',exact:true}).click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);
+            require(saves===before+1&&state.catalog.packs[0].spawnWeight>0&&state.catalog.packs[2].spawnEnabled===false,'Batch did not save once');
             require(JSON.stringify(state.catalog.stages)===stages&&JSON.stringify(state.catalog.worlds)===worlds,'Spawn save changed overrides');
             await audit();await page.locator('#spawn-root').scrollIntoViewIfNeeded();await page.screenshot({path:'.tmp/studio-review/packs-controller-desktop.png'});summary.screenshots.push({kind:'representative',path:'.tmp/studio-review/packs-controller-desktop.png'});
         });

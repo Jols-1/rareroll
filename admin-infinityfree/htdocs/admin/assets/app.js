@@ -1,17 +1,16 @@
 import {disposeRecordWorkspaces} from './record-workspace.mjs';
 import {operationPending,clearOperationStatus,withFeedback,operationLabel,refreshOperationStatus} from './operation-feedback.mjs';
-import {mountSpawnController} from './spawn-controller.mjs';
+import {mountSpawnController} from './spawn-controller.mjs?v=phase12-5f';
 import {probabilityBar} from './probability-editor.mjs';
-import {packPreview,bindPackFallback,formatMetric} from './pack-visuals.mjs?v=phase12-5d';
-import {mountNavigation,syncNavigation,routeContext} from './studio-navigation.mjs?v=phase12-5d';
-import {mountCardLibrary, mountPackEditor} from './content-workspace.mjs?v=phase12-5d';
-import {mountWorldEditor} from './world-editor.mjs?v=phase12-5d';
+import {packPreview,bindPackFallback,formatMetric} from './pack-visuals.mjs?v=phase12-5f';
+import {mountNavigation,syncNavigation,routeContext} from './studio-navigation.mjs?v=phase12-5f';
+import {mountCardLibrary, mountPackEditor} from './content-workspace.mjs?v=phase12-5f';
+import {mountWorldEditor} from './world-editor.mjs?v=phase12-5f';
 import {worldAt,worldDefaults} from './worlds.mjs';
-import {mountPrestigeEditor,prestigeDefaults,prestigeScenario} from './prestige.mjs?v=phase12-5d';
-import {upgradeDefaults,upgradeTotals,upgradeOpeningSeconds} from './upgrades.mjs';
-import {mountUpgradeEditor} from './upgrade-editor.mjs?v=phase12-5d';
+import {mountPrestigeEditor} from './prestige.mjs?v=phase12-5f';
+import {mountUpgradeEditor} from './upgrade-editor.mjs?v=phase12-5f';
 import {stageDefaults,stagePreview} from './stages.mjs?phase12-1';
-import {mountStageEditor} from './stage-editor.mjs?v=phase12-5d';
+import {mountStageEditor} from './stage-editor.mjs?v=phase12-5f';
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const number = formatMetric;
@@ -26,8 +25,6 @@ let toastTimer;
 let previousHash = location.hash;
 let releaseState = null;
 let economyStage = 1;
-let economyRebirths = 0;
-let economyUpgradeLevels = {};
 let context=routeContext(location.hash);
 mountNavigation(document.querySelector('nav[aria-label=Administration]'));
 
@@ -169,7 +166,7 @@ function renderPacks(){
  `<div class="odds-legend" aria-label="Rarity legend">${state.catalog.rarities.map(r=>badge(r.id)).join('')}</div><div class="pack-list">${state.catalog.packs.filter(pack=>!context.pack||pack.id===context.pack).map(pack=>{
  const row=report.rows.find(row=>row.id===pack.id),pool=state.catalog.cards.filter(card=>card.packs.includes(pack.id)), enabled=pool.filter(card=>card.enabled);
  const empty=state.catalog.rarities.filter(r=>(pack.odds[r.id]??0)>0&&!enabled.some(c=>c.rarity===r.id));
- return `<article class="panel pack-object">${packPreview(pack)}<div class="pack-object-body"><div class="action-row"><h2>${esc(pack.name)}</h2><span class="status-pill">${pack.spawnEnabled===false?'Disabled':'Enabled'}</span><button class="button" data-action="edit-pack" data-id="${esc(pack.id)}">Edit</button><details class="record-menu"><summary aria-label="${esc(pack.name)} actions">More</summary><div><button class="button" data-action="duplicate-pack" data-id="${esc(pack.id)}">Duplicate</button><a href="#cards?pack=${encodeURIComponent(pack.id)}">Card pool</a><a href="#stages?stage=${state.catalog.stages?.packUnlocks?.[pack.id]??1}">Stages</a><a href="#worlds?pack=${encodeURIComponent(pack.id)}">Worlds</a></div></details></div><small><code>${esc(pack.id)}</code> · ${enabled.length}/${pool.length} cards enabled</small>${probabilityBar(state.catalog.rarities,pack.odds)}<p>${number(row?.progress??0)} HP · ~${number(row?.expectedCards??0)} cards · ${(row?.sale??null)===null?'Pool incomplete':'~'+number(row.sale)+' coins'} <small>(Stage ${stage})</small></p>${empty.length?`<p class="error">Missing cards: ${empty.map(r=>esc(r.name)).join(', ')}</p>`:''}</div></article>`;
+ return `<article class="panel pack-object">${packPreview(pack)}<div class="pack-object-body"><div class="action-row"><h2>${esc(pack.name)}</h2><span class="status-pill">${pack.spawnEnabled===false?'Disabled':'Enabled'}</span><button class="button" data-action="edit-pack" data-id="${esc(pack.id)}">Edit</button></div><small><code>${esc(pack.id)}</code> · ${enabled.length}/${pool.length} cards enabled</small>${probabilityBar(state.catalog.rarities,pack.odds)}<p>${number(row?.progress??0)} HP · ~${number(row?.expectedCards??0)} cards · ${(row?.sale??null)===null?'Pool incomplete':'~'+number(row.sale)+' coins'} <small>(Stage ${stage})</small></p>${empty.length?`<p class="error">Missing cards: ${empty.map(r=>esc(r.name)).join(', ')}</p>`:''}</div></article>`;
  }).join('')}</div>${context.pack?'<a href="#packs">All packs</a>':''}<div id="spawn-root"></div>`;
  const revision=state.revision;
  mountSpawnController($('#spawn-root'),state.catalog,{stage,dirty:()=>{dirty=true;},save:async catalog=>{
@@ -553,16 +550,11 @@ function renderHistory() {
 function renderEconomy() {
     const report = stagePreview(state.catalog,state.catalog.stages??stageDefaults(state.catalog),economyStage,worldAt(state.catalog.worlds??worldDefaults(state.catalog),economyStage));
     const metric = value => value === null ? 'Invalid pool' : number(value);
-    const upgradeConfig=state.catalog.upgrades??upgradeDefaults(),powers=upgradeTotals(upgradeConfig,economyUpgradeLevels);
-    const earned=prestigeScenario(state.catalog.prestige??prestigeDefaults(),economyRebirths);
-    powers.tapPower=Math.max(1,Math.min(1000000000,Math.floor((1+powers.tapFlat)*(1+powers.tapPercent+earned.taps))));
-    const workSeconds=report.rows.reduce((sum,row)=>sum+row.probability*(upgradeOpeningSeconds(upgradeConfig,economyUpgradeLevels,row.progress,4,earned.taps)??0),0)*report.required;
-    const income=report.sale===null?null:((report.sale*report.required+report.milestoneCardIncome)*powers.expectedSaleMultiplier+report.coins)*(1+earned.coins);
+    const workSeconds=report.baselineTapSeconds;
     $('#page').innerHTML = pageHead('READ-ONLY ANALYSIS', 'Economy', 'Stage-adjusted expectations from the current draft. Packs spawn for free.') +
-        `<section class="panel"><h2>Estimate scenario</h2><label>Rebirth count<input id="economy-rebirths" type="number" min="0" max="1000000" step="1" value="${economyRebirths}"></label><p>Rebirth scenario assumes current draft rewards for each rebirth; existing saved bonuses may differ.</p><p>What-if levels may include future shops. Uses additive bonuses, individual attack intervals and the actual cost/effect formulas. Four evenly spaced taps per second, without Special Cards.</p><details class="editor-section" open><summary>Upgrade levels</summary><div class="form-grid">${upgradeConfig.definitions.map(d=>`<label>${esc(d.name)}<input data-economy-level="${esc(d.id)}" type="number" min="0" max="${d.maxLevel}" step="1" value="${economyUpgradeLevels[d.id]??0}"></label>`).join('')}</div></details><button class="button" id="preview-economy-upgrades">Apply scenario</button><p class="error" id="economy-upgrade-error" role="alert"></p><p>${number(powers.tapPower)} tap power / ${number(powers.autoDps)} auto damage/sec. Estimated active work ${number(workSeconds)} seconds per stage. Expected proceeds ${metric(income)} coins including Critical Coins and milestones.</p></section><section class="panel"><label>Preview stage<input id="economy-stage" type="number" min="1" max="1000000" step="1" value="${economyStage}"></label><p>Stage ${economyStage}: ${report.required} packs / durability x${number(report.durability)} / card quantity x${number(report.rewards)} / ${report.coins} milestone coins</p><p>The Dart simulator includes actual helper/reward transactions and reveal timing; this preview excludes those effects.</p></section><div class="stats"><div><span class="stat-label">COINS / OPENING</span><strong>${metric(report.sale)}</strong><span>Weighted ordinary-card sale value</span></div><div><span class="stat-label">PROGRESS / OPENING</span><strong>${number(report.progress)}</strong><span>Weighted base durability</span></div><div><span class="stat-label">COINS / PROGRESS</span><strong>${metric(report.perProgress)}</strong><span>Long-run baseline ratio</span></div></div>
-        <div class="table-scroll"><table><caption>Draft pack reward expectations</caption><thead><tr><th scope="col">Pack</th><th scope="col">Spawn chance</th><th scope="col">Cards / opening</th><th scope="col">Coins / opening</th><th scope="col">Base progress</th></tr></thead><tbody>${report.rows.map(row => `<tr><th scope="row">${esc(row.name)}</th><td>${number(row.probability * 100)}%</td><td>${number(row.expectedCards)}</td><td>${metric(row.sale)}</td><td>${number(row.progress)}</td></tr>`).join('')}</tbody></table></div><section class="panel"><h2>What these numbers mean</h2><p>Rarity is rolled independently per ordinary card, then enabled cards in that pack and rarity are equally likely. Reward count is uniform between the configured bounds. Disabled packs contribute zero spawn probability.</p><p>The baseline table excludes upgrades and bonuses. The scenario above includes upgrade effects, scheduled automatic attacks and Critical Coins. Helper drops, Special Cards, opening presentation and player decisions require the full simulator. These are estimates, not guaranteed rewards.</p></section>`;
-    $('#preview-economy-upgrades').onclick=()=>{try{const levels=Object.fromEntries([...document.querySelectorAll('[data-economy-level]')].map(input=>[input.dataset.economyLevel,Number(input.value)]));upgradeTotals(upgradeConfig,levels);economyUpgradeLevels=levels;renderEconomy();}catch(error){$('#economy-upgrade-error').textContent=error.message;}};
-    $('#economy-rebirths').addEventListener('change',event=>{const n=Number(event.target.value);if(Number.isInteger(n)&&n>=0&&n<=1000000){economyRebirths=n;renderEconomy();}});
+        `<div class="economy-stage-row"><label>Stage<input id="economy-stage" type="number" min="1" max="1000000" step="1" value="${economyStage}"></label><span>${report.required} packs &middot; durability &times;${number(report.durability)} &middot; card quantity &times;${number(report.rewards)}</span></div><div class="stats"><div><span class="stat-label">COINS / STAGE</span><strong>${metric(report.expectedStageIncome)}</strong><span>Including milestone rewards</span></div><div><span class="stat-label">MANUAL WORK / STAGE</span><strong>${number(workSeconds)} s</strong><span>4 taps/sec, power 1</span></div><div><span class="stat-label">MILESTONE COINS</span><strong>${number(report.coins)}</strong><span>At selected stage</span></div></div><div class="stats"><div><span class="stat-label">COINS / OPENING</span><strong>${metric(report.sale)}</strong><span>Weighted ordinary-card sale value</span></div><div><span class="stat-label">PROGRESS / OPENING</span><strong>${number(report.progress)}</strong><span>Weighted base durability</span></div><div><span class="stat-label">COINS / PROGRESS</span><strong>${metric(report.perProgress)}</strong><span>Long-run baseline ratio</span></div></div>
+        <section class="workspace-category"><h2>Pack comparisons</h2><div class="economy-charts">${[['Spawn chance','probability',100,'%'],['Coins / opening','sale',1,' coins']].map(([title,key,scale,unit])=>{const max=Math.max(1,...report.rows.map(row=>(row[key]??0)*scale));return `<figure><figcaption>${title}</figcaption>${report.rows.map(row=>`<div class="comparison-row"><span>${esc(row.name)}</span>${row[key]===null?'<span class="comparison-empty" aria-hidden="true"></span>':`<meter min="0" max="${max}" value="${row[key]*scale}" aria-label="${esc(row.name)} ${title}"></meter>`}<span>${metric(row[key]===null?null:row[key]*scale)}${row[key]===null?'':unit}</span></div>`).join('')}</figure>`;}).join('')}</div></section>
+        <div class="table-scroll"><table><caption>Draft pack reward expectations</caption><thead><tr><th scope="col">Pack</th><th scope="col">Spawn chance</th><th scope="col">Cards / opening</th><th scope="col">Coins / opening</th><th scope="col">Base progress</th></tr></thead><tbody>${report.rows.map(row => `<tr><th scope="row">${esc(row.name)}</th><td>${number(row.probability * 100)}%</td><td>${number(row.expectedCards)}</td><td>${metric(row.sale)}</td><td>${number(row.progress)}</td></tr>`).join('')}</tbody></table></div><p class="analysis-note">Uniform card counts and enabled rarity pools; no upgrades, rebirth bonuses, helpers or reveal timing. Full balancing scenarios remain available in the Dart simulator.</p>`;
     $('#economy-stage').addEventListener('change',event=>{const n=Number(event.target.value);if(Number.isInteger(n)&&n>=1&&n<=1000000){economyStage=n;renderEconomy();}});
 }
 
@@ -632,7 +624,7 @@ function renderStages() {
 
 function renderUpgrades(){
  $('#page').innerHTML=pageHead('PROGRESSION','Upgrades',state.upgradeHistoryUncertain?'Historical IDs may be absent after rollback. Saved types stay fixed; use a successor.':'Future unlocks only. Existing shops stay frozen.')+'<div id="upgrades-root"></div>';
- mountUpgradeEditor($('#upgrades-root'),state.catalog,{publishedUpgrades:state.upgradeHistoryUncertain?state.catalog.upgrades:state.publishedUpgrades,dirty:()=>{dirty=true;},save:async upgrades=>{
+ mountUpgradeEditor($('#upgrades-root'),state.catalog,{publishedUpgrades:state.publishedUpgrades,historyUncertain:state.upgradeHistoryUncertain===true,dirty:()=>{dirty=true;},save:async upgrades=>{
   if(busy)throw Error('Another operation is running.');busy=true;
   try{state=await request('save',{catalog:{...structuredClone(state.catalog),upgrades},revision:state.revision});dirty=false;render();}
   finally{busy=false;}
@@ -665,5 +657,6 @@ function showPackEditor(id,duplicate){
   if(busy)throw Error('Another operation is running.');busy=true;
   try{state=await request('save',{catalog:draft,revision});dirty=false;$('#editor').close();render();}finally{busy=false;}
  }});
+ if(id&&!duplicate){const duplicateButton=document.createElement('button');duplicateButton.type='button';duplicateButton.className='button small';duplicateButton.textContent='Duplicate pack';body.querySelector('.pack-editor-identity').after(duplicateButton);duplicateButton.onclick=()=>{if(busy||operationPending())return;if(dirty&&!confirm('Discard unsaved edits before duplicating this saved pack?'))return;$('#editor').close();showPackEditor(id,true);};}
  $('#editor').showModal();$('#editor-fields [name=name]').focus({preventScroll:true});$('#editor').scrollTop=0;
 }

@@ -55,6 +55,18 @@ export function validateUpgrades(raw,previous=null){
   return upgradeCompatibility(data,previous);
  }catch(error){return [error.message];}
 }
+/** Remove only an unprotected draft offer, atomically validating its remaining unlock path. */
+export function deleteDraftUpgrade(config,id,protectedConfig){
+ const definition=config.definitions.find(d=>d.id===id),shop=config.shops.find(s=>s.upgrades.includes(id));
+ if(!definition||!shop)throw Error('Upgrade not found. Reload the draft.');
+ if(protectedConfig?.definitions.some(d=>d.id===id))throw Error('This published or historically unverified offer must remain in its shop. Retirement requires a versioned contract migration.');
+ if(shop.upgrades.length===1)throw Error('Add another upgrade before deleting the last offer in this shop. A shop must keep at least one upgrade.');
+ const next=structuredClone(config);
+ next.definitions=next.definitions.filter(d=>d.id!==id);
+ for(const item of next.shops)item.upgrades=item.upgrades.filter(key=>key!==id);
+ const issues=validateUpgrades(next,protectedConfig);if(issues.length)throw Error(issues.join('\n'));
+ return next;
+}
 export function upgradeTotals(config,levels={},helpers={}){
  for(const id of Object.keys(levels))if(!config.definitions.some(d=>d.id===id))throw Error('Unknown upgrade level ID.');
  const result={tapFlat:0,tapPercent:0,criticalChance:0,criticalBonus:1,autoTapper:0,autoPercent:0};

@@ -48,6 +48,16 @@ Owner accepted Phase 11 APK 1.0.0+6 on physical Android before implementation. B
 
 Owner-approved migration `20261208153723` and verified 59-file HTTPS website are deployed. Only additive worlds were published as release 26; draft 57 retains unpublished owner fields, and all 14 prior release records/artwork remain unchanged. Hosted validation, artwork, publication/rollback and protected API checks pass. Private APK **1.0.0+7** is signature-verified with the existing test certificate. Native isolated save v8 migration, transitions, background caching, rebirth and cold restarts pass; physical-device acceptance is pending. Public APK downloads stay disabled. Further live changes need separate approval. No Phase 13 implementation. [Phase 12 implementation and checks](docs/PHASE_12_IMPLEMENTATION_RESULTS.md).
 
-## Phase 12.5 - Studio UX and QoL, implemented locally
+## Phase 12.5 - Studio UX and QoL, deployment approved
 
-From main `a3190f1`: local Studio content and progression workflows remain implemented. [Phase 12.5E](docs/PHASE_12_5E_IMPLEMENTATION_RESULTS.md) corrects overuse of popup editors: simple shop controls, pack stage requirements and Rebirth stay inline; complex shops, ranges and milestones retain dedicated editors. Economy is a concise read-only dashboard, and pack bars/actions are simplified. Prior [12.5D](docs/PHASE_12_5D_IMPLEMENTATION_RESULTS.md) state retention, feedback/retry, frozen-type guards, rarity balancing and batch Spawn Controller remain. Pre-edit checkpoint **2988599** preserves prior work. Targeted desktop fixture checks, 17 JavaScript tests and syntax/PHP lint/diff checks pass; screenshots inspected. Generated deployment copy remains at D pending regeneration before future approved delivery. Owner manual acceptance and separate live approval remain pending. No gameplay, live deployment or publication changes. Published-offer retirement requires separate contract/migration work; proper shared pack artwork stays deferred to Phase 13.
+From main `a3190f1`: the owner accepts the general Phase 12.5E interface. [Phase 12.5F](docs/PHASE_12_5F_IMPLEMENTATION_RESULTS.md) adds percentage-based Spawn chances with deterministic balancing/locks and exact no-op/absolute-override preservation, plus confirmed deletion and direct effect editing for verified-unpublished definitions. Published replacement/retirement remains blocked by the current immutable ID/type/shop contract; rollback-ambiguous draft IDs need an authoritative history-provenance API. These require separately authorized database/gameplay work; no validators were bypassed. Accepted [12.5E](docs/PHASE_12_5E_IMPLEMENTATION_RESULTS.md) and [12.5D](docs/PHASE_12_5D_IMPLEMENTATION_RESULTS.md) functionality is retained. Checkpoint **368a4d3** preserves E. Targeted desktop, JavaScript/PHP/static checks pass; screenshots inspected. Generated **74-file HTTPS copy is current and verified**. Owner F acceptance and deployment approval are received; authenticated hosting backups/deployment are pending. No Flutter, database migration, publication, live deployment or Phase 13 work.
+
+## Prioritized progression
+
+1. Phase 11: Prestige/Rebirth delivered and accepted on the owner's physical Android device.
+2. Phase 12: Linear Worlds deployed; private APK 1.0.0+7 awaits owner physical-device acceptance.
+3. Phase 13: Enemy Types and Boss Packs, subject to separate authorization.
+4. Phase 13.5: Power Progression and Economy Tuning, after Phase 13.
+5. Phase 14: Advanced offline progression.
+
+Card Mastery and individual card economic effects are deferred. No secondary currencies, prestige skill trees or new character artwork are included. Values remain provisional; comprehensive balancing remains Phase 19. Do not proceed to Phase 13.
