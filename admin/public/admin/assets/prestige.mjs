@@ -1,5 +1,3 @@
-import {preserveRecordWorkspace,mountRecordWorkspace} from './record-workspace.mjs';
-import {decorateProgression} from './studio-controls.mjs?v=phase12-5d';
 export const prestigeDefaults=()=>({schemaVersion:1,firstStage:50,stageIncrease:25,coinBonus:.05,tapBonus:.05,specialChanceBonus:.001,maxSpecialChanceBonus:.25});
 export function validatePrestige(data){
  const defaults=prestigeDefaults();
@@ -11,14 +9,13 @@ export function validatePrestige(data){
  return data;
 }
 export function mountPrestigeEditor(root,catalog,{save,dirty}){
- const workspace=preserveRecordWorkspace(root);
  let data,invalid=false;try{data=validatePrestige(catalog.prestige??prestigeDefaults());}catch{data=prestigeDefaults();invalid=true;}let saving=false;
- const fields=[['firstStage','First stage',2,1000000,'1'],['stageIncrease','Stage increase',0,1000000,'1'],['coinBonus','Coins (%)',0,1,'any'],['tapBonus','Tap power (%)',0,1,'any'],['specialChanceBonus','Acquisition (+pp)',0,1,'any'],['maxSpecialChanceBonus','Acquisition cap (pp)',0,1,'any']];
- root.innerHTML='<form class="panel"><h2>Requirements & rewards</h2><div class="form-grid">'+fields.map(([key,label,min,max,step])=>`<label>${label}<input name="${key}" type="number" min="${min}" max="${step==='any'?100:max}" step="${step}" value="${step==='any'?data[key]*100:data[key]}" required></label>`).join('')+'</div><p>Total acquisition chance ≤100%.</p><p class="error" role="alert"></p><button class="button primary" type="submit">Save rebirth</button></form>';
+ const fields=[['firstStage','First requirement (stage)',2,1000000,'1'],['stageIncrease','Increase / rebirth (stages)',0,1000000,'1'],['coinBonus','Income / rebirth (%)',0,1,'any'],['tapBonus','Manual power / rebirth (%)',0,1,'any'],['specialChanceBonus','Acquisition / rebirth (+pp)',0,1,'any'],['maxSpecialChanceBonus','Acquisition cap (pp)',0,1,'any']];
+ const renderFields=group=>group.map(([key,label,min,max,step])=>`<label>${label}<input name="${key}" type="number" min="${min}" max="${step==='any'?100:max}" step="${step}" value="${step==='any'?data[key]*100:data[key]}" required></label>`).join('');
+ root.innerHTML=`<form class="rebirth-settings"><section class="workspace-category"><h2>Requirements</h2><div class="compact-fields">${renderFields(fields.slice(0,2))}</div></section><section class="workspace-category"><h2>Permanent bonuses</h2><div class="compact-fields">${renderFields(fields.slice(2))}</div><p>Bonuses are earned per rebirth. Acquisition uses percentage points (pp), with total chance capped at 100%.</p></section><p class="error" role="alert" tabindex="-1"></p><div class="editor-savebar"><button class="button primary" type="submit">Save rebirth</button><button class="button" type="button" data-action="reload">Discard changes</button></div></form>`;
  if(invalid)root.querySelector('[role=alert]').textContent='Stored draft rules are invalid; provisional defaults are shown. Save valid rules before publishing.';
- decorateProgression(root);root.querySelector('form > details').open=true;
  const form=root.querySelector('form');
- mountRecordWorkspace(root,{state:workspace,records:[{key:'rebirth',node:form.querySelector('details'),title:()=> 'Rebirth requirements & bonuses',summary:()=> 'Stage '+form.elements.firstStage.value+' / +'+form.elements.stageIncrease.value+' per rebirth'}],title:'Rebirth'});form.addEventListener('input',dirty);
+ form.addEventListener('input',dirty);
  form.addEventListener('submit',async event=>{event.preventDefault();if(saving)return;const next={schemaVersion:1};for(const [key] of fields)next[key]=Number(new FormData(form).get(key))/(key==='firstStage'||key==='stageIncrease'?1:100);const button=form.querySelector('[type=submit]');saving=true;button.disabled=true;try{validatePrestige(next);await save(next);}catch(error){root.querySelector('[role=alert]').textContent=error.message;}finally{saving=false;button.disabled=false;}});
 }
 

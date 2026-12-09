@@ -50,14 +50,4 @@ Owner-approved migration `20261208153723` and verified 59-file HTTPS website are
 
 ## Phase 12.5 - Studio UX and QoL, implemented locally
 
-From main `a3190f1`: bulk cards, atomic pack/pool creation, duplication, grouped navigation, structured progression editors, percentage inputs, economy scenarios and artwork reuse are implemented locally. [Phase 12.5D](docs/PHASE_12_5D_IMPLEMENTATION_RESULTS.md) adds focused record dialogs, retained editing context, consistent async feedback/retry, safe unpublished effect-type editing/published successors, reusable rarity balancing and a central batch Spawn Controller. Targeted desktop/laptop, JavaScript/PHP and static checks pass; generated **74-file** copy verified. Earlier [12.5](docs/PHASE_12_5_IMPLEMENTATION_RESULTS.md), [B](docs/PHASE_12_5B_IMPLEMENTATION_RESULTS.md), [C](docs/PHASE_12_5C_IMPLEMENTATION_RESULTS.md) work is preserved. Owner manual acceptance and separate live approval remain pending. No gameplay, live deployment or publication changes. Published-offer retirement requires separate contract/migration work; proper shared pack artwork stays deferred to Phase 13.
-
-## Prioritized progression
-
-1. Phase 11: Prestige/Rebirth delivered and accepted on the owner's physical Android device.
-2. Phase 12: Linear Worlds deployed; private APK 1.0.0+7 awaits owner physical-device acceptance.
-3. Phase 13: Enemy Types and Boss Packs, subject to separate authorization.
-4. Phase 13.5: Power Progression and Economy Tuning, after Phase 13.
-5. Phase 14: Advanced offline progression.
-
-Card Mastery and individual card economic effects are deferred. No secondary currencies, prestige skill trees or new character artwork are included. Values remain provisional; comprehensive balancing remains Phase 19. Do not proceed to Phase 13.
+From main `a3190f1`: local Studio content and progression workflows remain implemented. [Phase 12.5E](docs/PHASE_12_5E_IMPLEMENTATION_RESULTS.md) corrects overuse of popup editors: simple shop controls, pack stage requirements and Rebirth stay inline; complex shops, ranges and milestones retain dedicated editors. Economy is a concise read-only dashboard, and pack bars/actions are simplified. Prior [12.5D](docs/PHASE_12_5D_IMPLEMENTATION_RESULTS.md) state retention, feedback/retry, frozen-type guards, rarity balancing and batch Spawn Controller remain. Pre-edit checkpoint **2988599** preserves prior work. Targeted desktop fixture checks, 17 JavaScript tests and syntax/PHP lint/diff checks pass; screenshots inspected. Generated deployment copy remains at D pending regeneration before future approved delivery. Owner manual acceptance and separate live approval remain pending. No gameplay, live deployment or publication changes. Published-offer retirement requires separate contract/migration work; proper shared pack artwork stays deferred to Phase 13.

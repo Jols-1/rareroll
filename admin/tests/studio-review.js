@@ -80,14 +80,14 @@ async (page,options={}) => {
     const sizes=desktopOnly?[[1600,1000],[1280,900]]:[[1440,1000],[820,1000],[390,844]];
     for(const size of sizes){
         width=size[0];await page.setViewportSize({width,height:size[1]});
-        for(const route of (desktopOnly?['packs','worlds','stages','upgrades','prestige','cards']:routes))await run(route,async()=>{await navigate(route);require(await page.locator('#page h1').count()===1,'Expected one page heading');await audit();summary.routeLayouts++;});
+        for(const route of (desktopOnly?['packs','worlds','stages','upgrades','prestige','economy','cards']:routes))await run(route,async()=>{await navigate(route);require(await page.locator('#page h1').count()===1,'Expected one page heading');await audit();summary.routeLayouts++;});
     }
     if(!options.interactions){
     width=1440;await page.setViewportSize({width,height:1000});
     await run('navigation-groups',async()=>{
         const summaryNode=page.locator('nav .nav-group').filter({hasText:'Content'}).locator('summary');
         await summaryNode.click();require(!await page.locator('[data-nav=cards]').isVisible(),'Content group did not collapse');
-        await summaryNode.click();await navigate('packs');await page.locator('.record-menu summary').first().click();await page.locator('.record-menu a').filter({hasText:'Card pool'}).first().click();
+        await summaryNode.click();await navigate('packs');await page.evaluate(()=>{location.hash='#cards?pack=beginner';});await page.locator('[name=card-pack]').waitFor();
         require(await page.locator('[name=card-pack]').inputValue()==='beginner','Pack-to-card contextual filter missing');
         require((await page.locator('#breadcrumb').textContent()).includes('Beginner Pack'),'Context breadcrumb missing');
     });
@@ -123,9 +123,9 @@ async (page,options={}) => {
         const original=JSON.stringify(state.catalog.stages),before=saves;
         if(await page.locator('dialog[open]').count())await page.locator('dialog[open] [data-record-close]').click();await page.locator('#save-stages').click();await page.waitForFunction(revision=>document.querySelector('#revision-label').textContent.includes(String(revision)),state.revision+1);
         require(saves===before+1&&JSON.stringify(state.catalog.stages)===original,'No-op structured save changed serialization');
-        await page.locator('[data-open-record=overrides]').click();await page.locator('[data-override] [name=o0-stage]').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+        await page.locator('[data-override] [name=o0-stage]').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
         await page.locator('[name=o0-packsRequired]').fill('8');
-        await page.locator('dialog[open] [data-record-close]').click();await page.locator('[data-open-record="milestone:0"]').click();await page.locator('[data-milestone-cards="0"] [data-add-reward]').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+        await page.locator('[data-open-record="milestone:0"]').click();await page.locator('[data-milestone-cards="0"] [data-add-reward]').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
         await page.locator('[data-milestone-cards="0"] [data-add-reward]').click();
         await page.locator('[data-milestone-cards="0"] [name=reward-count-1]').fill('3');
         if(await page.locator('dialog[open]').count())await page.locator('dialog[open] [data-record-close]').click();await page.locator('#save-stages').click();await page.waitForFunction(revision=>document.querySelector('#revision-label').textContent.includes(String(revision)),state.revision+1);
@@ -143,10 +143,10 @@ async (page,options={}) => {
     });
     if(!desktopOnly)await run('representative-screenshots',async()=>{
         await page.locator('#toast').waitFor({state:'hidden',timeout:6000});
-        await navigate('stages');await page.locator('[data-open-record=overrides]').click();await page.locator('#stage-overrides').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+        await navigate('stages');await page.locator('#stage-overrides').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
         await page.locator('#stage-overrides').scrollIntoViewIfNeeded();
         await page.screenshot({path:'.tmp/studio-review/stages-desktop.png'});summary.screenshots.push({kind:'representative',path:'.tmp/studio-review/stages-desktop.png'});
-        await page.locator('dialog[open] [data-record-close]').click();width=390;await page.setViewportSize({width,height:844});await navigate('cards');await page.evaluate(()=>window.scrollTo(0,0));await audit();
+        width=390;await page.setViewportSize({width,height:844});await navigate('cards');await page.evaluate(()=>window.scrollTo(0,0));await audit();
         await page.screenshot({path:'.tmp/studio-review/cards-mobile.png'});summary.screenshots.push({kind:'representative',path:'.tmp/studio-review/cards-mobile.png'});
     });
     if(desktopOnly)await run('desktop-art-and-tuning',async()=>{
@@ -162,7 +162,7 @@ async (page,options={}) => {
         const canonical=value=>JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v);
         for(const [route,root,key,module,defaults] of [['worlds','worlds-root','worlds',null,null],['stages','stages-root','stages',null,null],['upgrades','upgrades-root','upgrades','upgrades','upgradeDefaults'],['prestige','prestige-root','prestige','prestige','prestigeDefaults']]){
             await navigate(route);await page.evaluate(()=>window.scrollTo(0,0));
-            const container=page.locator('#'+root);await container.locator('[data-open-record]').first().click();
+            const container=page.locator('#'+root);if(route!=='prestige')await container.locator('[data-open-record]').first().click();
             if(route==='upgrades')await container.locator('.record-child-edit').first().click();
             const controls=await container.locator('input[type=number]').evaluateAll(inputs=>inputs.filter(el=>el.getClientRects().length).map(el=>({name:el.name,width:el.getBoundingClientRect().width})));
             require(controls.every(el=>el.width<=200),'Oversized tuning control: '+JSON.stringify(controls.filter(el=>el.width>200)));
@@ -170,10 +170,10 @@ async (page,options={}) => {
             const before=state.catalog[key]??await page.evaluate(async({module,defaults})=>(await import('/admin/assets/'+module+'.mjs'))[defaults](),{module,defaults});
             const beforeSaves=saves;
             if(route==='prestige'){
-                const input=container.locator('[name=coinBonus]'),value=await input.inputValue();await input.fill('101');await container.locator('dialog[open] [data-record-save]').click();
+                const input=container.locator('[name=coinBonus]'),value=await input.inputValue();await input.fill('101');await container.locator('[type=submit]').click();
                 require(saves===beforeSaves&&!await input.evaluate(el=>el.validity.valid),'Invalid percentage saved');await input.fill(value);
             }
-            await container.locator('dialog[open] [data-record-save]').click();await page.waitForFunction(revision=>document.querySelector('#revision-label').textContent.includes(String(revision)),state.revision+1);
+            await container.locator(route==='prestige'?'[type=submit]':'dialog[open] [data-record-save]').click();await page.waitForFunction(revision=>document.querySelector('#revision-label').textContent.includes(String(revision)),state.revision+1);
             require(canonical(state.catalog[key])===canonical(before),'Simplified '+route+' save changed values');
         }
         require(await page.locator('#prestige-root [name=coinBonus]').inputValue()==='5','Percentage display conversion regressed');
@@ -184,6 +184,61 @@ async (page,options={}) => {
         const close=async()=>page.locator('dialog[open] [data-record-close]').click();
         const saveRecord=async()=>{const revision=state.revision;await page.locator('dialog[open] [data-record-save]').click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),revision+1);};
         width=1600;await page.setViewportSize({width,height:1000});
+        await run('categorization-and-inline-settings',async()=>{
+            await navigate('upgrades');
+            require(await page.locator('[name=completionPercent]').isVisible(),'Global unlock hidden');
+            require(await page.locator('#preview-upgrades').isVisible(),'Cost preview hidden');
+            require(await page.locator('[data-open-record=unlock],[data-open-record=preview]').count()===0,'Simple shop settings use popups');
+            await page.locator('[name=completionPercent]').fill('75');await open('shop:forge');await open('upgrade:draft_tap');
+            await page.locator('[name=d1-cost]').fill('125');await close();
+            require(await page.locator('[name=completionPercent]').inputValue()==='75','Inline setting lost on close');
+            await page.locator('[name=previewId]').selectOption('draft_tap');await page.locator('#preview-upgrades').click();
+            require((await page.locator('#upgrade-preview').textContent()).includes('125 coins'),'Inline preview did not use edited record');
+            await page.locator('#save-upgrades').click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);
+            require(state.catalog.upgrades.completionPercent===75&&state.catalog.upgrades.definitions[1].baseCost===125,'Combined inline/record save lost values');
+            await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});await page.screenshot({fullPage:true,path:'.tmp/studio-review/e-upgrades.png'});
+            await navigate('stages');
+            const heads=await page.locator('.workspace-category h2').allTextContents();
+            require(JSON.stringify(heads)===JSON.stringify(['Stage ranges','Milestone rewards','Pack unlock requirements','Advanced stage exceptions']),'Stage categories wrong: '+heads);
+            require(await page.locator('[name=unlock-basic]').isVisible()&&await page.locator('[name=unlock-basic]').evaluate(el=>!el.closest('details,dialog')),'Pack requirement hidden or collapsed');
+            require(await page.locator('#stage-preview,#preview-stages,[data-open-record=unlocks]').count()===0,'Stage preview or unlock popup remains');
+            const original=JSON.stringify(state.catalog.stages);await page.locator('#save-stages').click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);
+            require(JSON.stringify(state.catalog.stages)===original,'Stage no-op changed serialization');
+            await page.locator('[name=unlock-basic]').fill('3');await open('range:0');await page.locator('[name=r0-packs-base]').fill('6');await close();
+            await page.locator('#add-stage-milestone').click();require(await page.locator('dialog[open]').count()===1,'New milestone did not open dedicated editor');
+            await page.locator('[name=m2-stage]').fill('15');await close();require(await page.locator('[name=unlock-basic]').inputValue()==='3','Structural edit lost inline unlock');
+            await page.locator('[data-override] summary').first().click();await page.locator('[name=o0-packsRequired]').fill('8');
+            await open('milestone:0');await page.locator('[data-milestone-cards="0"] [data-add-reward]').click();await page.locator('[name=reward-count-1]').fill('3');await saveRecord();
+            require(state.catalog.stages.packUnlocks.basic===3&&state.catalog.stages.ranges[0].packs.base===6&&state.catalog.stages.overrides[0].packsRequired===8&&Object.values(state.catalog.stages.milestones[0].cards).includes(3),'Categorized stage save lost data');
+            await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});await page.screenshot({fullPage:true,path:'.tmp/studio-review/e-stages.png'});await audit();
+            await navigate('prestige');require(await page.locator('#prestige-root dialog,#prestige-root details').count()===0,'Rebirth still nested');
+            require(await page.locator('#prestige-root input:visible').count()===6,'Rebirth settings missing');
+            require(await page.locator('[name=coinBonus]').inputValue()==='5','Rebirth percent conversion wrong');
+            await page.locator('[name=coinBonus]').fill('6');await page.locator('#prestige-root [type=submit]').click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);
+            require(state.catalog.prestige.coinBonus===.06&&state.catalog.prestige.specialChanceBonus===.001,'Rebirth units or save wrong');
+            await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});await page.screenshot({fullPage:true,path:'.tmp/studio-review/e-rebirth.png'});await audit();
+        });
+        await run('inline-settings-safety',async()=>{
+            await navigate('prestige');const original=JSON.stringify(state.catalog.prestige),before=saves;
+            await page.locator('[name=coinBonus]').fill('101');await page.locator('#prestige-root [type=submit]').click();require(saves===before&&!await page.locator('[name=coinBonus]').evaluate(el=>el.validity.valid),'Invalid inline percentage saved');
+            await page.locator('[name=coinBonus]').fill('6');await page.locator('#prestige-root [type=submit]').click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);require(JSON.stringify(state.catalog.prestige)===original,'Inline no-op changed data');
+            await page.locator('[name=firstStage]').fill('60');await page.evaluate(()=>{window.confirm=()=>false;});await navigate('economy').catch(()=>{});require(await page.locator('[name=firstStage]').inputValue()==='60'&&await page.locator('[data-nav=prestige]').getAttribute('aria-current')==='page','Inline navigation discarded unsaved edit');
+            await page.evaluate(()=>{window.confirm=()=>true;});saveError=true;await page.locator('#prestige-root [type=submit]').click();await page.locator('#operation-feedback').filter({hasText:'Fixture save unavailable'}).waitFor();require(await page.locator('[name=firstStage]').inputValue()==='60','Failed inline save lost input');
+            await page.locator('[name=firstStage]').fill('61');await page.locator('#operation-feedback').getByRole('button',{name:'Retry',exact:true}).click();await page.waitForFunction(r=>document.querySelector('#revision-label').textContent.includes(String(r)),state.revision+1);require(state.catalog.prestige.firstStage===61,'Inline retry used stale payload');
+        });
+        await run('economy-and-pack-simplification',async()=>{
+            await navigate('economy');require(await page.locator('#economy-rebirths,[data-economy-level],#preview-economy-upgrades').count()===0,'Large scenario remains');
+            require(await page.locator('#page input').count()===1&&await page.locator('#economy-stage').isVisible(),'Economy selector not compact');
+            await page.locator('#economy-stage').fill('5');await page.locator('#economy-stage').dispatchEvent('change');
+            const expected=await page.evaluate(async catalog=>{const {stagePreview}=await import('/admin/assets/stages.mjs');const {worldAt}=await import('/admin/assets/worlds.mjs');return stagePreview(catalog,catalog.stages,5,worldAt(catalog.worlds,5));},state.catalog);
+            require((await page.locator('.stats strong').first().textContent())===(expected.expectedStageIncome===null?'Invalid pool':new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(expected.expectedStageIncome)),'Economy baseline differs from calculation module');
+            require(await page.locator('meter').count()===state.catalog.packs.length+expected.rows.filter(row=>row.sale!==null).length,'Pack comparison charts missing');
+            await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});await page.screenshot({fullPage:true,path:'.tmp/studio-review/e-economy.png'});await audit();
+            await navigate('packs');await page.locator('[data-action=edit-pack][data-id=beginner]').click();await page.locator('#editor [name=name]').fill('Keep unsaved');await page.evaluate(()=>{window.confirm=()=>false;});await page.getByRole('button',{name:'Duplicate pack',exact:true}).click();require(await page.locator('#editor [name=name]').inputValue()==='Keep unsaved','Duplicate bypassed discard guard');await page.evaluate(()=>{window.confirm=()=>true;});await page.getByRole('button',{name:'Duplicate pack',exact:true}).click();require(await page.locator('#editor [name=name]').inputValue()==='Beginner Pack copy','Duplicate lost saved pack');await page.locator('#cancel-editor').click();require(await page.locator('.pack-object .record-menu').count()===0,'Pack More menu remains');
+            const bars=await page.locator('.pack-object .probability-bar').evaluateAll(nodes=>nodes.map(el=>({height:el.getBoundingClientRect().height,text:el.textContent,label:el.getAttribute('aria-label'),title:el.title})));
+            require(bars.every(b=>b.height>=5&&b.height<=7&&!b.text&&b.label&&b.title),'Rarity bars not thin, empty or accessible');
+            await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});await page.screenshot({fullPage:true,path:'.tmp/studio-review/e-packs.png'});await audit();
+        });
         await run('upgrade-context-and-compatibility',async()=>{
             await navigate('upgrades');await open('shop:forge');
             await page.locator('[data-add-definition="1"]').click();
@@ -253,11 +308,11 @@ async (page,options={}) => {
             await audit();await page.locator('#spawn-root').scrollIntoViewIfNeeded();await page.screenshot({path:'.tmp/studio-review/packs-controller-desktop.png'});summary.screenshots.push({kind:'representative',path:'.tmp/studio-review/packs-controller-desktop.png'});
         });
         await run('focused-progression-roundtrip',async()=>{
-            for(const [route,key,record]of [['worlds','worlds','world:enchanted_forest'],['stages','stages','milestone:0'],['prestige','prestige','rebirth']]){
+            for(const [route,key,record]of [['worlds','worlds','world:enchanted_forest'],['stages','stages','milestone:0']]){
                 await navigate(route);await open(record);const before=JSON.stringify(state.catalog[key]);await audit();await close();await open(record);await saveRecord();
                 if(before!==undefined)require(JSON.stringify(state.catalog[key])===before,'No-op changed '+route);
             }
-            await navigate('stages');await open('overrides');await page.locator('[name=o0-packsRequired]').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});await page.locator('[name=o0-packsRequired]').fill('8');await close();await open('milestone:0');await page.locator('dialog[open] [data-add-reward]').click();await page.locator('dialog[open] [name=reward-count-1]').fill('3');await saveRecord();require(state.catalog.stages.overrides[0].packsRequired===8&&Object.values(state.catalog.stages.milestones[0].cards).includes(3),'Structured controls regressed');
+            await navigate('stages');await page.locator('[name=o0-packsRequired]').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});await page.locator('[name=o0-packsRequired]').fill('8');await open('milestone:0');await page.locator('dialog[open] [data-add-reward]').click();await page.locator('dialog[open] [name=reward-count-1]').fill('3');await saveRecord();require(state.catalog.stages.overrides[0].packsRequired===8&&Object.values(state.catalog.stages.milestones[0].cards).includes(3),'Structured controls regressed');
         });
         await run('editor-focus-selection-scroll',async()=>{
             await navigate('upgrades');await open('shop:forge');await open('upgrade:draft_tap');
@@ -285,7 +340,7 @@ async (page,options={}) => {
         await run('laptop-focused-editors',async()=>{
             width=1280;await page.setViewportSize({width,height:900});
             await navigate('packs');await page.locator('[data-action=edit-pack][data-id=beginner]').click();await audit();await page.locator('#cancel-editor').click();
-            for(const [route,record]of [['worlds','world:workshop'],['stages','range:0'],['upgrades','shop:forge'],['prestige','rebirth']]){await navigate(route);await open(record);if(route==='upgrades')await open('upgrade:draft_tap');await audit();await close();}
+            for(const [route,record]of [['worlds','world:workshop'],['stages','range:0'],['upgrades','shop:forge']]){await navigate(route);await open(record);if(route==='upgrades')await open('upgrade:draft_tap');await audit();await close();}
         });
         await run('bulk-card-regression',async()=>{
             await navigate('cards');await page.getByRole('button',{name:'Select all filtered',exact:true}).click();await page.getByRole('button',{name:'Table view',exact:true}).click();await page.locator('.bulk-toolbar [name=pack]').selectOption('basic');
@@ -293,6 +348,7 @@ async (page,options={}) => {
         });
 
     }
+    if(options.only?.includes('categorization-and-inline-settings'))for(const name of ['upgrades','stages','rebirth','economy','packs'])summary.screenshots.push({kind:'categorization',path:'.tmp/studio-review/e-'+name+'.png'});
     check(errors.length===0,'browser-errors', [...new Set(errors)].join('; '));
     summary.widths=sizes.map(size=>size[0]);summary.saves=saves;
     const download=page.waitForEvent('download');

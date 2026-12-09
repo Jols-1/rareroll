@@ -21,8 +21,8 @@ export function balanceOdds(odds,ids,changed,value,locks=[]){
     return next;
 }
 export function probabilityBar(rarities,odds){
-    const label=rarities.map(r=>`${r.name} ${display(odds[r.id]??0)}%`).join(', ');
-    return `<div class="probability-bar" role="img" aria-label="${esc(label)}">${rarities.filter(r=>(odds[r.id]??0)>0).map(r=>`<span style="flex:${Math.max(0,Math.min(100,odds[r.id]))};background:${esc(r.color)}" title="${esc(r.name)}: ${display(odds[r.id])}%">${odds[r.id]>=8?display(odds[r.id])+'%':''}</span>`).join('')}</div>`;
+    const label=rarities.map(r=>`${r.name} ${odds[r.id]??0}%`).join(', ');
+    return `<div class="probability-bar" role="img" tabindex="0" title="${esc(label)}" aria-label="${esc(label)}">${rarities.filter(r=>(odds[r.id]??0)>0).map(r=>`<span style="flex:${Math.max(0,Math.min(100,odds[r.id]))};background:${esc(r.color)}" title="${esc(r.name)}: ${odds[r.id]}%"></span>`).join('')}</div>`;
 }
 export function mountProbabilityEditor(root,rarities,initial,{change,eligible=()=>true}){
     let odds=structuredClone(initial),auto=true;const locks=new Set();
