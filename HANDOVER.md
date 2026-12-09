@@ -1,6 +1,10 @@
 # RareRoll development handover
 
-Updated: 9 December 2026 (Asia/Singapore). Start here and in [the roadmap](DEVELOPMENT_ROADMAP.md). Historical plans do not authorize new work.
+Updated: 10 December 2026 (Asia/Singapore). Start here and in [the roadmap](DEVELOPMENT_ROADMAP.md). Historical plans do not authorize new work.
+
+## Phase 12.5 Studio UX - deployed 10 December 2026
+
+All accepted Phase 12.5-F admin improvements are deployed as a verified **74-file HTTPS package**. [Implementation/deployment report](docs/PHASE_12_5F_IMPLEMENTATION_RESULTS.md), [PR #5](https://github.com/Jols-1/rareroll/pull/5). Fresh checksum-verified backups and exact before/after comparison preserve **draft 64 / release 26 / 15 immutable releases**, all unpublished owner edits, artwork, schema/migration history and private configuration. Minimal authenticated desktop and anonymous protection checks pass; prior test/static evidence is reused. No catalog publication, migration, Flutter change or APK build. Published upgrade replacement/retirement and rollback-ambiguous definition provenance remain deferred pending separately authorized contract/API work. Earlier checkpoint **368a4d3** and prior phases remain preserved. Further live changes require explicit approval; Phase 13 is not authorized.
 
 ## Phase 12 deployed, 9 December 2026
 

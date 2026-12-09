@@ -11,7 +11,7 @@ require_once __DIR__ . '/WorldRules.php';
  * @phpstan-type Rarity array{id: string, name: string, color: string}
  * @phpstan-type Card array{id: string, name: string, rarity: string, saleValue: int, description: string, art: string, packs: list<string>, enabled: bool}
  * @phpstan-type Pack array{id: string, name: string, price: int, minCards: int, maxCards: int, tapsRequired: int, odds: array<string, int|float>, spawnEnabled?: bool, spawnWeight?: int|float}
- * @phpstan-type Data array{schemaVersion: int, startingCoins: int, rarities: list<Rarity>, cards: list<Card>, packs: list<Pack>}
+ * @phpstan-type Data array{schemaVersion: int, startingCoins: int, rarities: list<Rarity>, cards: list<Card>, packs: list<Pack>, upgrades?: array<string, mixed>}
  */
 final class Catalog
 {

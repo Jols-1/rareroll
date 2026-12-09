@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "fixtureOnly": true,
+  "desktopOnly": true,
+  "widths": [
+    1600,
+    1280
+  ],
+  "runs": [
+    {
+      "name": "focused workflows and route layouts",
+      "passed": 92,
+      "failed": 0,
+      "routeLayouts": 12,
+      "mockSaves": 10
+    },
+    {
+      "name": "upload failure/retry and import",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "name": "final probability layout and laptop editors",
+      "passed": 27,
+      "failed": 0
+    },
+    {
+      "name": "historical rollback guard (targeted)",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "findings": [],
+  "javascript": {
+    "tests": 9,
+    "failed": 0
+  },
+  "php": {
+    "tests": 9,
+    "assertions": 42,
+    "failed": 0
+  },
+  "eslint": "pass",
+  "phpstanLevel9": "pass",
+  "packageFiles": 74,
+  "screenshots": [
+    "upgrade-focused-desktop.png",
+    "rarity-editor-desktop.png",
+    "packs-controller-desktop.png"
+  ],
+  "liveChanges": false
+}

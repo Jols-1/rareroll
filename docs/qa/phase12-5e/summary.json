@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-09",
+  "fixtureOnly": true,
+  "desktopOnly": true,
+  "regression": {
+    "schemaVersion": 1,
+    "fixtureOnly": true,
+    "desktopOnly": true,
+    "passed": 78,
+    "failed": 0,
+    "routeLayouts": 8,
+    "findings": [],
+    "screenshots": [
+      {
+        "kind": "representative",
+        "path": ".tmp/studio-review/upgrade-focused-desktop.png"
+      },
+      {
+        "kind": "representative",
+        "path": ".tmp/studio-review/rarity-editor-desktop.png"
+      },
+      {
+        "kind": "representative",
+        "path": ".tmp/studio-review/packs-controller-desktop.png"
+      }
+    ],
+    "widths": [
+      1600,
+      1280
+    ],
+    "saves": 10
+  },
+  "focused": {
+    "schemaVersion": 1,
+    "fixtureOnly": true,
+    "desktopOnly": true,
+    "passed": 70,
+    "failed": 0,
+    "routeLayouts": 10,
+    "findings": [],
+    "screenshots": [
+      {
+        "kind": "categorization",
+        "path": ".tmp/studio-review/e-upgrades.png"
+      },
+      {
+        "kind": "categorization",
+        "path": ".tmp/studio-review/e-stages.png"
+      },
+      {
+        "kind": "categorization",
+        "path": ".tmp/studio-review/e-rebirth.png"
+      },
+      {
+        "kind": "categorization",
+        "path": ".tmp/studio-review/e-economy.png"
+      },
+      {
+        "kind": "categorization",
+        "path": ".tmp/studio-review/e-packs.png"
+      }
+    ],
+    "widths": [
+      1600,
+      1280
+    ],
+    "saves": 6
+  }
+}

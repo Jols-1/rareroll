@@ -48,6 +48,10 @@ Owner accepted Phase 11 APK 1.0.0+6 on physical Android before implementation. B
 
 Owner-approved migration `20261208153723` and verified 59-file HTTPS website are deployed. Only additive worlds were published as release 26; draft 57 retains unpublished owner fields, and all 14 prior release records/artwork remain unchanged. Hosted validation, artwork, publication/rollback and protected API checks pass. Private APK **1.0.0+7** is signature-verified with the existing test certificate. Native isolated save v8 migration, transitions, background caching, rebirth and cold restarts pass; physical-device acceptance is pending. Public APK downloads stay disabled. Further live changes need separate approval. No Phase 13 implementation. [Phase 12 implementation and checks](docs/PHASE_12_IMPLEMENTATION_RESULTS.md).
 
+## Phase 12.5 - Studio UX and QoL, deployed 10 December 2026
+
+All owner-accepted Phase 12.5-F admin improvements are deployed in the verified **74-file HTTPS package**. [Results and deferred limitations](docs/PHASE_12_5F_IMPLEMENTATION_RESULTS.md), [PR #5](https://github.com/Jols-1/rareroll/pull/5). Fresh backups and exact integrity comparisons preserve draft 64, release 26, all 15 releases, unpublished owner edits, artwork and private runtime. Minimal authenticated desktop checks pass; existing verification is reused. Published upgrade replacement/retirement and complete historical provenance remain deferred, requiring separately authorized versioned contract/API work. No catalog publication, migration, Flutter change, APK build or Phase 13 implementation. Further live changes require explicit approval.
+
 ## Prioritized progression
 
 1. Phase 11: Prestige/Rebirth delivered and accepted on the owner's physical Android device.

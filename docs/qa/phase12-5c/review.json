@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "fixtureOnly": true,
+  "desktopOnly": true,
+  "passed": 96,
+  "failed": 0,
+  "routeLayouts": 12,
+  "findings": [],
+  "screenshots": [
+    {
+      "kind": "representative",
+      "path": "packs-desktop.png"
+    },
+    {
+      "kind": "representative",
+      "path": "pack-editor-desktop.png"
+    },
+    {
+      "kind": "representative",
+      "path": "upgrades-desktop.png"
+    }
+  ],
+  "widths": [
+    1600,
+    1280
+  ],
+  "saves": 8,
+  "inspectedViews": [
+    "packs",
+    "pack editor",
+    "worlds",
+    "stages",
+    "upgrades",
+    "rebirth"
+  ]
+}

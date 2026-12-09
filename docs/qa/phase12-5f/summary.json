@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "fixtureOnly": true,
+  "desktopOnly": true,
+  "passed": 46,
+  "failed": 0,
+  "routeLayouts": 4,
+  "findings": [],
+  "screenshots": [
+    {
+      "kind": "qol",
+      "path": ".tmp/studio-review/f-spawn-chances.png"
+    },
+    {
+      "kind": "qol",
+      "path": ".tmp/studio-review/f-published-upgrade.png"
+    },
+    {
+      "kind": "representative",
+      "path": ".tmp/studio-review/rarity-editor-desktop.png"
+    }
+  ],
+  "widths": [
+    1600,
+    1280
+  ],
+  "saves": 10
+}
