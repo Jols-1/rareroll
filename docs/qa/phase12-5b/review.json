@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "fixtureOnly": true,
+  "passed": 241,
+  "failed": 0,
+  "routeLayouts": 45,
+  "findings": [],
+  "screenshots": [
+    {
+      "kind": "representative",
+      "path": "stages-desktop.png"
+    },
+    {
+      "kind": "representative",
+      "path": "cards-mobile.png"
+    }
+  ],
+  "widths": [
+    1440,
+    820,
+    390
+  ],
+  "saves": 4,
+  "navigationSource": {
+    "groups": 3,
+    "desktopRoutes": 15,
+    "mobileRoutes": 15
+  }
+}

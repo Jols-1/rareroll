@@ -2,6 +2,10 @@
 
 Updated: 9 December 2026 (Asia/Singapore). Start here and in [the roadmap](DEVELOPMENT_ROADMAP.md). Historical plans do not authorize new work.
 
+## Phase 12.5 Studio UX — local only
+
+Branch `phase12-5-studio` starts from main `a3190f1`. Latest local work: [Phase 12.5D](docs/PHASE_12_5D_IMPLEMENTATION_RESULTS.md) adds focused record editors with retained context, shared async feedback/retry, published-baseline upgrade type guards (conservative fallback after rollback/50+ releases) and additive successors, visual rarity balancing and a batch Spawn Controller. Targeted JavaScript/PHP checks and isolated desktop/laptop workflows pass; representative screenshots were inspected. Current generated copy: **74 files**, verified. Manual Studio remains on http://127.0.0.1:8090/admin/ for owner acceptance. Reusable `admin/tests/studio-review.js` supports `about:blank#interactions` for desktop-only D workflows and targeted `only` checks. Prior [12.5](docs/PHASE_12_5_IMPLEMENTATION_RESULTS.md), [B](docs/PHASE_12_5B_IMPLEMENTATION_RESULTS.md) and [C](docs/PHASE_12_5C_IMPLEMENTATION_RESULTS.md) functionality and uncommitted work remain. No live changes, publication, migration, Flutter changes or APK builds. Owner review and separate live approval remain required. Phase 13 is not authorized.
+
 ## Phase 12 deployed, 9 December 2026
 
 Owner confirmed physical Android acceptance of Phase 11 APK **1.0.0+6**, satisfying the roadmap gate. Phase 12 is deployed from branch `phase12-worlds`, based on main merge `d5c3e05` ([PR #3](https://github.com/Jols-1/rareroll/pull/3)). Read [Phase 12 results](docs/PHASE_12_IMPLEMENTATION_RESULTS.md).

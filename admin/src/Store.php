@@ -13,7 +13,8 @@ final class Store
     {
         $row = $this->row();
         $data = Catalog::decode($row['draft']);
-        return ['catalog' => $data, 'revision' => $row['revision'], 'publishedRevision' => $row['published_revision'], 'publishedAt' => $row['published_at'], 'issues' => Catalog::errors($data, true)];
+        $published = $row['published'] === null ? null : Catalog::decode($row['published']);
+        return ['catalog' => $data, 'publishedUpgrades' => is_array($published['upgrades'] ?? null) ? $published['upgrades'] : null, 'revision' => $row['revision'], 'publishedRevision' => $row['published_revision'], 'publishedAt' => $row['published_at'], 'issues' => Catalog::errors($data, true)];
     }
 
     /** @param array<mixed, mixed> $data */
@@ -28,7 +29,8 @@ final class Store
             throw new LogicException('Another session changed this draft. Reload before editing again.');
         }
         $old = Catalog::decode($existing['draft']);
-        $compatibility = UpgradeRules::compatibility($data, $old);
+        $published = $existing['published'] === null ? null : Catalog::decode($existing['published']);
+        $compatibility = UpgradeRules::compatibility($data, $published);
         if ($compatibility !== []) throw new DomainException(implode("\n", $compatibility));
         $next = Catalog::decode(json_encode(StageRules::transport($data), JSON_THROW_ON_ERROR));
         foreach (['cards', 'packs', 'rarities'] as $collection) {
@@ -52,7 +54,7 @@ final class Store
                 throw new LogicException('Draft changed. Reload before publishing.');
             }
             $candidate=Catalog::decode($row['draft']);
-            $errors = [...Catalog::errors($candidate, true),...WorldRules::compatibility($candidate,$row['published']===null?null:Catalog::decode($row['published']))];
+            $errors = [...Catalog::errors($candidate, true),...UpgradeRules::compatibility($candidate,$row['published']===null?null:Catalog::decode($row['published'])),...WorldRules::compatibility($candidate,$row['published']===null?null:Catalog::decode($row['published']))];
             if ($errors !== []) {
                 throw new DomainException(implode("\n", $errors));
             }

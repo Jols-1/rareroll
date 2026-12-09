@@ -48,6 +48,10 @@ Owner accepted Phase 11 APK 1.0.0+6 on physical Android before implementation. B
 
 Owner-approved migration `20261208153723` and verified 59-file HTTPS website are deployed. Only additive worlds were published as release 26; draft 57 retains unpublished owner fields, and all 14 prior release records/artwork remain unchanged. Hosted validation, artwork, publication/rollback and protected API checks pass. Private APK **1.0.0+7** is signature-verified with the existing test certificate. Native isolated save v8 migration, transitions, background caching, rebirth and cold restarts pass; physical-device acceptance is pending. Public APK downloads stay disabled. Further live changes need separate approval. No Phase 13 implementation. [Phase 12 implementation and checks](docs/PHASE_12_IMPLEMENTATION_RESULTS.md).
 
+## Phase 12.5 - Studio UX and QoL, implemented locally
+
+From main `a3190f1`: bulk cards, atomic pack/pool creation, duplication, grouped navigation, structured progression editors, percentage inputs, economy scenarios and artwork reuse are implemented locally. [Phase 12.5D](docs/PHASE_12_5D_IMPLEMENTATION_RESULTS.md) adds focused record dialogs, retained editing context, consistent async feedback/retry, safe unpublished effect-type editing/published successors, reusable rarity balancing and a central batch Spawn Controller. Targeted desktop/laptop, JavaScript/PHP and static checks pass; generated **74-file** copy verified. Earlier [12.5](docs/PHASE_12_5_IMPLEMENTATION_RESULTS.md), [B](docs/PHASE_12_5B_IMPLEMENTATION_RESULTS.md), [C](docs/PHASE_12_5C_IMPLEMENTATION_RESULTS.md) work is preserved. Owner manual acceptance and separate live approval remain pending. No gameplay, live deployment or publication changes. Published-offer retirement requires separate contract/migration work; proper shared pack artwork stays deferred to Phase 13.
+
 ## Prioritized progression
 
 1. Phase 11: Prestige/Rebirth delivered and accepted on the owner's physical Android device.
