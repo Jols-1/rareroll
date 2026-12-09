@@ -1,6 +1,6 @@
 # Phase 12.5F — Final targeted QoL
 
-9 December 2026. Local only, following owner acceptance of the Phase 12.5E interface. Pre-edit checkpoint **`368a4d308b2a99baa34eb4795dd0e8493e341303`** preserves E and prior work. Ignored owner data and private configuration remain intact.
+Implemented 9 December 2026; owner-approved deployment verified 10 December 2026, following acceptance of the Phase 12.5E interface. Pre-edit checkpoint **`368a4d308b2a99baa34eb4795dd0e8493e341303`** preserves E and prior work. Ignored owner data and private configuration remain intact.
 
 ## Delivered
 
@@ -28,4 +28,14 @@ Required solution, outside this phase: a versioned active-offer/retirement contr
 
 The existing packager regenerated and verified **74 files**, including the previously outdated E changes, with `--https-host rareroll.rf.gd`. Manifest SHA-256: `e8406c4b75f40b71d3fd0ae838c8632a1512c364aceaa7f12c631a3419ab0ae1`. Private runtime files are preserved/excluded. No generated file was independently edited.
 
-Manual Studio runs at http://127.0.0.1:8090/admin/; the intercepted fixture server uses 8295. Owner F review remains pending. No deployment, publication, database migration, Flutter change, APK build, dependency, unrelated redesign or Phase 13 work.
+Owner accepted Phase 12.5-F and authorized deployment. No catalog publication, database migration, Flutter change, APK build, dependency, unrelated redesign or Phase 13 work.
+
+## Approved deployment ? 10 December 2026
+
+The complete Phase 12.5-F **74-file package is deployed to InfinityFree**. [Live integrity evidence](qa/phase12-5f/deployment.json): all hosted hashes match; all protected runtime/configuration hashes match the fresh private backup. Before/after Supabase snapshots are identical: **draft 64 / release 26 / 15 immutable releases**, with all owner fields, artwork records/bindings, functions and migration history preserved. No migrations or catalog writes were needed.
+
+Checksum-verified before/after hosting and database snapshots remain in ignored `.tmp/phase125-deployment/`. Hosting backup SHA-256 `0db71fd896f2f86888aa379bb66841d13e0aae3e648a1d532c522a34f57ae402`; unchanged catalog snapshot SHA-256 `ee2c563bf5bf709134ec025446a1dc8edb1133742a34c9ef6cef95f16c7513d1`. The pre-deployment host matched the trusted Phase 12 backup; its HTTPS rule explained the sole old Git-manifest difference.
+
+Minimal authenticated desktop smoke passed 11 UI checks plus catalog/session reads and a published-artwork checksum; zero browser errors. A separate anonymous context confirmed protected APIs return 401, private configuration/storage/source redirect to the host denial page, and public APK releases remain empty. InfinityFree redirects require its normal browser-cookie challenge; cookie-omitting fetches were not treated as authorization evidence. Existing tests/static/desktop evidence was reused. No mobile review, new screenshots, publication, rollback, save test or redundant audit.
+
+Bounded PR review found no material blocker. [PR #5](https://github.com/Jols-1/rareroll/pull/5) contains the complete delivery and restored operational handover/roadmap context. Published upgrade editing/retirement and complete historical provenance remain **deferred**, with the exact required contract/API work documented above.
