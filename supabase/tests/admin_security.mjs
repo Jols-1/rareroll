@@ -322,6 +322,39 @@ assert.deepEqual(delivered.prestige,prestigeFixture.prestige);delete delivered.p
 assert.deepEqual(delivered,deliveryBase.catalog);assert.deepEqual(retained,restoredOwner);
 assert.ok(deliveredVersion>deliveryBase.version);await db.exec('rollback');
 console.log('Additive prestige publication preserves owner unpublished draft edits atomically.');
+// Phase 12: optional worlds, all future stage intersections, immutable world-only artwork.
+await as('authenticated',id,'aal2');await db.exec('begin');
+const beforeWorlds=await sql('select public.rr_catalog_v1() as value');
+let worldRevision=(await sql('select public.rr_admin_draft() as value')).revision;
+const worldFixture=structuredClone(fixture);worldFixture.worlds=JSON.parse(readFileSync('test/features/pack_opening/world_contract_fixture.json','utf8'));
+const worldAsset='eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.png',worldHash='e'.repeat(64);
+await sql('select public.rr_admin_asset($1,$2,$3,$4) as value',[worldAsset,worldHash,100,'image/png']);
+await db.query("insert into storage.objects(bucket_id,name,metadata) values ('rr-art',$1,$2)",[worldAsset+'/'+worldHash,{size:100,mimetype:'image/png'}]);
+worldFixture.worlds.worlds[1].background='/art.php?id='+worldAsset;
+worldRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[worldRevision,worldFixture]);
+const worldVersion=await sql('select public.rr_admin_release($1,$2,null) as value',[beforeWorlds.version,worldRevision]);
+assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog.worlds,worldFixture.worlds);
+await as('anon');assert.equal((await sql('select public.rr_asset_v1($1) as value',[worldAsset])).sha256,worldHash);
+await as('authenticated',id,'aal2');
+for(const change of [
+ d=>{d.worlds.worlds[0].startStage=2;},d=>{d.worlds.worlds[1].id='workshop';},d=>{d.worlds.worlds[2].startStage=25;},d=>{d.worlds.worlds[0].eligiblePacks=['legendary'];},d=>{d.worlds.worlds[1].coins=0;},d=>{d.worlds.worlds[1].durability=101;},d=>{d.worlds.worlds[1].spawnWeights={missing:1};},d=>{d.worlds.worlds[1].background='https://evil.test/a.png';},d=>{d.worlds.worlds[1].privateToken='reject';},d=>{d.worlds.worlds.pop();},d=>{delete d.worlds;},
+ d=>{d.stages=JSON.parse(readFileSync('test/features/pack_opening/stage_contract_fixture.json','utf8'));d.stages.overrides=[{stage:26,eligiblePacks:['basic']}];d.worlds.worlds[1].eligiblePacks=['beginner'];},
+]){
+ const bad=structuredClone(worldFixture);change(bad);worldRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[worldRevision,bad]);
+ await db.exec('savepoint bad_world');await deny('select public.rr_admin_release($1,$2,null)','22023',[worldVersion,worldRevision]);await db.exec('rollback to bad_world');
+ assert.equal((await sql('select public.rr_catalog_v1() as value')).version,worldVersion);
+}
+const expanded=structuredClone(worldFixture);expanded.worlds.worlds.push({...expanded.worlds.worlds.at(-1),id:'fourth_world',startStage:100});
+worldRevision=await sql('select public.rr_admin_save($1,$2::jsonb) as value',[worldRevision,expanded]);
+const expandedVersion=await sql('select public.rr_admin_release($1,$2,null) as value',[worldVersion,worldRevision]);
+const earlierWorld=await sql('select public.rr_admin_release($1,null,$2) as value',[expandedVersion,worldVersion]);
+assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog.worlds,worldFixture.worlds);
+const worldRollback=await sql('select public.rr_admin_release($1,null,$2) as value',[earlierWorld,beforeWorlds.version]);
+assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog,beforeWorlds.catalog);
+await sql('select public.rr_admin_release($1,null,$2) as value',[worldRollback,worldVersion]);
+assert.deepEqual((await sql('select public.rr_catalog_v1() as value')).catalog.worlds,worldFixture.worlds);
+await db.exec('reset role');for(const role of ['anon','authenticated'])for(const fn of ['rareroll_private.validate_worlds(jsonb)','rareroll_private.world_compatibility(jsonb,jsonb)'])assert.equal((await db.query("select has_function_privilege($1,$2,'execute') as allowed",[role,fn])).rows[0].allowed,false);
+await db.exec('rollback');console.log('Phase 12 world validation, future pools, immutable IDs, world-only assets, history, rollback and private helper denial passed.');
 // An unexpectedly repurposed platform helper must stop the first migration.
 const incompatible=new PGlite();
 await incompatible.exec('create role anon; create role authenticated; create function public.rls_auto_enable() returns integer language sql as $$ select 1 $$;');

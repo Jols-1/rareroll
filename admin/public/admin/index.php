@@ -25,7 +25,7 @@ header('Cache-Control: no-store');
     <title>RareRoll — Studio</title>
     <link rel="icon" href="/admin/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/admin/assets/admin.css">
-    <script src="/admin/assets/app.js?v=phase11-1" type="module"></script>
+    <script src="/admin/assets/app.js?v=phase12-1" type="module"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -64,6 +64,7 @@ header('Cache-Control: no-store');
                 <a href="#packs" data-nav="packs">Pack spawning</a>
                 <a href="#stages" data-nav="stages">Stage Management</a>
                 <a href="#upgrades" data-nav="upgrades">Upgrade Management</a>
+                <a href="#worlds" data-nav="worlds">World Management</a>
                 <a href="#prestige" data-nav="prestige">Prestige Management</a>
                 <a href="#rarities" data-nav="rarities">Rarities</a>
                 <a href="#artwork" data-nav="artwork">Artwork library</a>
@@ -76,7 +77,7 @@ header('Cache-Control: no-store');
                 <a href="#status" data-nav="status">System status</a>
                 <a href="#planned" data-nav="planned">Planned systems</a>
             </nav>
-            <label class="mobile-navigation">Go to section<select id="mobile-navigation" aria-label="Admin section"><option value="dashboard">Overview</option><optgroup label="Game content"><option value="cards">Card library</option><option value="packs">Pack spawning</option><option value="stages">Stage Management</option><option value="upgrades">Upgrade Management</option><option value="prestige">Prestige Management</option><option value="rarities">Rarities</option><option value="artwork">Artwork library</option><option value="configuration">Game configuration</option><option value="economy">Economy insights</option></optgroup><optgroup label="Releases & operations"><option value="publish">Review & publish</option><option value="history">Version history</option><option value="releases">Android releases</option><option value="status">System status</option><option value="planned">Planned systems</option></optgroup></select></label>
+            <label class="mobile-navigation">Go to section<select id="mobile-navigation" aria-label="Admin section"><option value="dashboard">Overview</option><optgroup label="Game content"><option value="cards">Card library</option><option value="packs">Pack spawning</option><option value="stages">Stage Management</option><option value="upgrades">Upgrade Management</option><option value="worlds">World Management</option><option value="prestige">Prestige Management</option><option value="rarities">Rarities</option><option value="artwork">Artwork library</option><option value="configuration">Game configuration</option><option value="economy">Economy insights</option></optgroup><optgroup label="Releases & operations"><option value="publish">Review & publish</option><option value="history">Version history</option><option value="releases">Android releases</option><option value="status">System status</option><option value="planned">Planned systems</option></optgroup></select></label>
             <div class="sidebar-note"><span aria-hidden="true">◌</span><strong>Room to experiment.</strong><p>Changes stay in your draft until you publish them.</p></div>
             <div class="account"><span class="avatar" aria-hidden="true">A</span><div id="account-name">Administrator</div><button id="logout" aria-label="Sign out" title="Sign out">↪</button></div>
         </aside>

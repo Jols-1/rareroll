@@ -9,6 +9,7 @@ class PackDefinition {
     required this.tapsRequired,
     required this.rarityHint,
     this.available = true,
+    this.coinMultiplier = 1,
     this.spawnEnabled = true,
     this.configuredSpawnWeight,
     this.odds = const {
@@ -22,6 +23,7 @@ class PackDefinition {
        assert(minCards > 0 && maxCards >= minCards),
        assert(tapsRequired > 0);
 
+  final double coinMultiplier;
   final String id;
   final String name;
   final int price;

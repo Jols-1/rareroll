@@ -110,6 +110,9 @@ final class StageRules
      * @return array<mixed,mixed> */
     public static function transport(array $catalog): array
     {
+        if(is_array($catalog['worlds']??null)&&is_array($catalog['worlds']['worlds']??null)) {
+            foreach($catalog['worlds']['worlds'] as &$world)if(is_array($world)&&($world['spawnWeights']??null)===[])$world['spawnWeights']=new stdClass();unset($world);
+        }
         if (!is_array($catalog['stages'] ?? null)) return $catalog;
         $data = $catalog['stages'];
         if (($data['packUnlocks'] ?? null) === []) $data['packUnlocks'] = new stdClass();

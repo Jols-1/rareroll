@@ -10,6 +10,7 @@ import 'stage_config.dart';
 import 'upgrade_catalog.dart';
 import 'upgrade_progress.dart';
 import 'prestige_config.dart';
+import 'world_config.dart';
 
 /// Pure Dart gameplay rules, independent of widgets and animation timing.
 class PackGame {
@@ -23,6 +24,20 @@ class PackGame {
   final CardGenerator _generator;
   final GameCatalog catalog;
   RebirthProgress rebirths = const RebirthProgress();
+  int _worldStage = 1;
+  final Set<String> _worldDiscoveries = {};
+  WorldDefinition get currentWorld => catalog.worlds.at(_worldStage);
+  WorldDefinition? get nextWorld => catalog.worlds.next(_worldStage);
+  Set<String> get worldDiscoveries => Set.unmodifiable(_worldDiscoveries);
+  void _enterWorld() {
+    _worldStage = _stage;
+    _worldDiscoveries.addAll(
+      catalog.worlds.worlds
+          .where((w) => w.startStage <= _stage)
+          .map((w) => w.id),
+    );
+  }
+
   int get rebirthRequirement => catalog.prestige.requiredStage(rebirths.count);
   bool get canRebirth =>
       !_resolving &&
@@ -303,9 +318,10 @@ class PackGame {
     }
     _lastCompletedStage = _stage;
     if (_stage > _rewardedThrough) {
-      _lastMilestoneCoins = (stageValues.coins * (1 + rebirths.coins))
-          .floor()
-          .clamp(0, StageConfig.maxMoney);
+      _lastMilestoneCoins =
+          (stageValues.coins * currentWorld.coins * (1 + rebirths.coins))
+              .floor()
+              .clamp(0, StageConfig.maxMoney);
       _credit(_lastMilestoneCoins);
       for (final reward in stageValues.cards.entries) {
         _awardCard(reward.key, reward.value);
@@ -408,8 +424,10 @@ class PackGame {
   bool get canTap => !_resolving && !_openingPending && activePack != null;
 
   /// Sale value with Golden Dealer bonus.
-  int cardSaleValue(CardDefinition card) =>
-      (card.saleValue * (1 + _helpers.saleBonus + rebirths.coins))
+  int cardSaleValue(CardDefinition card, {double? worldCoins}) =>
+      (card.saleValue *
+              (worldCoins ?? currentWorld.coins) *
+              (1 + _helpers.saleBonus + rebirths.coins))
           .floor()
           .clamp(0, StageConfig.maxMoney);
 
@@ -450,9 +468,10 @@ class PackGame {
   /// One shared activation path: grandfathered paid FIFO first, free RNG second.
   bool ensurePack() {
     if (_resolving || _openingPending || _activePack != null) return false;
+    _enterWorld();
     _advanceQueue();
     if (_activePack == null) {
-      final pool = catalog.stages.pool(catalog.packs, _stage);
+      final pool = catalog.worlds.pool(catalog.packs, catalog.stages, _stage);
       if (pool.isEmpty) {
         throw const FormatException('Stage spawn pool unavailable.');
       }
@@ -461,11 +480,19 @@ class PackGame {
       for (final pack in pool) {
         roll -= pack.weight;
         if (roll < 0) {
-          _activePack = stageValues.scale(pack.pack);
+          _activePack = stageValues.scale(
+            pack.pack,
+            worldDurability: currentWorld.durability,
+            worldCoins: currentWorld.coins,
+          );
           break;
         }
       }
-      _activePack ??= stageValues.scale(pool.last.pack);
+      _activePack ??= stageValues.scale(
+        pool.last.pack,
+        worldDurability: currentWorld.durability,
+        worldCoins: currentWorld.coins,
+      );
       _progress = 0;
     }
     return true;
@@ -509,7 +536,10 @@ class PackGame {
       // Read permanent history before awarding this copy; register afterward.
       firstDiscoveries.add(!_discovered.contains(card.id));
       if (_autoSellEnabled) {
-        _lastAutoSale += cardSaleValue(card);
+        _lastAutoSale += cardSaleValue(
+          card,
+          worldCoins: _activePack!.coinMultiplier,
+        );
       } else {
         _awardCard(card.id, 1);
       }
@@ -579,6 +609,7 @@ class PackGame {
     loadFromJson({
       ...fresh,
       'rebirth': next.toJson(),
+      'worldDiscoveries': _worldDiscoveries.toList(),
       'packsOpened': _packsOpened,
       'discovered': _discovered.toList(),
       'helpers': {for (final id in _helpers.ownedHelperIds) id: 1},
@@ -602,6 +633,7 @@ class PackGame {
     return {
       'spawnLoop': 1,
       'rebirth': rebirths.toJson(),
+      'worldDiscoveries': _worldDiscoveries.toList(),
       'stage': _stage,
       'stageProgress': _stageProgress,
       'rewardedThroughStage': _rewardedThrough,
@@ -638,6 +670,7 @@ class PackGame {
                 'tapsRequired': _activePack!.tapsRequired,
                 'minCards': _activePack!.minCards,
                 'maxCards': _activePack!.maxCards,
+                'worldCoins': _activePack!.coinMultiplier,
               },
             },
       'purchaseQueue': queueList,
@@ -645,6 +678,14 @@ class PackGame {
   }
 
   void loadFromJson(Map<String, dynamic> data) {
+    final history = data['worldDiscoveries'] ?? <String>[];
+    if (history is! List ||
+        history.length > 4096 ||
+        history.any(
+          (id) => id is! String || !WorldConfig.idPattern.hasMatch(id),
+        )) {
+      throw const FormatException('Invalid world discoveries.');
+    }
     final savedRebirth = RebirthProgress.fromJson(data['rebirth']);
     // A changed or offline catalog must not silently delete paid player assets.
     // Reject before mutation; the view model preserves the original save.
@@ -675,6 +716,9 @@ class PackGame {
       }
     }
     rebirths = savedRebirth;
+    _worldDiscoveries
+      ..clear()
+      ..addAll(history.cast<String>());
     _coins = (data['coins'] as int? ?? catalog.startingCoins).clamp(
       0,
       StageConfig.maxMoney,
@@ -766,6 +810,7 @@ class PackGame {
       throw const FormatException('Invalid saved stage progress.');
     }
     _stage = stage;
+    _enterWorld();
     _stageProgress = progress;
     _rewardedThrough = rewarded;
     _stageContract = values;
@@ -796,6 +841,9 @@ class PackGame {
             throw const FormatException('Invalid frozen pack rules.');
           }
           _activePack = PackDefinition(
+            coinMultiplier: scaled['worldCoins'] == null
+                ? 1
+                : UpgradeCatalog.number(scaled['worldCoins'], .1, 100),
             id: original.id,
             name: original.name,
             price: original.price,

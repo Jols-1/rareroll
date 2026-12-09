@@ -1,0 +1,293 @@
+{
+  "phase": 12,
+  "date": "2026-12-09",
+  "branch": "phase12-worlds",
+  "base": "d5c3e05145915e38f3df3563623926f12a1a4c8b",
+  "ownerPhase11PhysicalAndroidAcceptance": true,
+  "localOnly": false,
+  "liveChanges": true,
+  "publicApkDistribution": false,
+  "apkBuilt": true,
+  "saveVersion": 8,
+  "worlds": [
+    {
+      "id": "workshop",
+      "stage": 1
+    },
+    {
+      "id": "enchanted_forest",
+      "stage": 25
+    },
+    {
+      "id": "crystal_cavern",
+      "stage": 50
+    }
+  ],
+  "provisionalDefaults": {
+    "durability": 1,
+    "coins": 1,
+    "background": null,
+    "eligiblePacks": "current catalog packs, intersected with stage eligibility",
+    "spawnWeights": "inherit positive stage weights"
+  },
+  "checks": {
+    "flutterTests": 215,
+    "worldWidgetCases": 3,
+    "dartAnalysis": "clean",
+    "phpTests": 54,
+    "phpAssertions": 175,
+    "phpStan": "level 9 clean",
+    "javascriptTests": 17,
+    "eslint": "clean",
+    "postgresVm": [
+      "platform helper",
+      "without platform helper"
+    ],
+    "phoneGame": {
+      "data": "isolated SharedPreferences Web fixture",
+      "widths": [
+        320,
+        390,
+        430
+      ],
+      "transitionToStage": 25,
+      "restoredWorld": "enchanted_forest",
+      "lifetimeWorlds": [
+        "workshop",
+        "enchanted_forest"
+      ],
+      "coinsPreserved": 456,
+      "helperLevelPreserved": 4,
+      "saveVersion": 8,
+      "offlineTapPersisted": true,
+      "announcement": "widget tested with normal/reduced motion and fixed pack anchor"
+    },
+    "phoneAdmin": {
+      "data": "mocked APIs",
+      "widths": [
+        320,
+        390,
+        430
+      ],
+      "creation": true,
+      "ordering": true,
+      "backgroundEditing": true,
+      "invalidThresholdsBlocked": true,
+      "unrelatedOwnerDraftPreserved": true,
+      "saveRequests": 1,
+      "pageErrors": 0
+    },
+    "simulator": {
+      "data": "local fixture catalog",
+      "stages": [
+        24,
+        25,
+        50
+      ],
+      "worlds": [
+        "workshop",
+        "enchanted_forest",
+        "crystal_cavern"
+      ],
+      "rebirths": 2,
+      "samples": 2
+    },
+    "packageFiles": 59,
+    "mysqlFixture": "installed binary, isolated loopback database; stopped and generated task data removed",
+    "review": {
+      "materialIssues": 0,
+      "changedPaths": 57,
+      "secretScannedFiles": 52,
+      "secretsFound": 0,
+      "privateArtifactsInChanges": 0,
+      "gitExclusionsVerified": 7,
+      "changedMarkdownLinks": 55,
+      "changedDartFormatting": "clean",
+      "deploymentPackageIntegrity": "verified",
+      "hotReload": "completed",
+      "taskPreviews": "closed after verification"
+    },
+    "live": {
+      "current": 26,
+      "draftRevision": 57,
+      "immutableReleases": 15,
+      "priorReleaseRecordsUnchanged": true,
+      "ownerDraftNonWorldFieldsUnchanged": true,
+      "publishedNonWorldFieldsUnchanged": true,
+      "artworkUnchanged": true,
+      "previousBindingsPreserved": true,
+      "worldPools": [
+        7,
+        7,
+        7
+      ],
+      "website": {
+        "codeFiles": 59,
+        "allDeployedHashesVerified": true,
+        "protectedRuntimeUnchanged": true,
+        "sha256": "5be411af0ed56ad5e80224d69401db889c5f342ce8e43cd48e5a71c3c9df8b8d"
+      },
+      "migration": {
+        "appliedSourceExact": true,
+        "functionChangesMatchReview": true,
+        "catalogDraftHistoryAssetsUnchangedBeforePublication": true,
+        "catalogBeforeSha256": "f592acfe60ed8a3ae4ac697c9cfd8be61610195baad8e854321c48b3293d4b06",
+        "catalogBeforePublicationSha256": "e7e54e1442ca57fcfd2e0a862f0e98decae4d046125ef9a0f844ca25110ff8b0"
+      },
+      "worldManagement": "hosted form and invalid threshold prevention verified",
+      "validationStatus": 422,
+      "stalePublishStatus": 409,
+      "staleRollbackStatus": 409,
+      "missingCsrfStatus": 403,
+      "anonymousCatalogStatus": 401,
+      "anonymousHistoryStatus": 401,
+      "publicApkReleaseCount": 0,
+      "artworkChecksumVerified": true,
+      "worldOnlyBindingAndPublishRollback": "passed in rolled-back transaction",
+      "privateHelpersAndTablesDenied": true
+    },
+    "native": {
+      "transition": {
+        "target": "reused Android 16 emulator",
+        "mode": "isolated native debug harness",
+        "firstRun": true,
+        "modeBefore": null,
+        "playerSaveWritten": false,
+        "playerSaveVersionBefore": 7,
+        "playerCloneVerified": true,
+        "playerCoins": 30,
+        "playerCards": 12,
+        "playerStage": 1,
+        "playerStageProgress": 2,
+        "liveCatalogVersion": 26,
+        "transitionVerified": true,
+        "passed": true,
+        "stage": 25,
+        "world": "enchanted_forest",
+        "coins": 123456,
+        "rebirth": {
+          "count": 1,
+          "coins": 0.05,
+          "taps": 0.05,
+          "special": 0.001
+        },
+        "discoveries": [
+          "workshop",
+          "enchanted_forest"
+        ],
+        "backgroundDiskChecksumVerified": true,
+        "saveVersion": 8,
+        "playerSaveHashUnchanged": true,
+        "catalogVersion": 26,
+        "backgroundReadRequests": 3
+      },
+      "rebirth": {
+        "target": "reused Android 16 emulator",
+        "mode": "isolated native debug harness",
+        "firstRun": false,
+        "modeBefore": "transitioned",
+        "playerSaveWritten": false,
+        "playerSaveVersionBefore": 7,
+        "playerCloneVerified": true,
+        "playerCoins": 30,
+        "playerCards": 12,
+        "playerStage": 1,
+        "playerStageProgress": 2,
+        "cacheOnlyStartup": true,
+        "transitionRestartVerified": true,
+        "rebirthVerified": true,
+        "duplicateRejected": true,
+        "passed": true,
+        "stage": 1,
+        "world": "workshop",
+        "coins": 3000,
+        "rebirth": {
+          "count": 2,
+          "coins": 0.1,
+          "taps": 0.1,
+          "special": 0.002
+        },
+        "discoveries": [
+          "workshop",
+          "enchanted_forest",
+          "crystal_cavern"
+        ],
+        "backgroundDiskChecksumVerified": true,
+        "saveVersion": 8,
+        "playerSaveHashUnchanged": true,
+        "catalogVersion": 26,
+        "backgroundReadRequests": 0
+      },
+      "restart": {
+        "target": "reused Android 16 emulator",
+        "mode": "isolated native debug harness",
+        "firstRun": false,
+        "modeBefore": "reborn",
+        "playerSaveWritten": false,
+        "playerSaveVersionBefore": 7,
+        "playerCloneVerified": true,
+        "playerCoins": 30,
+        "playerCards": 12,
+        "playerStage": 1,
+        "playerStageProgress": 2,
+        "cacheOnlyStartup": true,
+        "rebirthRestartVerified": true,
+        "passed": true,
+        "stage": 1,
+        "world": "workshop",
+        "coins": 3000,
+        "rebirth": {
+          "count": 2,
+          "coins": 0.1,
+          "taps": 0.1,
+          "special": 0.002
+        },
+        "discoveries": [
+          "workshop",
+          "enchanted_forest",
+          "crystal_cavern"
+        ],
+        "backgroundDiskChecksumVerified": true,
+        "saveVersion": 8,
+        "playerSaveHashUnchanged": true,
+        "catalogVersion": 26,
+        "backgroundReadRequests": 0
+      },
+      "isolatedFixtureCleanup": true,
+      "privatePlayerBackupVerified": true,
+      "releaseVersion": "1.0.0+7",
+      "certificate": "matches existing test certificate and accepted Phase 11 APK",
+      "releaseRestoredPlayer": {
+        "coins": 30,
+        "cards": 12,
+        "stage": 1,
+        "stageProgress": 2
+      },
+      "physicalDeviceAcceptance": "pending",
+      "releaseSaveAndColdRestartVerified": true,
+      "releasePreferencesRetained": {
+        "reducedMotion": false,
+        "vibration": false,
+        "musicVolume": 0.35,
+        "effectsVolume": 0.65
+      }
+    }
+  },
+  "artifacts": {
+    "migration": "supabase/migrations/20261208153723_rareroll_worlds.sql",
+    "migrationSha256": "33c530e82e5d50992c7dc88509c656c22f7f8156cef6e6ef1bf20bc392b69de2",
+    "websiteZip": ".tmp/phase12/admin-release.zip",
+    "websiteZipSha256": "2004c1ae14d3ca3c27da69f50adfe3aef26a42cdc6239c360402c36dc86effe3",
+    "config": ".tmp/phase12-deployment/worlds-addition.json",
+    "apk": ".tmp/phase12-private-apk/rareroll-phase12-1.0.0+7.apk",
+    "apkBytes": 66052620,
+    "apkSha256": "b49f4352ff2d85ce6a5b23e3eb9993ab2789ee9bb81631a76d94eb7676eb4d7a",
+    "finalPrivateBackupSha256": "9bbfc9d644916323440d8b12d5aaf979e6ebb3cc103c7e0b18b1b9436babacde"
+  },
+  "limits": [
+    "Phase 12 owner physical Android acceptance pending; native functional checks used Android 16 emulator",
+    "No performance or power-loss durability claim",
+    "Native QA background used a local catalog derived from live release 26 and an already-published image; no live background edits",
+    "Phone Web hot restart logged the existing disposed EngineFlutterView debug assertion; full reload and offline gameplay passed"
+  ]
+}

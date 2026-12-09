@@ -153,6 +153,9 @@ Map<String, Object?> simulateStage(
   final seconds = (work + reveal) / samples;
   return {
     'stage': stage,
+    'world': catalog.worlds.at(stage).id,
+    'worldDurability': catalog.worlds.at(stage).durability,
+    'worldCoins': catalog.worlds.at(stage).coins,
     'samples': samples,
     'rebirths': rebirths,
     'packsRequired': required,

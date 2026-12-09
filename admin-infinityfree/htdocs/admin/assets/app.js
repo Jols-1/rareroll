@@ -1,7 +1,9 @@
+import {mountWorldEditor} from './world-editor.mjs';
+import {worldAt,worldDefaults} from './worlds.mjs';
 import {mountPrestigeEditor,prestigeDefaults,prestigeScenario} from './prestige.mjs';
 import {upgradeDefaults,upgradeTotals,upgradeOpeningSeconds} from './upgrades.mjs';
 import {mountUpgradeEditor} from './upgrade-editor.mjs';
-import {stageDefaults,stagePreview} from './stages.mjs';
+import {stageDefaults,stagePreview} from './stages.mjs?phase12-1';
 import {mountStageEditor} from './stage-editor.mjs';
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -113,7 +115,7 @@ function pageHead(kicker, title, description, action = '') {
 function render() {
     if (!state || $('#shell').hidden) return;
     const route = location.hash.slice(1) || 'dashboard';
-    const names = { prestige:'Prestige Management', upgrades:'Upgrade Management', stages: 'Stage Management', dashboard: 'Dashboard', economy: 'Economy insights', artwork: 'Artwork library', configuration: 'Game configuration', history: 'Version history', releases: 'Game releases', status: 'System status', planned: 'Planned systems', cards: 'Card library', packs: 'Pack spawning', rarities: 'Rarities', publish: 'Publish' };
+    const names = { worlds:'World Management', prestige:'Prestige Management', upgrades:'Upgrade Management', stages: 'Stage Management', dashboard: 'Dashboard', economy: 'Economy insights', artwork: 'Artwork library', configuration: 'Game configuration', history: 'Version history', releases: 'Game releases', status: 'System status', planned: 'Planned systems', cards: 'Card library', packs: 'Pack spawning', rarities: 'Rarities', publish: 'Publish' };
     const page = state.needsImport ? 'publish' : (Object.hasOwn(names, route) ? route : 'cards');
     $('#breadcrumb').textContent = names[page];
     $('#mobile-navigation').value = page;
@@ -125,7 +127,7 @@ function render() {
     $('#nav-card-count').textContent = (state.catalog?.cards.length ?? 0);
     $('#draft-status').textContent = state.publishedRevision === state.revision ? 'Published' : 'Unpublished draft';
     $('#revision-label').textContent = `Draft v${state.revision}`;
-    ({ prestige:renderPrestige, upgrades:renderUpgrades, stages: renderStages, dashboard: renderDashboard, economy: renderEconomy, artwork: renderArtwork, configuration: renderConfiguration, history: renderHistory, releases: renderReleases, status: renderStatus, planned: renderPlanned, cards: renderCards, packs: renderPacks, rarities: renderRarities, publish: renderPublish })[page]();
+    ({ worlds:renderWorlds, prestige:renderPrestige, upgrades:renderUpgrades, stages: renderStages, dashboard: renderDashboard, economy: renderEconomy, artwork: renderArtwork, configuration: renderConfiguration, history: renderHistory, releases: renderReleases, status: renderStatus, planned: renderPlanned, cards: renderCards, packs: renderPacks, rarities: renderRarities, publish: renderPublish })[page]();
 }
 
 function renderCards() {
@@ -518,12 +520,17 @@ function renderDashboard() {
 
 function renderArtwork() {
     const assets = new Map();
-    state.catalog.cards.forEach(card => {
-        const entry = assets.get(card.art) ?? {art: card.art, cards: []};
-        entry.cards.push(card); assets.set(card.art, entry);
-    });
-    $('#page').innerHTML = pageHead('IMMUTABLE ASSETS', 'Artwork library', `${assets.size} referenced assets. Upload replacements through a card editor; released bytes are preserved.`) +
-        `<div class="card-grid">${[...assets.values()].map(asset => `<article class="panel asset-panel"><img src="${esc(asset.art)}" alt="${esc(asset.cards[0].name)} artwork" loading="lazy" width="160" height="160"><h2>${esc(asset.cards[0].name)}</h2><p>${asset.cards.length} card reference${asset.cards.length === 1 ? '' : 's'}</p><code>${esc(asset.art)}</code><button class="button" data-action="edit-card" data-id="${esc(asset.cards[0].id)}">Manage artwork</button></article>`).join('')}</div>`;
+    const add = (art, record, type) => {
+        const entry = assets.get(art) ?? {art, cards: [], worlds: []};
+        entry[type].push(record); assets.set(art, entry);
+    };
+    state.catalog.cards.forEach(card => add(card.art, card, 'cards'));
+    (state.catalog.worlds?.worlds ?? []).filter(world => world.background).forEach(world => add(world.background, world, 'worlds'));
+    $('#page').innerHTML = pageHead('IMMUTABLE ASSETS', 'Artwork library', `${assets.size} referenced assets. Manage card or world references; released bytes are preserved.`) +
+        `<div class="card-grid">${[...assets.values()].map(asset => {
+            const name = asset.cards[0]?.name ?? asset.worlds[0].name;
+            return `<article class="panel asset-panel"><img src="${esc(asset.art)}" alt="${esc(name)} artwork" loading="lazy" width="160" height="160"><h2>${esc(name)}</h2><p>${asset.cards.length} card references / ${asset.worlds.length} world references</p><code>${esc(asset.art)}</code>${asset.cards.length ? `<button class="button" data-action="edit-card" data-id="${esc(asset.cards[0].id)}">Manage artwork</button>` : '<a class="button" href="#worlds">Manage world artwork</a>'}</article>`;
+        }).join('')}</div>`;
 }
 
 function renderConfiguration() {
@@ -547,7 +554,7 @@ function renderHistory() {
 }
 
 function renderEconomy() {
-    const report = stagePreview(state.catalog,state.catalog.stages??stageDefaults(state.catalog),economyStage);
+    const report = stagePreview(state.catalog,state.catalog.stages??stageDefaults(state.catalog),economyStage,worldAt(state.catalog.worlds??worldDefaults(state.catalog),economyStage));
     const metric = value => value === null ? 'Invalid pool' : number(value);
     const upgradeConfig=state.catalog.upgrades??upgradeDefaults(),powers=upgradeTotals(upgradeConfig,economyUpgradeLevels);
     const earned=prestigeScenario(state.catalog.prestige??prestigeDefaults(),economyRebirths);
@@ -573,7 +580,6 @@ function renderPlanned() {
         ['Upgrade milestones', 'Future milestones and automatic purchasing remain deferred. Upgrade shops are managed in Upgrade Management.'],
         ['Card Mastery', 'Stable card IDs, mastery thresholds, duplicate requirements and permanent bonuses.'],
         ['Permanent Special Cards', 'Separate collectible category, drop pools, stacking limits and bonus definitions.'],
-        ['Worlds & Boss Packs', 'World destinations and boss encounters follow Prestige; no new currency is implemented.'],
         ['Boosters & consumables', 'Duration, stacking, inventory, expiry and offline-clock behavior.'],
         ['Quests, achievements & contracts', 'Objective IDs, counters, reward claims and versioned completion state.'],
         ['Events', 'UTC availability windows, audience rules and fallback when offline.'],
@@ -652,4 +658,9 @@ function renderPrestige(){
   try{state=await request('save',{catalog:{...structuredClone(state.catalog),prestige},revision:state.revision});dirty=false;render();toast('Prestige saved to draft. Review before publishing.');}
   finally{busy=false;}
  }});
+}
+
+function renderWorlds(){
+ $('#page').innerHTML=pageHead('LINEAR PROGRESSION','World Management','Global stages, eligible packs and world scenery.')+'<div id="worlds-root"></div>';
+ mountWorldEditor($('#worlds-root'),state.catalog,{dirty:()=>{dirty=true;},save:async worlds=>{if(busy)return;busy=true;try{state=await request('save',{catalog:{...structuredClone(state.catalog),worlds},revision:state.revision});dirty=false;render();toast('Worlds saved to draft. Review before publishing.');}finally{busy=false;}},upload:async file=>{if(file.size>5*1024*1024)throw Error('Artwork must be at most 5 MB.');const body=new FormData();body.append('art',file);const response=await fetch('/upload.php',{method:'POST',headers:{'X-CSRF-Token':session.csrf},body});const result=await response.json();if(!response.ok)throw Error(result.error??'Upload failed.');return result.art;}});
 }

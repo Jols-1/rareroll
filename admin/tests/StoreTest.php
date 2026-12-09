@@ -38,6 +38,16 @@ final class StoreTest extends TestCase
         self::assertSame('Pocket Sprout', $published['cards'][0]['name']);
     }
 
+    public function testWorldPublicationKeepsPublishedIdsAndPreviousReleaseOnFailure(): void
+    {
+        $catalog=Catalog::seed();$catalog['worlds']=json_decode(file_get_contents(dirname(__DIR__,2).'/test/features/pack_opening/world_contract_fixture.json'),true,64,JSON_THROW_ON_ERROR);
+        $this->store->save($catalog,1);$this->store->publish(2);
+        array_pop($catalog['worlds']['worlds']);$this->store->save($catalog,2);
+        try {$this->store->publish(3);self::fail('Published world removed.');}
+        catch(DomainException $e){self::assertStringContainsString('Published world IDs',$e->getMessage());}
+        self::assertSame(2,$this->store->read()['publishedRevision']);
+    }
+
     public function testStaleSaveCannotOverwrite(): void
     {
         $this->store->save(Catalog::seed(), 1);

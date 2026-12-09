@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../models/world_config.dart';
 
 import '../../../../core/theme/game_tokens.dart';
 
@@ -21,8 +24,10 @@ class GameScene extends StatelessWidget {
     required this.location,
     required this.child,
     this.showTableDepth = false,
+    this.world,
   });
   final GameLocation location;
+  final WorldDefinition? world;
   final Widget child;
   final bool showTableDepth;
   @override
@@ -44,6 +49,26 @@ class GameScene extends StatelessWidget {
           ),
         ),
       ),
+      if (world?.imageBytes != null || world?.assetPath != null)
+        Positioned.fill(
+          child: IgnorePointer(
+            child: ExcludeSemantics(
+              child: RepaintBoundary(
+                child: Opacity(
+                  opacity: .18,
+                  child: world!.imageBytes != null
+                      ? Image.memory(
+                          world!.imageBytes!,
+                          fit: BoxFit.cover,
+                          gaplessPlayback: true,
+                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        )
+                      : SvgPicture.asset(world!.assetPath!, fit: BoxFit.cover),
+                ),
+              ),
+            ),
+          ),
+        ),
       child,
     ],
   );

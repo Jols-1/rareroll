@@ -102,3 +102,9 @@ Additional checks: `node --test admin/tests/economy.test.mjs` and `playwright-cl
 ## Phase 11 Prestige Management (deployed)
 
 Prestige Management edits the optional `prestige` catalog field through existing shared-draft revision/CSRF controls. Requirements, future coin/manual bonuses and acquisition increment/cap are configurable; already earned bonuses stay in player saves. Read [Phase 11 results](../docs/PHASE_11_IMPLEMENTATION_RESULTS.md) for the approved migration, verified 56-file deployment and release 22 / draft 55. Unpublished owner edits remain in the draft; do not publish them incidentally. Public APK distribution stays disabled. Local mock UI: `admin/tests/phase11-ui.js` on loopback PHP 8261.
+
+## Phase 12 World Management (deployed)
+
+World Management edits optional V1 `worlds` through the same shared draft, CSRF, revision and publication boundaries. Stable IDs, ordering from Stage 1, descriptions, pools/weights, artwork uploads and multipliers are validated at every future stage-pool boundary. New publication retains published world IDs; historical rollback is allowed. World-only backgrounds use the immutable asset binding and native offline cache. The economy scenario includes world scaling once.
+
+Local mocked phone UI: `admin/tests/phase12-ui.js` on loopback PHP 8282. The verified 59-file HTTPS package is deployed. Release 26 contains only additive worlds; draft 57 retains all unpublished owner fields. See [Phase 12 results](../docs/PHASE_12_IMPLEMENTATION_RESULTS.md). Public downloads remain disabled; publishing must preserve unrelated unpublished owner edits.

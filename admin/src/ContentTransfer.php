@@ -13,6 +13,7 @@ final class ContentTransfer
     {
         if ($next === null) return ['No draft imported.'];
         $changes = [];
+        if (($old['worlds']??null)!=($next['worlds']??null)) $changes[]='World thresholds, pools, artwork or multipliers changed.';
         if (($old['prestige'] ?? null) != ($next['prestige'] ?? null)) $changes[] = 'Prestige requirements and future rewards changed; earned bonuses remain.';
         if (($old['stages'] ?? null) != ($next['stages'] ?? null)) $changes[] = 'Stage progression rules changed.';
         if (($old['upgrades'] ?? null) != ($next['upgrades'] ?? null)) $changes[] = 'Upgrade shop rules changed; unlocked offers retain their saved contracts.';

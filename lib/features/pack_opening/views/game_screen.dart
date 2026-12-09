@@ -34,6 +34,28 @@ class _GameScreenState extends State<GameScreen>
   Ticker createTicker(TickerCallback onTick) =>
       Ticker(onTick, debugLabel: 'RareRoll foreground automation');
   int _tabIndex = 0;
+  String? _worldId;
+  void _worldChanged() {
+    final id = widget.viewModel.currentWorld.id;
+    if (id == _worldId) return;
+    _worldId = id;
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Entered ${widget.viewModel.currentWorld.name}'),
+        duration: const Duration(seconds: 3),
+        persist: false,
+        backgroundColor: GameTokens.hud,
+      ),
+      snackBarAnimationStyle: widget.viewModel.reducedMotion
+          ? AnimationStyle.noAnimation
+          : const AnimationStyle(
+              duration: Duration(milliseconds: 250),
+              reverseDuration: Duration(milliseconds: 250),
+            ),
+    );
+  }
+
   static const _labels = ['Packs', 'Upgrades', 'Collection', 'Special Cards'];
   static const _locations = [
     GameLocation.table,
@@ -45,6 +67,8 @@ class _GameScreenState extends State<GameScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _worldId = widget.viewModel.currentWorld.id;
+    widget.viewModel.addListener(_worldChanged);
     widget.viewModel.setAutomationSuspended(false);
     widget.viewModel.startAutoTicker(this);
   }
@@ -56,6 +80,7 @@ class _GameScreenState extends State<GameScreen>
 
   @override
   void dispose() {
+    widget.viewModel.removeListener(_worldChanged);
     WidgetsBinding.instance.removeObserver(this);
     widget.viewModel.stopAutoTicker();
     widget.viewModel.forceSave();
@@ -64,9 +89,14 @@ class _GameScreenState extends State<GameScreen>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: GameScene(
-      location: _locations[_tabIndex],
-      showTableDepth: true,
+    body: ListenableBuilder(
+      listenable: widget.viewModel,
+      builder: (context, child) => GameScene(
+        location: _locations[_tabIndex],
+        showTableDepth: true,
+        world: widget.viewModel.currentWorld,
+        child: child!,
+      ),
       child: SafeArea(
         child: Column(
           children: [

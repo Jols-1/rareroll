@@ -9,7 +9,7 @@ class SaveRepository {
   final SharedPreferencesAsync _prefs;
 
   static const _key = 'rareroll_save';
-  static const currentSaveVersion = 7;
+  static const currentSaveVersion = 8;
 
   Future<Map<String, dynamic>?> load() async {
     final raw = await _prefs.getString(_key);
@@ -71,6 +71,10 @@ class SaveRepository {
     if (version < 7) {
       data.remove('rebirth');
       data['saveVersion'] = 7;
+    }
+    if (version < 8) {
+      data.remove('worldDiscoveries');
+      data['saveVersion'] = 8;
     }
     return data;
   }

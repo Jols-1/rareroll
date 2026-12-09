@@ -42,11 +42,18 @@ Finalization: reviewed maintenance commit/push authorized on the existing featur
 
 From main `6abc253`, branch `phase11-rebirth`. Save v7 adds an earned-bonus ledger and an atomic, persisted rebirth transaction. Rebirth resets run progression, ordinary inventory, upgrades/automation and pack state while retaining lifetime history, preferences and permanent Special/Helper ownership at Level 1. Provisional requirements are Stage 50 + 25 per prior rebirth; rewards are additive +5% income/+5% manual power and configurable acquisition chance. CMS Prestige Management, optional catalog rules, offline synchronization and economy previews are implemented. Owner-approved migration `20261208115019` and verified 56-file HTTPS package are live. Only prestige was added to published release 19, producing release 22; draft 55 retains the owner's unpublished edits. All 13 earlier releases, artwork and private runtime are unchanged. Private Android 1.0.0+6 is built with the existing test certificate; public downloads stay disabled. [Implementation and delivery verification](docs/PHASE_11_IMPLEMENTATION_RESULTS.md).
 
+## Phase 12 - Linear Worlds, deployed 9 December 2026
+
+Owner accepted Phase 11 APK 1.0.0+6 on physical Android before implementation. Branch `phase12-worlds` starts from main `d5c3e05`. Workshop (1), Enchanted Forest (25) and Crystal Cavern (50) follow continuous global stages. Configurable pools, weights, backgrounds and multipliers reuse existing stage, artwork, catalog and economy systems. Save v8 retains lifetime world discoveries; rebirth returns to the first world and retains earned bonuses. Opening/paid contracts and frozen shops remain protected.
+
+Owner-approved migration `20261208153723` and verified 59-file HTTPS website are deployed. Only additive worlds were published as release 26; draft 57 retains unpublished owner fields, and all 14 prior release records/artwork remain unchanged. Hosted validation, artwork, publication/rollback and protected API checks pass. Private APK **1.0.0+7** is signature-verified with the existing test certificate. Native isolated save v8 migration, transitions, background caching, rebirth and cold restarts pass; physical-device acceptance is pending. Public APK downloads stay disabled. Further live changes need separate approval. No Phase 13 implementation. [Phase 12 implementation and checks](docs/PHASE_12_IMPLEMENTATION_RESULTS.md).
+
 ## Prioritized progression
 
-1. Phase 11: Prestige/Rebirth delivered; complete owner device acceptance before any next phase.
-2. Phase 12: Worlds (planning priority only; implementation not authorized).
-3. Phase 13: Boss Packs.
-4. Phase 14: Advanced offline progression.
+1. Phase 11: Prestige/Rebirth delivered and accepted on the owner's physical Android device.
+2. Phase 12: Linear Worlds deployed; private APK 1.0.0+7 awaits owner physical-device acceptance.
+3. Phase 13: Enemy Types and Boss Packs, subject to separate authorization.
+4. Phase 13.5: Power Progression and Economy Tuning, after Phase 13.
+5. Phase 14: Advanced offline progression.
 
-Card Mastery and individual card economic effects are deferred. No secondary currencies, prestige skill trees or new character artwork are included. Values remain provisional; comprehensive balancing remains Phase 19. Do not proceed to Phase 12.
+Card Mastery and individual card economic effects are deferred. No secondary currencies, prestige skill trees or new character artwork are included. Values remain provisional; comprehensive balancing remains Phase 19. Do not proceed to Phase 13.
