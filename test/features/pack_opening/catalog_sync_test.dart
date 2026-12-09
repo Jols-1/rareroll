@@ -201,6 +201,51 @@ void main() {
     'mime': 'image/png',
   };
 
+  test(
+    'world-only background is verified, cached and restored offline',
+    () async {
+      final storage = MemoryCatalogStorage();
+      var online = true, downloads = 0;
+      final document = release();
+      final worlds = jsonDecode(
+        File('test/features/pack_opening/world_contract_fixture.json')
+            .readAsStringSync(),
+      ) as Map<String, dynamic>;
+      worlds['worlds'][1]['background'] = '/art.php?id=$imageId';
+      document['catalog']['worlds'] = worlds;
+      final repo = CatalogRepository(
+        storage: storage,
+        client: MockClient((request) async {
+          if (!online) throw const SocketException('offline');
+          if (request.url.path.endsWith('rr_catalog_v1')) {
+            return jsonResponse(document);
+          }
+          if (request.url.path.endsWith('rr_asset_v1')) {
+            return jsonResponse(imageMetadata);
+          }
+          downloads++;
+          return http.Response.bytes(
+            png,
+            200,
+            headers: {'content-type': 'image/png'},
+          );
+        }),
+      );
+      addTearDown(repo.close);
+      final loaded = await repo.synchronize();
+      expect(loaded.catalog.worlds.at(25).imageBytes, png);
+      expect(loaded.catalog.cards.every((c) => c.imageBytes == null), true);
+      online = false;
+      final cached = await repo.cached(reference: loaded.reference);
+      expect(cached!.catalog.worlds.at(25).imageBytes, png);
+      expect(downloads, 1);
+      storage.data['asset-$imageHash'] = Uint8List.fromList([1, 2]);
+      await expectLater(
+        repo.cached(reference: loaded.reference),
+        throwsFormatException,
+      );
+    },
+  );
   test('published artwork resolves directly, verifies and reopens without network access', () async {
     final storage = MemoryCatalogStorage();
     var online = true;

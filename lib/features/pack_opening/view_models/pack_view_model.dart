@@ -11,6 +11,7 @@ import '../models/pack_definition.dart';
 import '../models/upgrade_catalog.dart';
 import '../models/upgrade_progress.dart';
 import '../models/prestige_config.dart';
+import '../models/world_config.dart';
 import '../services/catalog_repository.dart';
 import '../services/save_repository.dart';
 
@@ -627,6 +628,9 @@ class PackViewModel extends ChangeNotifier {
     super.dispose();
   }
 
+  WorldDefinition get currentWorld => _game.currentWorld;
+  WorldDefinition? get nextWorld => _game.nextWorld;
+  Set<String> get worldDiscoveries => _game.worldDiscoveries;
   int get stage => _game.stage;
   List<UpgradeShop> get upgradeShops => _game.upgrades.shops;
   List<UpgradeShop> get lockedUpgradeShops => _game.upgrades.lockedShops;

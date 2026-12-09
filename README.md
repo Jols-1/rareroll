@@ -1,14 +1,14 @@
 # RareRoll
 
-Portrait-first Flutter idle collectible-card game, Android first with practical iOS compatibility. Start with [the handover](HANDOVER.md), [roadmap](DEVELOPMENT_ROADMAP.md) and [project guidance](AGENTS.md). Phase 11 rebirth is deployed (catalog release 22 / draft 55); public APK downloads remain disabled.
+Portrait-first Flutter idle collectible-card game, Android first with practical iOS compatibility. Start with [the handover](HANDOVER.md), [roadmap](DEVELOPMENT_ROADMAP.md) and [project guidance](AGENTS.md). [Phase 12 linear worlds](docs/PHASE_12_IMPLEMENTATION_RESULTS.md) and Phase 11 rebirth are deployed (catalog release 26 / draft 57); private Android APK 1.0.0+7 uses save v8. Public APK downloads remain disabled.
 
 ## Play and compatibility
 
 Tap packs or the bottom Tap Bar to reveal collectible cards. Free packs spawn using published weights; stage progression changes eligible packs and rewards. Sell ordinary cards, collect persistent Helper buffs and buy configurable upgrades. Auto-Sell and independent Auto Tappers run in the foreground. Closed-app time is not simulated.
 
-Save **v7** adds an earned rebirth-bonus ledger and retains historical paid-pack FIFO/progress, cards, discoveries, helpers, upgrades and preferences. Rewards commit once. Unlocked shop offers keep their original contract; CMS edits apply to future unlocks. Missing historical catalogs or unreadable/newer saves pause writing without overwriting player data. Private Phase 11 Android APK 1.0.0+6 uses v7; the preserved Phase 10 APK uses v6.
+Local save **v8** retains lifetime world discoveries and the earned rebirth-bonus ledger alongside historical paid-pack FIFO/progress, cards, discoveries, helpers, upgrades and preferences. Rewards commit once. Unlocked shop offers keep their original contract; CMS edits apply to future unlocks. Missing historical catalogs or unreadable/newer saves pause writing without overwriting player data. Private Phase 11 Android APK 1.0.0+6 uses v7; the preserved Phase 10 APK uses v6.
 
-[Phase 11 rebirth](docs/PHASE_11_IMPLEMENTATION_RESULTS.md) resets run progress after confirmation at Stage 50, then 25 additional stages per prior rebirth. It preserves lifetime discoveries/statistics, preferences and Special Card ownership at Level 1, awarding additive permanent bonuses. Worlds, Boss Packs and advanced offline progression follow in the roadmap; Phase 12 is not started.
+[Phase 11 rebirth](docs/PHASE_11_IMPLEMENTATION_RESULTS.md) resets run progress after confirmation at Stage 50, then 25 additional stages per prior rebirth. It preserves lifetime discoveries/statistics, preferences and Special Card ownership at Level 1, awarding additive permanent bonuses. Linear worlds advance at Stages 1/25/50. Enemy Types and Boss Packs, Power Progression and Economy Tuning, and advanced offline progression follow in the roadmap; Phase 13 is not started.
 
 The game restores locally and synchronizes published catalogs/artwork directly from Supabase HTTPS. Verified native caches support offline play. Published IDs, migrations, old save formats and regression tests remain protected.
 

@@ -378,13 +378,20 @@ class StageValues {
       cards: Map.unmodifiable(cards),
     );
   }
-  PackDefinition scale(PackDefinition pack) => PackDefinition(
+  PackDefinition scale(
+    PackDefinition pack, {
+    double worldDurability = 1,
+    double worldCoins = 1,
+  }) => PackDefinition(
+    coinMultiplier: worldCoins,
     id: pack.id,
     name: pack.name,
     price: pack.price,
     minCards: (pack.minCards * rewards + 1e-9).floor().clamp(1, 100),
     maxCards: (pack.maxCards * rewards + 1e-9).floor().clamp(1, 100),
-    tapsRequired: (pack.tapsRequired * durability).ceil().clamp(1, 1000000000),
+    tapsRequired: (pack.tapsRequired * durability * worldDurability)
+        .ceil()
+        .clamp(1, 1000000000),
     rarityHint: pack.rarityHint,
     available: pack.available,
     spawnEnabled: pack.spawnEnabled,

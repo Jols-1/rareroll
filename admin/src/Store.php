@@ -51,7 +51,8 @@ final class Store
             if ($row['revision'] !== $revision) {
                 throw new LogicException('Draft changed. Reload before publishing.');
             }
-            $errors = Catalog::errors(Catalog::decode($row['draft']), true);
+            $candidate=Catalog::decode($row['draft']);
+            $errors = [...Catalog::errors($candidate, true),...WorldRules::compatibility($candidate,$row['published']===null?null:Catalog::decode($row['published']))];
             if ($errors !== []) {
                 throw new DomainException(implode("\n", $errors));
             }

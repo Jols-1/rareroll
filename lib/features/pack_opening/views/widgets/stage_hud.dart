@@ -15,9 +15,13 @@ class StageHud extends StatelessWidget {
     builder: (context) {
       final vm = viewModel;
       final milestone = vm.nextMilestone;
+      final nextWorld = vm.nextWorld;
+      final worldRequirement = nextWorld == null
+          ? 'Final world.'
+          : 'Next world at Stage ${nextWorld.startStage}.';
       return Semantics(
         label:
-            'Stage ${vm.stage}, ${vm.stageProgress} of ${vm.stageRequired} packs completed. ${milestone == null ? 'All configured milestones completed.' : 'Next milestone: complete Stage $milestone.'}',
+            '${vm.currentWorld.name}. Stage ${vm.stage}, ${vm.stageProgress} of ${vm.stageRequired} packs completed. $worldRequirement ${milestone == null ? 'All configured milestones completed.' : 'Next milestone: complete Stage $milestone.'}',
         child: ExcludeSemantics(
           child: Container(
             key: const ValueKey('stage-hud'),
@@ -61,12 +65,35 @@ class StageHud extends StatelessWidget {
                     ],
                   ),
                 ),
-                Text(
-                  milestone == null
-                      ? 'Milestones complete · keep collecting'
-                      : 'Milestone $milestone',
-                  maxLines: 1,
-                  style: const TextStyle(color: GameTokens.quiet, fontSize: 11),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          vm.currentWorld.name +
+                              (vm.nextWorld == null
+                                  ? ' / Final world'
+                                  : ' / Next Stage ${vm.nextWorld!.startStage}'),
+                          style: const TextStyle(
+                            color: GameTokens.quiet,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      milestone == null
+                          ? 'Milestones complete'
+                          : 'Milestone $milestone',
+                      style: const TextStyle(
+                        color: GameTokens.quiet,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 4),
                 SizedBox(

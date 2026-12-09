@@ -74,8 +74,9 @@ export function validateStages(catalog, raw) {
     } catch(error){return [error.message];}
 }
 
-export function stagePreview(catalog,config,stage) {
-    const values=stageValues(config,stage),pool=stagePool(catalog,config,stage);
+export function stagePreview(catalog,config,stage,world=null) {
+    const values=stageValues(config,stage);let pool=stagePool(catalog,config,stage);
+    if(world){pool=pool.filter(p=>world.eligiblePacks.includes(p.pack.id)).map(p=>({...p,weight:world.spawnWeights[p.pack.id]??p.weight})).filter(p=>p.weight>0);values.durability*=world.durability;values.coins=Math.floor(values.coins*world.coins);catalog={...catalog,cards:catalog.cards.map(c=>({...c,saleValue:Math.floor(c.saleValue*world.coins)}))};}
     const packs=catalog.packs.map(pack=>({...pack,spawnEnabled:pool.some(p=>p.pack.id===pack.id),spawnWeight:pool.find(p=>p.pack.id===pack.id)?.weight??0,tapsRequired:Math.min(1000000000,Math.ceil(pack.tapsRequired*values.durability)),minCards:Math.min(100,Math.max(1,Math.floor(pack.minCards*values.rewards+1e-9))),maxCards:Math.min(100,Math.max(1,Math.floor(pack.maxCards*values.rewards+1e-9)))}));
     const economy=economyReport({...catalog,packs});
     const milestoneCardIncome=Object.entries(values.cards).reduce((sum,[id,count])=>sum+(catalog.cards.find(c=>c.id===id)?.saleValue??0)*count,0);

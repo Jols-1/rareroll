@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "worlds": [
+    {
+      "id": "workshop",
+      "name": "Workshop",
+      "description": "Continue discovering packs.",
+      "startStage": 1,
+      "eligiblePacks": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "spawnWeights": {},
+      "background": null,
+      "durability": 1,
+      "coins": 1
+    },
+    {
+      "id": "enchanted_forest",
+      "name": "Enchanted Forest",
+      "description": "Continue discovering packs.",
+      "startStage": 25,
+      "eligiblePacks": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "spawnWeights": {},
+      "background": null,
+      "durability": 1,
+      "coins": 1
+    },
+    {
+      "id": "crystal_cavern",
+      "name": "Crystal Cavern",
+      "description": "Continue discovering packs.",
+      "startStage": 50,
+      "eligiblePacks": [
+        "beginner",
+        "basic",
+        "advanced",
+        "premium",
+        "legendary"
+      ],
+      "spawnWeights": {},
+      "background": null,
+      "durability": 1,
+      "coins": 1
+    }
+  ]
+}

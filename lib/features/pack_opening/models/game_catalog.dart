@@ -4,6 +4,7 @@ import 'pack_definition.dart';
 import 'stage_config.dart';
 import 'upgrade_catalog.dart';
 import 'prestige_config.dart';
+import 'world_config.dart';
 
 class GameCatalog {
   GameCatalog({
@@ -15,6 +16,7 @@ class GameCatalog {
     this.stageConfig,
     this.upgradeConfig,
     this.prestigeConfig,
+    this.worldConfig,
   }) : rarities = List.unmodifiable(rarities),
        packs = List.unmodifiable(packs),
        cards = List.unmodifiable(cards) {
@@ -32,6 +34,15 @@ class GameCatalog {
   final StageConfig? stageConfig;
   final UpgradeCatalog? upgradeConfig;
   final PrestigeConfig? prestigeConfig;
+  final WorldConfig? worldConfig;
+  late final WorldConfig worlds =
+      worldConfig ??
+      WorldConfig.fromJson(
+        WorldConfig.defaults(packs),
+        packs,
+        stages,
+        Uri.parse('https://local.invalid/'),
+      );
   PrestigeConfig get prestige => prestigeConfig ?? const PrestigeConfig();
   late final UpgradeCatalog upgrades =
       upgradeConfig ?? UpgradeCatalog.defaults();
@@ -58,6 +69,7 @@ class GameCatalog {
     if (stageConfig != null) 'stages': stageConfig!.toJson(),
     if (upgradeConfig != null) 'upgrades': upgradeConfig!.toJson(),
     if (prestigeConfig != null) 'prestige': prestigeConfig!.toJson(),
+    if (worldConfig != null) 'worlds': worldConfig!.toJson(),
     'startingCoins': startingCoins,
     'rarities': [
       for (final r in rarities)
@@ -192,7 +204,20 @@ class GameCatalog {
         ),
       );
     }
+    if (!packs.any((p) => p.spawnEnabled && p.spawnWeight > 0)) {
+      throw const FormatException('The spawn pool must not be empty.');
+    }
+    final stages = data.containsKey('stages')
+        ? StageConfig.fromJson(
+            data['stages'],
+            packs,
+            cards.map((c) => c.id).toSet(),
+          )
+        : StageConfig.fallback(packs, cards.map((c) => c.id).toSet());
     return GameCatalog(
+      worldConfig: data.containsKey('worlds')
+          ? WorldConfig.fromJson(data['worlds'], packs, stages, endpoint)
+          : null,
       version: _integer(response['version'], min: 1),
       startingCoins: _integer(data['startingCoins']),
       rarities: rarities,

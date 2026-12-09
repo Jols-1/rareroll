@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 
 import '../models/card_definition.dart';
 import '../models/game_catalog.dart';
+import '../models/world_config.dart';
 import 'catalog_connection.dart';
 import 'catalog_storage.dart';
 
@@ -185,9 +186,11 @@ class CatalogRepository {
     final catalog = envelope['version'] == 0
         ? GameCatalog.fromJson({...envelope, 'version': 1}, endpoint)
         : GameCatalog.fromJson(envelope, endpoint);
-    for (final card in catalog.cards) {
-      if (card.imageUri != null &&
-          !bytes.containsKey(card.imageUri!.queryParameters['id'])) {
+    for (final uri in [
+      ...catalog.cards.map((c) => c.imageUri),
+      ...catalog.worlds.worlds.map((w) => w.imageUri),
+    ]) {
+      if (uri != null && !bytes.containsKey(uri.queryParameters['id'])) {
         throw const FormatException('Catalog artwork manifest is incomplete.');
       }
     }
@@ -252,6 +255,20 @@ class CatalogRepository {
     stageConfig: catalog.stageConfig,
     upgradeConfig: catalog.upgradeConfig,
     prestigeConfig: catalog.prestigeConfig,
+    worldConfig: catalog.worldConfig == null
+        ? null
+        : WorldConfig(
+            List.unmodifiable(
+              catalog.worlds.worlds.map(
+                (w) => w.withImage(
+                  w.imageUri,
+                  w.imageUri == null
+                      ? null
+                      : bytes[w.imageUri!.queryParameters['id']],
+                ),
+              ),
+            ),
+          ),
     startingCoins: catalog.startingCoins,
     rarities: catalog.rarities,
     packs: catalog.packs,
@@ -342,8 +359,10 @@ class CatalogRepository {
     final assets = <String, dynamic>{};
     final images = <String, Uint8List>{};
     var releaseBytes = 0;
-    for (final card in parsed.cards) {
-      final uri = card.imageUri;
+    for (final uri in [
+      ...parsed.cards.map((c) => c.imageUri),
+      ...parsed.worlds.worlds.map((w) => w.imageUri),
+    ]) {
       if (uri == null || images.containsKey(uri.queryParameters['id'])) {
         continue;
       }

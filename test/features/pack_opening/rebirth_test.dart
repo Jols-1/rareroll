@@ -234,7 +234,7 @@ void main() {
       );
       for (var v = 1; v <= 6; v++) {
         final data = SaveRepository.migrate({'saveVersion': v, 'coins': 30});
-        expect(data['saveVersion'], 7);
+        expect(data['saveVersion'], SaveRepository.currentSaveVersion);
         final game = PackGame()..loadFromJson(data);
         expect(game.rebirths.count, 0);
         expect(game.coins, 30);
